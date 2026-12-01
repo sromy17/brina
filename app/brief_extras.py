@@ -110,15 +110,15 @@ def etf_quotes() -> list[dict]:
 _IMG_CACHE: dict = {}
 
 
-def _og_image(url: str) -> str:
-    """A story's own picture (its page's og:image) for the
-    morning screen's TECH NEWS tile -- he asked for actual
-    visuals (the Nvidia story shows Nvidia's image). Cached
-    per URL; any failure is just an empty string."""
+def _og_meta(url: str) -> tuple:
+    """A story page's og:image + og:description. The image
+    feeds the TECH NEWS tile; the description feeds the
+    spoken deep-dive and Ask BRINA's context, so 'tell me
+    more about that story' has something to answer from."""
     import re as _re
     if url in _IMG_CACHE:
         return _IMG_CACHE[url]
-    img = ""
+    img, desc = "", ""
     try:
         req = urllib.request.Request(
             url, headers={"User-Agent": "Mozilla/5.0 BRINA/1.0"})
@@ -128,12 +128,20 @@ def _og_image(url: str) -> str:
              or _re.search(r'content=["\']([^"\']+)["\']\s+property=["\']og:image', html))
         if m:
             img = m.group(1)
+        m = (_re.search(r'property=["\']og:description["\']\s+content=["\']([^"\']+)', html)
+             or _re.search(r'content=["\']([^"\']+)["\']\s+property=["\']og:description', html))
+        if m:
+            desc = m.group(1).strip()
     except Exception:
-        img = ""
+        img, desc = "", ""
     if len(_IMG_CACHE) > 200:
         _IMG_CACHE.clear()
-    _IMG_CACHE[url] = img
-    return img
+    _IMG_CACHE[url] = (img, desc)
+    return img, desc
+
+
+def _og_image(url: str) -> str:
+    return _og_meta(url)[0]
 
 
 def tech_headlines_rich(limit: int = 5) -> list[dict]:
@@ -160,10 +168,11 @@ def tech_headlines_rich(limit: int = 5) -> list[dict]:
                 break
         if out:
             with ThreadPoolExecutor(max_workers=5) as pool:
-                imgs = list(pool.map(
-                    _og_image, [o["url"] for o in out]))
-            for o, img in zip(out, imgs):
+                metas = list(pool.map(
+                    _og_meta, [o["url"] for o in out]))
+            for o, (img, desc) in zip(out, metas):
                 o["image"] = img
+                o["desc"] = desc
         return out
     except Exception:
         return []

@@ -125,3 +125,54 @@ def futures() -> dict:
     if out:
         _fut_cache.update(at=time.time(), data=out)
     return out
+
+
+_mort_cache: dict = {"at": 0.0, "data": None}
+_BENCH_TTL = 300
+_bench_cache: dict = {"at": 0.0, "data": None}
+
+
+def mortgage_rate() -> dict | None:
+    """The national 30-year fixed average (FRED MORTGAGE30US,
+    weekly, no key needed). The townhouse number."""
+    if _mort_cache["data"] and time.time() - _mort_cache["at"] < 21600:
+        return _mort_cache["data"]
+    try:
+        req = urllib.request.Request(
+            "https://fred.stlouisfed.org/graph/fredgraph.csv"
+            "?id=MORTGAGE30US",
+            headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel "
+                              "Mac OS X 10_15_7) BRINA/1.0"})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            text = r.read().decode("utf-8", "ignore")
+        rows = [ln.split(",") for ln in text.strip().splitlines()[1:]
+                if ln.strip()]
+        for date_s, val in reversed(rows):
+            try:
+                rate = float(val)
+            except Exception:
+                continue
+            out = {"rate": rate, "asof": date_s}
+            _mort_cache.update(at=time.time(), data=out)
+            return out
+    except Exception:
+        pass
+    return _mort_cache["data"]
+
+
+def benchmark_spark() -> tuple[list, float]:
+    """The S&P 500 as the same normalized % line MY MIX
+    uses, so the screen can draw him against the market."""
+    if _bench_cache["data"] and time.time() - _bench_cache["at"] < _BENCH_TTL:
+        return _bench_cache["data"]
+    try:
+        q = _quote("^GSPC", _fetch_chart("^GSPC"))
+    except Exception:
+        q = None
+    if not q or not q.get("spark") or len(q["spark"]) < 2 or not q["spark"][0]:
+        return _bench_cache["data"] or ([], 0.0)
+    sp = q["spark"]
+    out = [round((c / sp[0] - 1.0) * 100.0, 3) for c in sp]
+    res = (out, out[-1] if out else 0.0)
+    _bench_cache.update(at=time.time(), data=res)
+    return res

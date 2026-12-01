@@ -160,7 +160,7 @@
 <Group id="moSparkG4" translation="[672,324]" />
 <Label id="moSub4" translation="[372,347]" width="280" height="16" color="0xFFFFFF59" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
 <Label id="moMixLab" translation="[372,384]" width="90" height="16" color="0xFFFFFFFF" text="MY MIX"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="12" /></Label>
-<Label id="moMixPct" translation="[372,402]" width="90" height="14" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
+<Label id="moMixPct" translation="[372,402]" width="230" height="14" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
 <Group id="moSparkG5" translation="[470,388]" />
 <Label translation="[858,184]" width="320" height="20" color="0xFFFFFFFF" text="SHIPPED — GITHUB"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
 <Label id="moGit" translation="[858,210]" width="366" height="118" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>

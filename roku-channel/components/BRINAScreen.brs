@@ -77,7 +77,7 @@ sub init()
         m.moSub.push(N("moSub" + StrI(i).trim()))
     end for
     m.moClock = N("moClock")
-    m.moTicker = N("moTicker") : m.tickFlip = false
+    m.moTicker = N("moTicker") : m.tickN = 0
     m.wkBar = []
     for i = 0 to 4
         m.wkBar.push(N("wkBar" + StrI(i).trim()))
@@ -875,10 +875,12 @@ sub fillMorning(d as object)
     if ps <> invalid and ps.count() > 1 then
         pc = 0.0
         if d.portfolio_change <> invalid then pc = d.portfolio_change
-        m.moMixPct.text = fmtPct(pc)
-        m.moMixPct.color = pctColor(pc)
+        bc = 0.0
+        if d.benchmark_change <> invalid then bc = d.benchmark_change
+        m.moMixPct.text = "YOU " + fmtPct(pc) + "  ·  S&P " + fmtPct(bc)
+        m.moMixPct.color = "0xFFFFFFFF
         m.sparkW = 300.0 : m.sparkH = 26.0
-        drawSpark(5, ps, pc >= 0)
+        drawSpark(5, ps, pc >= 0, d.benchmark_spark)
         m.sparkW = 132.0 : m.sparkH = 20.0
     end if
     m.moSports.text = moSportsText(d)
@@ -891,10 +893,18 @@ sub fillMorning(d as object)
         end for
     end if
     if m.moInbox <> invalid then m.moInbox.text = joinLines(il)
-    tk = d.ticker
-    if m.tickFlip and d.ticker_news <> invalid and d.ticker_news <> "" then tk = d.ticker_news
-    if m.moTicker <> invalid and tk <> invalid then m.moTicker.text = tk
-    m.tickFlip = not m.tickFlip
+    tks = [d.ticker, d.ticker_news, d.ticker_mortgage]
+    tk = ""
+    for q = 0 to 2
+        cand = tks[m.tickN]
+        if cand <> invalid and cand <> "" then
+            tk = cand
+            exit for
+        end if
+        m.tickN = (m.tickN + 1) mod 3
+    end for
+    if m.moTicker <> invalid and tk <> "" then m.moTicker.text = tk
+    m.tickN = (m.tickN + 1) mod 3
     ww = d.workout_week
     if ww <> invalid and ww.done <> invalid then
         for i = 0 to 4
@@ -956,7 +966,7 @@ end sub
 ' segment between consecutive closes (the server already
 ' ships 20 closes per symbol in the payload). Green up /
 ' red down -- Apple semantic colors, the only color left.
-sub drawSpark(idx as integer, pts as object, up as boolean)
+sub drawSpark(idx as integer, pts as object, up as boolean, pts2 = invalid as object)
     g = m.moSparkG[idx]
     if g = invalid then return
     if pts = invalid or pts.count() < 2 then
@@ -965,8 +975,10 @@ sub drawSpark(idx as integer, pts as object, up as boolean)
     end if
     g.visible = true
     need = pts.count() - 1
+    need2 = 0
+    if pts2 <> invalid and pts2.count() > 1 then need2 = pts2.count() - 1
     segs = g.getChildren(-1, 0)
-    while segs.count() < need
+    while segs.count() < need + need2
         r = CreateObject("roSGNode", "Rectangle")
         r.height = 2
         g.appendChild(r)
@@ -977,27 +989,47 @@ sub drawSpark(idx as integer, pts as object, up as boolean)
         if v < lo then lo = v
         if v > hi then hi = v
     end for
+    if need2 > 0 then
+        for each v in pts2
+            if v < lo then lo = v
+            if v > hi then hi = v
+        end for
+    end if
     span = hi - lo
     if span <= 0 then span = 1
     col = "0xFF453AFF"
     if up then col = "0x30D158FF"
     W = m.sparkW : H = m.sparkH
-    for j = 0 to segs.count() - 1
+    for j = 0 to need - 1
         r = segs[j]
-        if j >= need then
-            r.visible = false
-        else
-            x1 = j * W / need
-            y1 = H - ((pts[j] - lo) / span) * (H - 4) - 2
-            x2 = (j + 1) * W / need
-            y2 = H - ((pts[j + 1] - lo) / span) * (H - 4) - 2
-            dx = x2 - x1 : dy = y2 - y1
-            r.translation = [x1, y1 - 1]
-            r.width = Sqr(dx * dx + dy * dy)
-            r.rotation = Atn(dy / dx)
-            r.color = col
-            r.visible = true
-        end if
+        x1 = j * W / need
+        y1 = H - ((pts[j] - lo) / span) * (H - 4) - 2
+        x2 = (j + 1) * W / need
+        y2 = H - ((pts[j + 1] - lo) / span) * (H - 4) - 2
+        dx = x2 - x1 : dy = y2 - y1
+        r.translation = [x1, y1 - 1]
+        r.width = Sqr(dx * dx + dy * dy)
+        r.rotation = Atn(dy / dx)
+        r.color = col
+        r.height = 2
+        r.visible = true
+    end for
+    for k = 0 to need2 - 1
+        r = segs[need + k]
+        x1 = k * W / need2
+        y1 = H - ((pts2[k] - lo) / span) * (H - 4) - 2
+        x2 = (k + 1) * W / need2
+        y2 = H - ((pts2[k + 1] - lo) / span) * (H - 4) - 2
+        dx = x2 - x1 : dy = y2 - y1
+        r.translation = [x1, y1 - 1]
+        r.width = Sqr(dx * dx + dy * dy)
+        r.rotation = Atn(dy / dx)
+        r.color = "0xFFFFFF59"
+        r.height = 1
+        r.visible = true
+    end for
+    for j = need + need2 to segs.count() - 1
+        segs[j].visible = false
     end for
 end sub
 

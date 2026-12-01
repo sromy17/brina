@@ -439,6 +439,11 @@ def compose() -> str:
             parts.append(money)
     except Exception as e:
         print(f"[brief] extras failed, skipped: {e}", file=sys.stderr)
+    try:
+        from app.brief import day_ahead_lines
+        parts.extend(day_ahead_lines())
+    except Exception as e:
+        print(f"[brief] day-ahead failed, skipped: {e}", file=sys.stderr)
     parts.append(_SIGNOFFS[seed % len(_SIGNOFFS)])
     return " ".join(p for p in parts if p)
 

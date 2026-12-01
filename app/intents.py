@@ -156,6 +156,19 @@ def context_pack() -> str:
                          f"({q['change_pct']:+.2f}% today)")
     except Exception:
         pass
+    try:
+        from .brief_extras import tech_headlines_rich
+        rich = tech_headlines_rich(5)
+        if rich:
+            lines.append("Today's tech stories (the user may "
+                         "ask to hear more about any of these):")
+            for r in rich:
+                line = "- " + (r.get("title") or "")
+                if r.get("desc"):
+                    line += " -- " + r["desc"][:220]
+                lines.append(line)
+    except Exception:
+        pass
     return "\n".join(lines) if lines else "No live context available."
 
 

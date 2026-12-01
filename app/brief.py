@@ -131,3 +131,73 @@ def brief_data() -> dict:
 def brief_text() -> str:
     """The spoken Morning Brief (the script's own composition)."""
     return _morning_brief().compose()
+
+
+def day_ahead_lines() -> list[str]:
+    """The spoken 'day ahead' block compose() appends
+    before its sign-off: the futures read on what the day
+    looks like, the mortgage + townhouse lookout, what's
+    coming up, and a deeper tech pass -- the stories get
+    a real sentence each, not just headlines."""
+    out = []
+    try:
+        from .markets import futures, mortgage_rate
+        fut = futures()
+        es = fut.get("ES")
+        if es:
+            chg = float(es.get("change_pct") or 0)
+            if chg > 0.15:
+                out.append("Futures are pointing up overnight. "
+                           f"The S and P is up about {abs(chg):.1f} "
+                           "percent, so the day is leaning green "
+                           "at the open.")
+            elif chg < -0.15:
+                out.append("Futures are pointing down overnight. "
+                           f"The S and P is down about {abs(chg):.1f} "
+                           "percent, so the day is leaning red "
+                           "at the open.")
+            else:
+                out.append("Futures are flat this morning. The "
+                           "market is waiting for a reason to move.")
+        bits = []
+        mr = mortgage_rate()
+        if mr:
+            bits.append("the 30-year mortgage rate is at "
+                        f"{float(mr['rate']):.2f} percent")
+        tnx = fut.get("TNX")
+        if tnx:
+            bits.append("the ten-year treasury sits at "
+                        f"{float(tnx['price']):.2f} percent")
+        if bits:
+            out.append("For the townhouse watch: " +
+                       ", and ".join(bits) + ".")
+    except Exception:
+        pass
+    try:
+        from .lookout import items as lookout_items
+        lk = [i["text"] for i in lookout_items(3)]
+        if lk:
+            out.append("On the lookout: " + ". ".join(lk) + ".")
+    except Exception:
+        pass
+    try:
+        from .inbox import digest
+        dg = [i["text"] for i in digest(3)]
+        if dg:
+            out.append("Coming up: " + ". ".join(dg) + ".")
+    except Exception:
+        pass
+    try:
+        from .brief_extras import tech_headlines_rich
+        deep = []
+        for r in tech_headlines_rich(3):
+            d = (r.get("desc") or "").strip()
+            if d:
+                if len(d) > 200:
+                    d = d[:200].rsplit(" ", 1)[0]
+                deep.append(f"{r['title']}. {d}")
+        if deep:
+            out.append("More on tech: " + " ".join(deep))
+    except Exception:
+        pass
+    return out

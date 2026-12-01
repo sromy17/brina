@@ -221,6 +221,10 @@ def build_morning(room_status: dict | None = None,
         "sports": _sports(),
         "tech": _tech(),
         "ticker": _ticker(),
+        "ticker_mortgage": _ticker_mortgage(),
+        "benchmark_spark": _benchmark()[0],
+        "benchmark_change": _benchmark()[1],
+        "mortgage": _mortgage(),
         "ticker_news": _ticker_news(),
         "workout_week": _workout_week(),
         "activity": _activity(),
@@ -297,3 +301,43 @@ def _workout_week() -> dict:
         return {"done": done, "goal": 5}
     except Exception:
         return {"done": 0, "goal": 5}
+
+
+def _benchmark():
+    try:
+        from .markets import benchmark_spark
+        return benchmark_spark()
+    except Exception:
+        return [], 0.0
+
+
+def _mortgage():
+    try:
+        from .markets import mortgage_rate
+        return mortgage_rate() or {}
+    except Exception:
+        return {}
+
+
+def _ticker_mortgage() -> str:
+    """The small-corner mortgage watch: 30Y rate, the 10Y,
+    and the townhouse lookout, in one ticker line."""
+    bits = []
+    mr = _mortgage()
+    if mr.get("rate"):
+        bits.append(f"30Y FIXED {float(mr['rate']):.2f}%")
+    try:
+        from .markets import futures
+        tnx = futures().get("TNX")
+        if tnx:
+            bits.append(f"10Y {float(tnx['price']):.2f}%")
+    except Exception:
+        pass
+    try:
+        from .lookout import items as lookout_items
+        bits += [i["text"] for i in lookout_items(3)]
+    except Exception:
+        pass
+    if not bits:
+        return ""
+    return "MORTGAGE WATCH  " + "  ·  ".join(bits)
