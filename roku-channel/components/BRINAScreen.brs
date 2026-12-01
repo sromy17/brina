@@ -63,11 +63,20 @@ sub init()
     m.moMeet = N("moMeet") : m.moMeetSrc = N("moMeetSrc")
     m.moWork = N("moWork") : m.moSports = N("moSports")
     m.moTech = N("moTech")
-    m.moSym = [] : m.moPri = [] : m.moBad = []
+    m.moSym = [] : m.moPri = [] : m.moBad = [] : m.moSparkG = []
     for i = 0 to 2
         m.moSym.push(N("moSym" + StrI(i).trim()))
         m.moPri.push(N("moPri" + StrI(i).trim()))
         m.moBad.push(N("moBad" + StrI(i).trim()))
+        m.moSparkG.push(N("moSparkG" + StrI(i).trim()))
+    end for
+    m.moClock = N("moClock") : m.moNP = N("moNP")
+    m.moFore = N("moFore") : m.moWork2 = N("moWork2")
+    m.moProg = N("moProg") : m.moGit = N("moGit")
+    m.moGitTot = N("moGitTot")
+    m.moBlk = []
+    for i = 0 to 13
+        m.moBlk.push(N("moBlk" + StrI(i).trim()))
     end for
     m.moData = invalid
     m.moPromoted = false
@@ -83,8 +92,7 @@ sub init()
     ' adaptive accent wearers
     m.accNodes = []
     accIds = ["acc_dense_0", "acc_dense_1", "acc_dense_2",
-              "acc_dense_3", "acc_dense_4", "acc_dense_5", "alTeam",
-              "acc_morn_0", "acc_morn_1", "acc_morn_2", "acc_morn_3"]
+              "acc_dense_3", "acc_dense_4", "acc_dense_5", "alTeam"]
     for each aid in accIds
         nd = N(aid)
         if nd <> invalid then m.accNodes.push(nd)
@@ -93,7 +101,7 @@ sub init()
     m.data = invalid
     m.moods = []
     m.themes = []
-    m.accent = "0x0A84FFFF"
+    m.accent = "0xFFFFFFFF"
     m.tickCount = 0
     m.playing = false
     m.wallpapers = []
@@ -736,6 +744,24 @@ sub fillMorning(d as object)
         if w.rain_pct <> invalid and w.rain_pct > 0 then bits.push(StrI(w.rain_pct).trim() + "% RAIN")
     end if
     m.moDay.text = joinWith(bits, "  ·  ")
+    if d.time <> invalid then m.moClock.text = d.time
+    npx = d.now_playing
+    if npx <> invalid and npx.playing = true and npx.title <> invalid and npx.title <> "" then
+        npt = npx.title
+        if npx.artist <> invalid and npx.artist <> "" then npt = npt + " — " + npx.artist
+        m.moNP.text = npt
+    else
+        m.moNP.text = ""
+    end if
+    if w <> invalid and w.forecast <> invalid and w.forecast.count() > 1 then
+        fp = []
+        for i = 1 to w.forecast.count() - 1
+            if i > 4 then exit for
+            fe = w.forecast[i]
+            fp.push(fe.day + " " + StrI(fe.high).trim() + "°/" + StrI(fe.low).trim() + "°")
+        end for
+        m.moFore.text = joinWith(fp, "    ·    ")
+    end if
     lines = []
     ms = d.meetings
     if ms <> invalid then
@@ -781,16 +807,61 @@ sub fillMorning(d as object)
     end if
     if wl.count() = 0 then
         m.moWork.text = "No workout list set."
+        m.moWork2.text = ""
     else
-        m.moWork.text = joinLines(wl)
+        wleft = [] : wright = []
+        for i = 0 to wl.count() - 1
+            if i < 3 then wleft.push(wl[i]) else wright.push(wl[i])
+        end for
+        m.moWork.text = joinLines(wleft)
+        m.moWork2.text = joinLines(wright)
+    end if
+    prog = d.workout_progress
+    if prog <> invalid then
+        m.moProg.text = StrI(prog.done).trim() + " / " + StrI(prog.total).trim() + " DONE"
     end if
     mk = d.markets
     if mk <> invalid then
         for i = 0 to 2
-            if i < mk.count() then fillRow(m.moSym[i], m.moPri[i], m.moBad[i], mk[i])
+            if i < mk.count() then
+                fillRow(m.moSym[i], m.moPri[i], m.moBad[i], mk[i])
+                drawSpark(i, mk[i].spark, mk[i].change_pct >= 0)
+            else if m.moSparkG[i] <> invalid then
+                m.moSparkG[i].visible = false
+            end if
         end for
     end if
     m.moSports.text = moSportsText(d)
+    gl = []
+    gact = d.activity
+    if gact <> invalid then
+        for i = 0 to gact.count() - 1
+            if i >= 4 then exit for
+            gmsg = gact[i].message
+            if Len(gmsg) > 38 then gmsg = Left(gmsg, 38) + "..."
+            gl.push(gact[i].repo + " · " + gmsg)
+        end for
+    end if
+    if gl.count() = 0 then gl.push("Nothing shipped yet.")
+    m.moGit.text = joinLines(gl)
+    gdays = d.activity_days
+    gtot = 0
+    for i = 0 to 13
+        gc = 0
+        if gdays <> invalid and i < gdays.count() then gc = gdays[i]
+        gtot = gtot + gc
+        gop = 0.12
+        if gc = 1 then gop = 0.4
+        if gc = 2 then gop = 0.65
+        if gc = 3 then gop = 0.85
+        if gc >= 4 then gop = 1.0
+        if m.moBlk[i] <> invalid then m.moBlk[i].opacity = gop
+    end for
+    if gdays <> invalid and gdays.count() > 0 then
+        m.moGitTot.text = StrI(gtot).trim() + " commits · last 14 days"
+    else
+        m.moGitTot.text = ""
+    end if
     tl = []
     tech = d.tech
     if tech <> invalid then
@@ -811,6 +882,55 @@ sub fillMorning(d as object)
     if tl.count() > 0 then strip.push("TECH — " + joinWith(tl, "    •    "))
     if cl.count() > 0 then strip.push("SHIPPED — " + joinWith(cl, "    •    "))
     m.moTech.text = joinLines(strip)
+end sub
+
+' Sparkline drawn natively: one thin rotated Rectangle per
+' segment between consecutive closes (the server already
+' ships 20 closes per symbol in the payload). Green up /
+' red down -- Apple semantic colors, the only color left.
+sub drawSpark(idx as integer, pts as object, up as boolean)
+    g = m.moSparkG[idx]
+    if g = invalid then return
+    if pts = invalid or pts.count() < 2 then
+        g.visible = false
+        return
+    end if
+    g.visible = true
+    need = pts.count() - 1
+    segs = g.getChildren(-1, 0)
+    while segs.count() < need
+        r = CreateObject("roSGNode", "Rectangle")
+        r.height = 2
+        g.appendChild(r)
+        segs = g.getChildren(-1, 0)
+    end while
+    lo = pts[0] : hi = pts[0]
+    for each v in pts
+        if v < lo then lo = v
+        if v > hi then hi = v
+    end for
+    span = hi - lo
+    if span <= 0 then span = 1
+    col = "0xFF453AFF"
+    if up then col = "0x30D158FF"
+    W = 104.0 : H = 32.0
+    for j = 0 to segs.count() - 1
+        r = segs[j]
+        if j >= need then
+            r.visible = false
+        else
+            x1 = j * W / need
+            y1 = H - ((pts[j] - lo) / span) * (H - 4) - 2
+            x2 = (j + 1) * W / need
+            y2 = H - ((pts[j + 1] - lo) / span) * (H - 4) - 2
+            dx = x2 - x1 : dy = y2 - y1
+            r.translation = [x1, y1 - 1]
+            r.width = Sqr(dx * dx + dy * dy)
+            r.rotation = Atn(dy / dx)
+            r.color = col
+            r.visible = true
+        end if
+    end for
 end sub
 
 function moSportsText(d as object) as string

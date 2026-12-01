@@ -39,3 +39,25 @@ if __name__ == "__main__":
     test_repo_commits()
     print("test_github_activity: PASS")
 
+
+
+def test_activity_days_buckets_in_et():
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    from app import github_activity as ga
+    et = ZoneInfo("America/New_York")
+    now = datetime.now(et)
+    def iso(dt):
+        return dt.astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")
+    items = [
+        {"repo": "brina", "message": "a", "when": iso(now)},
+        {"repo": "brina", "message": "b", "when": iso(now - timedelta(hours=2))},
+        {"repo": "sure", "message": "c", "when": iso(now - timedelta(days=1))},
+        {"repo": "sure", "message": "d", "when": iso(now - timedelta(days=20))},
+    ]
+    ga._CACHE.update(at=__import__("time").time(), items=items)
+    days = ga.activity_days(14)
+    assert len(days) == 14
+    assert days[-1] == 2, days
+    assert days[-2] == 1, days
+    assert sum(days) == 3, days

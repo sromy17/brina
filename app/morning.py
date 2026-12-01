@@ -162,6 +162,14 @@ def _activity() -> list:
         return []
 
 
+def _activity_days() -> list:
+    try:
+        from .github_activity import activity_days
+        return activity_days(14)
+    except Exception:
+        return []
+
+
 def build_morning(room_status: dict | None = None,
                   now_playing: dict | None = None) -> dict:
     now = datetime.now(ET)
@@ -185,6 +193,7 @@ def build_morning(room_status: dict | None = None,
         "sports": _sports(),
         "tech": _tech(),
         "activity": _activity(),
+        "activity_days": _activity_days(),
         "mode": (room_status or {}).get("mode", ""),
         "now_playing": now_playing,
     }

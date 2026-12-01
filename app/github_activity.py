@@ -69,12 +69,12 @@ def _fetch(limit: int) -> list[dict]:
                 continue
             try:
                 items += parse_repo_commits(
-                    name, _get(f"/repos/{USER}/{name}/commits?per_page=2"), 2)
+                    name, _get(f"/repos/{USER}/{name}/commits?per_page=30"), 30)
             except Exception:
                 continue
         items.sort(key=lambda x: x["when"], reverse=True)
         if items:
-            return items[:limit]
+            return items
     except Exception:
         pass
     return parse_events(_get(f"/users/{USER}/events/public?per_page=30"), limit)
@@ -83,10 +83,38 @@ def _fetch(limit: int) -> list[dict]:
 def recent_commits(limit: int = 5) -> list[dict]:
     now = time.time()
     if now - _CACHE["at"] < 600 and _CACHE["items"]:
-        return _CACHE["items"]
+        return _CACHE["items"][:limit]
     try:
         items = _fetch(limit)
         _CACHE.update(at=now, items=items)
-        return items
+        return items[:limit]
     except Exception:
-        return _CACHE["items"]
+        return _CACHE["items"][:limit]
+
+
+def activity_days(days: int = 14) -> list[int]:
+    """Commits per day for the last `days` days (oldest first),
+    bucketed in his timezone -- the GitHub tile's activity
+    blocks. Degrades to [] offline."""
+    from datetime import date, datetime
+    from zoneinfo import ZoneInfo
+    try:
+        items = recent_commits(1000)
+    except Exception:
+        return []
+    if not items:
+        return []
+    et = ZoneInfo("America/New_York")
+    today = datetime.now(et).date()
+    counts = [0] * days
+    for it in items:
+        when = (it or {}).get("when") or ""
+        try:
+            d = datetime.fromisoformat(
+                when.replace("Z", "+00:00")).astimezone(et).date()
+        except Exception:
+            continue
+        delta = (today - d).days
+        if 0 <= delta < days:
+            counts[days - 1 - delta] += 1
+    return counts
