@@ -69,3 +69,14 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# markets rows carry the richer fields the tile renders
+from app.markets import _quote as _q
+_payload = {"chart": {"result": [{
+    "meta": {"regularMarketPrice": 101.0,
+             "regularMarketDayHigh": 102.5,
+             "regularMarketDayLow": 99.5},
+    "indicators": {"quote": [{"close": [98.0, 100.0, 101.0]}]}}]}}
+_row = _q("VTI", _payload)
+assert _row and _row["change_abs"] == 1.0 and _row["day_high"] == 102.5, _row
+print("MARKETS RICH ROWS PASS")

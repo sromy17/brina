@@ -114,58 +114,76 @@
 <Label id="muState" translation="[596,388]" width="300" height="24" color="0xFFFFFF73" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="16" /></Label>
     </Group>
     <Group id="gMorning" visible="true">
-<Label id="moGreet" translation="[40,28]" width="820" height="54" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Light.ttf" size="40" /></Label>
-<Label id="moClock" translation="[940,28]" width="300" height="54" color="0xFFFFFFFF" text="" horizAlign="right"><Font role="font" uri="pkg:/fonts/Inter-Light.ttf" size="40" /></Label>
-<Label id="moDay" translation="[42,92]" width="820" height="26" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="18" /></Label>
-<Label id="moNP" translation="[840,94]" width="400" height="24" color="0xFFFFFFA6" text="" horizAlign="right"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="15" /></Label>
-<Label id="moFore" translation="[42,122]" width="900" height="22" color="0xFFFFFF73" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
-<Rectangle translation="[40,162]" width="392" height="284" color="0x00000066" />
-<Rectangle translation="[444,162]" width="392" height="284" color="0x00000066" />
-<Rectangle translation="[848,162]" width="392" height="284" color="0x00000066" />
-<Label translation="[60,178]" width="300" height="20" color="0xFFFFFFFF" text="TODAY"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
-<Label id="moMeet" translation="[60,204]" width="352" height="126" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="16" /></Label>
-<Label id="moMeetSrc" translation="[60,334]" width="352" height="16" color="0xFFFFFF59" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
-<Rectangle translation="[60,360]" width="352" height="1" color="0xFFFFFF2E" />
-<Label translation="[60,372]" width="300" height="20" color="0xFFFFFFFF" text="SPORTS"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
-<Label id="moSports" translation="[60,398]" width="352" height="40" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
-<Label translation="[464,178]" width="300" height="20" color="0xFFFFFFFF" text="STOCKS"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
-<Label id="moSym0" translation="[464,214]" width="76" height="28" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="18" /></Label>
-<Label id="moPri0" translation="[544,215]" width="92" height="28" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="16" /></Label>
-<Label id="moBad0" translation="[640,217]" width="72" height="24" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
-<Group id="moSparkG0" translation="[724,216]" />
-<Label id="moSym1" translation="[464,270]" width="76" height="28" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="18" /></Label>
-<Label id="moPri1" translation="[544,271]" width="92" height="28" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="16" /></Label>
-<Label id="moBad1" translation="[640,273]" width="72" height="24" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
-<Group id="moSparkG1" translation="[724,272]" />
-<Label id="moSym2" translation="[464,326]" width="76" height="28" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="18" /></Label>
-<Label id="moPri2" translation="[544,327]" width="92" height="28" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="16" /></Label>
-<Label id="moBad2" translation="[640,329]" width="72" height="24" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
-<Group id="moSparkG2" translation="[724,328]" />
-<Label translation="[868,178]" width="320" height="20" color="0xFFFFFFFF" text="SHIPPED — GITHUB"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
-<Label id="moGit" translation="[868,204]" width="352" height="118" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
-<Rectangle id="moBlk0" translation="[868,346]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk1" translation="[893,346]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk2" translation="[918,346]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk3" translation="[943,346]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk4" translation="[968,346]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk5" translation="[993,346]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk6" translation="[1018,346]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk7" translation="[1043,346]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk8" translation="[1068,346]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk9" translation="[1093,346]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk10" translation="[1118,346]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk11" translation="[1143,346]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk12" translation="[1168,346]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk13" translation="[1193,346]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Label translation="[868,372]" width="300" height="16" color="0xFFFFFF59" text="COMMITS — LAST 14 DAYS"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
-<Label id="moGitTot" translation="[868,396]" width="352" height="24" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="15" /></Label>
-<Rectangle translation="[40,462]" width="1200" height="128" color="0x00000066" />
-<Label translation="[60,476]" width="300" height="20" color="0xFFFFFFFF" text="MORNING WORKOUT"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
-<Label id="moProg" translation="[940,476]" width="280" height="20" color="0xFFFFFFA6" text="" horizAlign="right"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
-<Label id="moWork" translation="[60,504]" width="560" height="80" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="15" /></Label>
-<Label id="moWork2" translation="[640,504]" width="560" height="80" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="15" /></Label>
-<Rectangle translation="[40,606]" width="1200" height="54" color="0x00000066" />
-<Label id="moTech" translation="[60,613]" width="1160" height="40" color="0xFFFFFFA6" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Rectangle translation="[0,0]" width="1280" height="158" color="0x0000004D" />
+<Label id="moGreet" translation="[40,24]" width="820" height="54" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Light.ttf" size="40" /></Label>
+<Label id="moClock" translation="[900,24]" width="340" height="54" color="0xFFFFFFFF" text="" horizAlign="right"><Font role="font" uri="pkg:/fonts/Inter-Light.ttf" size="40" /></Label>
+<Label id="moDay" translation="[42,88]" width="820" height="26" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="18" /></Label>
+<Label id="moFore" translation="[42,118]" width="900" height="22" color="0xFFFFFF73" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
+<Rectangle translation="[40,170]" width="300" height="296" color="0x00000066" />
+<Rectangle translation="[356,170]" width="470" height="296" color="0x00000066" />
+<Rectangle translation="[842,170]" width="398" height="296" color="0x00000066" />
+<Label translation="[56,184]" width="260" height="20" color="0xFFFFFFFF" text="TODAY"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
+<Label id="moMeet" translation="[56,210]" width="268" height="120" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="16" /></Label>
+<Label id="moMeetSrc" translation="[56,334]" width="268" height="16" color="0xFFFFFF59" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
+<Rectangle translation="[56,356]" width="268" height="1" color="0xFFFFFF2E" />
+<Label translation="[56,368]" width="260" height="20" color="0xFFFFFFFF" text="SPORTS"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
+<Label id="moSports" translation="[56,394]" width="268" height="64" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Label translation="[372,184]" width="300" height="20" color="0xFFFFFFFF" text="MY INVESTMENTS"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
+<Label id="moSym0" translation="[372,206]" width="64" height="26" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="17" /></Label>
+<Label id="moPri0" translation="[440,207]" width="86" height="26" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="16" /></Label>
+<Label id="moBad0" translation="[530,208]" width="128" height="22" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="12" /></Label>
+<Group id="moSparkG0" translation="[672,206]" />
+<Label id="moSub0" translation="[372,231]" width="280" height="16" color="0xFFFFFF59" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
+<Label id="moSym1" translation="[372,260]" width="64" height="26" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="17" /></Label>
+<Label id="moPri1" translation="[440,261]" width="86" height="26" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="16" /></Label>
+<Label id="moBad1" translation="[530,262]" width="128" height="22" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="12" /></Label>
+<Group id="moSparkG1" translation="[672,260]" />
+<Label id="moSub1" translation="[372,285]" width="280" height="16" color="0xFFFFFF59" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
+<Label id="moSym2" translation="[372,314]" width="64" height="26" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="17" /></Label>
+<Label id="moPri2" translation="[440,315]" width="86" height="26" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="16" /></Label>
+<Label id="moBad2" translation="[530,316]" width="128" height="22" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="12" /></Label>
+<Group id="moSparkG2" translation="[672,314]" />
+<Label id="moSub2" translation="[372,339]" width="280" height="16" color="0xFFFFFF59" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
+<Label id="moSym3" translation="[372,368]" width="64" height="26" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="17" /></Label>
+<Label id="moPri3" translation="[440,369]" width="86" height="26" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="16" /></Label>
+<Label id="moBad3" translation="[530,370]" width="128" height="22" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="12" /></Label>
+<Group id="moSparkG3" translation="[672,368]" />
+<Label id="moSub3" translation="[372,393]" width="280" height="16" color="0xFFFFFF59" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
+<Label translation="[372,424]" width="420" height="18" color="0xFFFFFFA6" text="VTI · VXUS brokerage — QQQM Roth — SPY the bellwether"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="12" /></Label>
+<Label translation="[858,184]" width="320" height="20" color="0xFFFFFFFF" text="SHIPPED — GITHUB"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
+<Label id="moGit" translation="[858,210]" width="366" height="118" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
+<Rectangle id="moBlk0" translation="[858,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk1" translation="[883,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk2" translation="[908,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk3" translation="[933,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk4" translation="[958,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk5" translation="[983,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk6" translation="[1008,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk7" translation="[1033,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk8" translation="[1058,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk9" translation="[1083,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk10" translation="[1108,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk11" translation="[1133,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk12" translation="[1158,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk13" translation="[1183,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
+<Label translation="[858,370]" width="300" height="16" color="0xFFFFFF59" text="COMMITS — LAST 14 DAYS"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
+<Label id="moGitTot" translation="[858,394]" width="352" height="24" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="15" /></Label>
+<Rectangle translation="[40,482]" width="520" height="178" color="0x00000066" />
+<Rectangle translation="[576,482]" width="288" height="178" color="0x00000066" />
+<Rectangle translation="[880,482]" width="360" height="178" color="0x00000066" />
+<Label translation="[56,496]" width="300" height="20" color="0xFFFFFFFF" text="TECH NEWS"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
+<Rectangle translation="[56,522]" width="150" height="120" color="0xFFFFFF14" />
+<Poster id="moTechImg" uri="" translation="[56,522]" width="150" height="120" loadDisplayMode="scaleToFit" />
+<Label id="moTechList" translation="[222,522]" width="322" height="120" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
+<Label translation="[592,496]" width="200" height="20" color="0xFFFFFFFF" text="MUSIC"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
+<Poster id="moArt" uri="" translation="[592,522]" width="76" height="76" />
+<Label id="moMuTitle" translation="[676,524]" width="172" height="42" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
+<Label id="moMuArtist" translation="[676,568]" width="172" height="18" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
+<Label id="moMuState" translation="[592,616]" width="256" height="16" color="0xFFFFFF59" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
+<Label translation="[896,496]" width="200" height="20" color="0xFFFFFFFF" text="MORNING WORKOUT"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
+<Label id="moProg" translation="[1090,494]" width="134" height="20" color="0xFFFFFFA6" text="" horizAlign="right"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
+<Label id="moWork" translation="[896,522]" width="164" height="132" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="12" /></Label>
+<Label id="moWork2" translation="[1068,522]" width="164" height="132" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="12" /></Label>
     </Group>
 <Label id="hint" translation="[64,688]" width="900" height="22" color="0xFFFFFF59" text="DOWN — WORKOUT LIST    OK — CHECK OFF    PLAY — SONOS    LEFT / RIGHT — TRACK"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
     <Rectangle id="fadeveil" width="1280" height="720" color="0x000000FF" opacity="0" />

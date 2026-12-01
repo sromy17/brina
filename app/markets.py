@@ -20,7 +20,7 @@ import json
 import time
 import urllib.request
 
-_SYMBOLS = ["QQQM", "VXUS", "SPY"]
+_SYMBOLS = ["VTI", "VXUS", "QQQM", "SPY"]
 _cache: dict = {"at": 0.0, "data": []}
 _TTL = 300
 
@@ -51,10 +51,16 @@ def _quote(sym: str, payload: dict) -> dict | None:
             "regularMarketPrice") or last
         if not prev:
             return None
+        meta = node.get("meta") or {}
+        dh = meta.get("regularMarketDayHigh")
+        dl = meta.get("regularMarketDayLow")
         return {
             "symbol": sym,
             "price": round(float(price), 2),
             "change_pct": round((last - prev) / prev * 100, 2),
+            "change_abs": round(float(last - prev), 2),
+            "day_high": round(float(dh), 2) if dh else None,
+            "day_low": round(float(dl), 2) if dl else None,
             "spark": [round(float(c), 2) for c in closes[-20:]],
         }
     except Exception:

@@ -107,6 +107,35 @@ def etf_quotes() -> list[dict]:
     return [q for q in (one("QQQM"), one("VXUS")) if q]
 
 
+_IMG_CACHE: dict = {}
+
+
+def _og_image(url: str) -> str:
+    """A story's own picture (its page's og:image) for the
+    morning screen's TECH NEWS tile -- he asked for actual
+    visuals (the Nvidia story shows Nvidia's image). Cached
+    per URL; any failure is just an empty string."""
+    import re as _re
+    if url in _IMG_CACHE:
+        return _IMG_CACHE[url]
+    img = ""
+    try:
+        req = urllib.request.Request(
+            url, headers={"User-Agent": "Mozilla/5.0 BRINA/1.0"})
+        with urllib.request.urlopen(req, timeout=6) as r:
+            html = r.read(65536).decode("utf-8", "ignore")
+        m = (_re.search(r'property=["\']og:image["\']\s+content=["\']([^"\']+)', html)
+             or _re.search(r'content=["\']([^"\']+)["\']\s+property=["\']og:image', html))
+        if m:
+            img = m.group(1)
+    except Exception:
+        img = ""
+    if len(_IMG_CACHE) > 200:
+        _IMG_CACHE.clear()
+    _IMG_CACHE[url] = img
+    return img
+
+
 def tech_headlines_rich(limit: int = 5) -> list[dict]:
     """Tech headlines WITH links -- the console is display-only
     but articles stay clickable (his call, Nov 4, 2026)."""
@@ -129,6 +158,12 @@ def tech_headlines_rich(limit: int = 5) -> list[dict]:
                             f"https://news.ycombinator.com/item?id={it.get('id')}"})
             if len(out) >= limit:
                 break
+        if out:
+            with ThreadPoolExecutor(max_workers=5) as pool:
+                imgs = list(pool.map(
+                    _og_image, [o["url"] for o in out]))
+            for o, img in zip(out, imgs):
+                o["image"] = img
         return out
     except Exception:
         return []

@@ -80,16 +80,48 @@ def _fetch(limit: int) -> list[dict]:
     return parse_events(_get(f"/users/{USER}/events/public?per_page=30"), limit)
 
 
+def _fetch_local() -> list[dict]:
+    """Last-resort source: the git clone this server runs
+    from (on his Mac, the brina repo itself). The public API
+    rate-limits shared apartment IPs to death; the local log
+    never does. Repo label maps the folder name to the
+    GitHub repo name."""
+    import pathlib
+    import subprocess
+    root = pathlib.Path(__file__).resolve().parent.parent
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(root), "log", "-n", "40",
+             "--pretty=format:%cI%x1f%s"],
+            capture_output=True, text=True, timeout=6)
+        items = []
+        for line in out.stdout.splitlines():
+            when, _, msg = line.partition("\x1f")
+            msg = msg.strip()
+            if msg:
+                items.append({
+                    "repo": "brina" if root.name == "home-control-starter"
+                            else root.name,
+                    "message": msg, "when": when.strip()})
+        return items
+    except Exception:
+        return []
+
+
 def recent_commits(limit: int = 5) -> list[dict]:
     now = time.time()
     if now - _CACHE["at"] < 600 and _CACHE["items"]:
         return _CACHE["items"][:limit]
     try:
         items = _fetch(limit)
+    except Exception:
+        items = []
+    if not items:
+        items = _fetch_local()
+    if items:
         _CACHE.update(at=now, items=items)
         return items[:limit]
-    except Exception:
-        return _CACHE["items"][:limit]
+    return _CACHE["items"][:limit]
 
 
 def activity_days(days: int = 14) -> list[int]:

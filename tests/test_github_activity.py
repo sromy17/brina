@@ -61,3 +61,11 @@ def test_activity_days_buckets_in_et():
     assert days[-1] == 2, days
     assert days[-2] == 1, days
     assert sum(days) == 3, days
+
+
+def test_local_git_fallback_reads_this_repo():
+    from app import github_activity as ga
+    items = ga._fetch_local()
+    assert items, "sandbox repo has commits"
+    assert items[0]["repo"] == "brina"
+    assert items[0]["message"] and items[0]["when"]
