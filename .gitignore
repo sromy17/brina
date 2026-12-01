@@ -21,3 +21,4 @@ workout_log.json
 .DS_Store
 scripts/run_server_local.sh
 logs-*.log
+inbox_digest.json

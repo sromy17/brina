@@ -61,6 +61,7 @@ sub init()
     m.gMorning = N("gMorning")
     m.moGreet = N("moGreet") : m.moDay = N("moDay")
     m.moMeet = N("moMeet") : m.moMeetSrc = N("moMeetSrc")
+    m.moInbox = N("moInbox")
     m.moWork = N("moWork") : m.moSports = N("moSports")
     m.moTechList = N("moTechList") : m.moTechImg = N("moTechImg")
     m.moArt = N("moArt") : m.moMuTitle = N("moMuTitle")
@@ -875,6 +876,15 @@ sub fillMorning(d as object)
         m.sparkW = 132.0 : m.sparkH = 34.0
     end if
     m.moSports.text = moSportsText(d)
+    ib = d.inbox
+    il = []
+    if ib <> invalid then
+        for i = 0 to ib.count() - 1
+            if i >= 2 then exit for
+            if ib[i].text <> invalid then il.push(ib[i].text)
+        end for
+    end if
+    if m.moInbox <> invalid then m.moInbox.text = joinLines(il)
     gl = []
     gact = d.activity
     if gact <> invalid then

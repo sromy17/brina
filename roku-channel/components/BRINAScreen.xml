@@ -123,11 +123,13 @@
 <Poster translation="[356,170]" width="470" height="296" uri="pkg:/images/panel_invest.png" />
 <Poster translation="[842,170]" width="398" height="296" uri="pkg:/images/panel_github.png" />
 <Label translation="[56,184]" width="260" height="20" color="0xFFFFFFFF" text="TODAY"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
-<Label id="moMeet" translation="[56,210]" width="268" height="120" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="16" /></Label>
-<Label id="moMeetSrc" translation="[56,334]" width="268" height="16" color="0xFFFFFF59" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
-<Rectangle translation="[56,356]" width="268" height="1" color="0xFFFFFF2E" />
-<Label translation="[56,368]" width="260" height="20" color="0xFFFFFFFF" text="SPORTS"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
-<Label id="moSports" translation="[56,394]" width="268" height="64" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Label id="moMeet" translation="[56,210]" width="268" height="76" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="16" /></Label>
+<Label id="moMeetSrc" translation="[56,290]" width="268" height="16" color="0xFFFFFF59" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
+<Rectangle translation="[56,312]" width="268" height="1" color="0xFFFFFF2E" />
+<Label translation="[56,324]" width="260" height="20" color="0xFFFFFFFF" text="SPORTS"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
+<Label id="moSports" translation="[56,350]" width="268" height="38" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Label translation="[56,398]" width="260" height="20" color="0xFFFFFFFF" text="COMING UP"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
+<Label id="moInbox" translation="[56,422]" width="268" height="36" color="0xFFFFFFD9" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="12" /></Label>
 <Label translation="[372,184]" width="300" height="20" color="0xFFFFFFFF" text="MY INVESTMENTS"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
 <Label id="moSym0" translation="[372,206]" width="64" height="26" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="17" /></Label>
 <Label id="moPri0" translation="[440,207]" width="86" height="26" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="16" /></Label>

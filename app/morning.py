@@ -123,6 +123,14 @@ def _markets() -> list[dict]:
     except Exception:
         return []
 
+def _inbox() -> list[dict]:
+    try:
+        from .inbox import digest
+        return digest()
+    except Exception:
+        return []
+
+
 def _portfolio() -> tuple[list, float]:
     try:
         from .markets import portfolio_spark
@@ -199,6 +207,7 @@ def build_morning(room_status: dict | None = None,
         "markets": _markets(),
         "portfolio_spark": _portfolio()[0],
         "portfolio_change": _portfolio()[1],
+        "inbox": _inbox(),
         "sports": _sports(),
         "tech": _tech(),
         "activity": _activity(),
