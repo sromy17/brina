@@ -134,6 +134,12 @@ def _inbox() -> list[dict]:
     except Exception:
         out = []
     try:
+        from .paydays import items as payday_items
+        out = out + payday_items()
+        out.sort(key=lambda r: r.get("date") or "9999")
+    except Exception:
+        pass
+    try:
         from .lookout import items as lookout_items
         out = out + lookout_items()
     except Exception:
@@ -227,6 +233,7 @@ def build_morning(room_status: dict | None = None,
         "mortgage": _mortgage(),
         "ticker_news": _ticker_news(),
         "workout_week": _workout_week(),
+        "workout_streak": _workout_streak(),
         "activity": _activity(),
         "activity_days": _activity_days(),
         "mode": (room_status or {}).get("mode", ""),
@@ -284,24 +291,58 @@ def _ticker_news() -> str:
     return "TECH  " + "   ·   ".join(x[:64] for x in titles[:4])
 
 
+def _workout_days() -> set:
+    """Days with any logged work: the workout log plus
+    workout_seed.json (days he reports to Remy directly,
+    e.g. the Sun-Tue streak before the log caught up)."""
+    days = set()
+    try:
+        from .workout import _load
+        log = _load() or {}
+        for day, entry in log.items():
+            if (entry or {}).get("completed") or (entry or {}).get("camera"):
+                days.add(day)
+    except Exception:
+        pass
+    try:
+        seed = json.loads((Path(__file__).resolve().parent.parent
+                           / "workout_seed.json").read_text())
+        for d in seed.get("extra_days", []):
+            days.add(d)
+    except Exception:
+        pass
+    return days
+
+
 def _workout_week() -> dict:
     """Days with any logged work this Mon-Sun week."""
     try:
         from datetime import timedelta
-        from .workout import _load
-        log = _load() or {}
+        days = _workout_days()
         today = datetime.now(ET).date()
         monday = today - timedelta(days=today.weekday())
-        done = 0
-        for i in range(7):
-            day = (monday + timedelta(days=i)).isoformat()
-            entry = log.get(day) or {}
-            if entry.get("completed") or entry.get("camera"):
-                done += 1
+        done = sum(1 for i in range(7)
+                   if (monday + timedelta(days=i)).isoformat() in days)
         return {"done": done, "goal": 5}
     except Exception:
         return {"done": 0, "goal": 5}
 
+
+def _workout_streak() -> int:
+    """Consecutive logged days ending today (or yesterday
+    -- the streak is alive until a full day is missed)."""
+    try:
+        from datetime import timedelta
+        days = _workout_days()
+        today = datetime.now(ET).date()
+        cur = today if today.isoformat() in days else today - timedelta(days=1)
+        n = 0
+        while cur.isoformat() in days:
+            n += 1
+            cur -= timedelta(days=1)
+        return n
+    except Exception:
+        return 0
 
 def _benchmark():
     try:

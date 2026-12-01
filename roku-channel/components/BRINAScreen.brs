@@ -78,6 +78,7 @@ sub init()
     end for
     m.moClock = N("moClock")
     m.moTicker = N("moTicker") : m.tickN = 0
+    m.moStreak = N("moStreak")
     m.wkBar = []
     for i = 0 to 4
         m.wkBar.push(N("wkBar" + StrI(i).trim()))
@@ -912,6 +913,13 @@ sub fillMorning(d as object)
                 if i < ww.done then m.wkBar[i].color = "0x30D158FF" else m.wkBar[i].color = "0x3A3A3CFF"
             end if
         end for
+    end if
+    if m.moStreak <> invalid then
+        st = 0
+        if d.workout_streak <> invalid then st = d.workout_streak
+        m.moStreak.text = ""
+        if st = 1 then m.moStreak.text = "STREAK · 1 DAY"
+        if st > 1 then m.moStreak.text = "STREAK · " + StrI(st).trim() + " DAYS"
     end if
     gl = []
     gact = d.activity
