@@ -19,3 +19,5 @@ workout_log.json
 # Archives & OS
 *.zip
 .DS_Store
+scripts/run_server_local.sh
+logs-*.log

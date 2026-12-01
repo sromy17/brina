@@ -16,7 +16,7 @@ Morning Assembly button). Steps, each logged, none fatal:
 from __future__ import annotations
 
 
-def fire_assembly(cfg: dict, roku, post, sleep) -> list[str]:
+def fire_assembly(cfg: dict, roku, post, sleep, wake_screen: bool = True) -> list[str]:
     log = []
 
     def step(name, fn):
@@ -27,10 +27,11 @@ def fire_assembly(cfg: dict, roku, post, sleep) -> list[str]:
             log.append(f"FAIL {name}: {e}")
         print(f"[assembly] {log[-1]}", flush=True)
 
-    step("ECP keypress Home (wake)", lambda: roku.keypress("Home"))
-    sleep(2.5)
-    step("ECP launch BRINA channel",
-         lambda: roku.launch(cfg.get("channel") or "dev"))
+    if wake_screen:
+        step("ECP keypress Home (wake)", lambda: roku.keypress("Home"))
+        sleep(2.5)
+        step("ECP launch BRINA channel",
+             lambda: roku.launch(cfg.get("channel") or "dev"))
     step("Sonos greeting (system activate)",
          lambda: post("/api/system/activate"))
     if cfg.get("brief", True):

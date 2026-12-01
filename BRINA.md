@@ -643,3 +643,23 @@ functions. Layer is env-gated (BRINA_LLM=on) and purely
 additive -- brain off = BRINA exactly as before, questions
 get an honest offline clarify. Awaiting his Step 0 (Ollama
 check on the Mac) + BRINA_LLM=on at launch + in-room verify.
+
+## Dec 1, 2026 (evening) -- modern look, automation first, GitHub
+
+- **Design: green + gold RETIRED** (his call -- "old royal").
+  All surfaces now run the modern graphite system: near-black
+  neutrals, white type, ONE signal-blue accent (#4F8CFF),
+  glass panels. The Roku channel already lived there.
+- **Automation over tapping** (his call): the morning now
+  runs itself. The Roku Morning face's first poll of the day
+  (src=roku) fires the spoken assembly once -- he just wakes
+  up, presses Home on the Roku remote, opens BRINA, and his
+  day starts. The /workout page auto-starts his next
+  unfinished exercise. The phone page is demoted to a backup
+  remote; nothing in the morning needs it.
+- **Always-on:** launchd agents (scripts/install_launchd.sh)
+  run the server (caffeinate-wrapped, so the Mac stays
+  awake) and the morning watcher at login, self-restarting.
+- **GitHub is the delivery pipeline** (sromy17/brina):
+  commits land under Shravan's name only; his Mac updates
+  with git pull. Zips are retired.

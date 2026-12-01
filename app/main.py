@@ -820,8 +820,56 @@ if STATIC_DIR.exists():
         return FileResponse(STATIC_DIR / "index.html")
 
 
+# --- morning auto-assembly (Dec 1, 2026, his call: no tapping) ---
+# When the ROKU channel's Morning face asks for its first feed
+# of the morning, he's up: he pressed Home and opened BRINA.
+# That poll IS the trigger -- the spoken assembly fires itself,
+# once a day, no phone, no button. The scheduled watcher stays
+# as the fully hands-free option on top.
+_AUTO_ASSEMBLY = {"date": None}
+
+
+def _fire_assembly_thread(wake_screen: bool) -> None:
+    import threading as _t
+    import time as _time
+
+    from . import roku as _roku
+    from .assembly import fire_assembly
+    from .morning import wake_config
+
+    def _post(path: str) -> None:
+        import urllib.request as _u
+
+        req = _u.Request("http://127.0.0.1:8000" + path, method="POST")
+        with _u.urlopen(req, timeout=10) as resp:
+            resp.read()
+
+    def _go():
+        fire_assembly(wake_config(), _roku, _post, _time.sleep,
+                      wake_screen=wake_screen)
+
+    _t.Thread(target=_go, daemon=True).start()
+
+
+def _maybe_auto_assemble(src: str, payload: dict, fire=None) -> bool:
+    if src != "roku" or not payload.get("is_morning"):
+        return False
+    from .morning import wake_config
+
+    if not wake_config().get("auto_assembly", True):
+        return False
+    import datetime as _dt
+
+    today = _dt.date.today().isoformat()
+    if _AUTO_ASSEMBLY["date"] == today:
+        return False
+    _AUTO_ASSEMBLY["date"] = today
+    (fire or (lambda: _fire_assembly_thread(wake_screen=False)))()
+    return True
+
+
 @app.get("/api/morning")
-async def get_morning():
+async def get_morning(src: str = ""):
     """Morning Mode feed (Dec 1, 2026): the detailed morning
     payload -- weather, meetings, workout list, watchlist,
     sports, tech -- for the Roku morning scene and the phone
@@ -831,32 +879,16 @@ async def get_morning():
 
     from .morning import build_morning
     np = await _a.to_thread(_now_playing)
-    return await _a.to_thread(build_morning, _room_status, np)
+    payload = await _a.to_thread(build_morning, _room_status, np)
+    _maybe_auto_assemble(src, payload)
+    return payload
 
 
 @app.post("/api/morning/start")
 async def morning_start():
-    """The phone's Morning Assembly button: fire the assembly
-    NOW (same sequence as the scheduled watcher, from
-    app/assembly.py) in a background thread -- ECP wake +
-    channel launch, her greeting, the spoken brief."""
-    import threading as _t
-
-    from .assembly import fire_assembly
-    from .morning import wake_config
-    from . import roku as _roku
-
-    def _post(path: str) -> None:
-        import urllib.request as _u
-        req = _u.Request("http://127.0.0.1:8000" + path, method="POST")
-        with _u.urlopen(req, timeout=10) as resp:
-            resp.read()
-
-    def _go():
-        import time as _time
-        fire_assembly(wake_config(), _roku, _post, _time.sleep)
-
-    _t.Thread(target=_go, daemon=True).start()
+    """Manual override (phone button / debugging): fire the
+    full assembly NOW, screen wake included."""
+    _fire_assembly_thread(wake_screen=True)
     return {"ok": True, "started": True}
 
 

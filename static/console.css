@@ -7,7 +7,7 @@
      peripheral until the moment promotes them -- the stage
      rearranges around what matters NOW.
    - Material 3: tonal ladder from ONE seed (forest
-     #0E3B2C), gold as the tertiary accent, type as ROLES
+     #101318), gold as the tertiary accent, type as ROLES
      (display is REGULAR weight -- heavy bold reads "app",
      light-and-huge reads "designed"), 8dp rhythm, radii
      mixed by hierarchy.
@@ -19,15 +19,15 @@
    base. Empty zones COLLAPSE -- nothing earns a box it
    has no data for. */
 :root {
-  --seed: #0E3B2C;
-  --gold: #B99256;
-  --cream: #F7F3EA;
-  --ink: #060d0a;
-  --s1: rgba(18, 46, 34, 0.52);
-  --s2: rgba(24, 58, 42, 0.60);
-  --line: rgba(247, 243, 234, 0.13);
-  --dim: rgba(247, 243, 234, 0.66);
-  --faint: rgba(247, 243, 234, 0.44);
+  --seed: #101318;
+  --gold: #4F8CFF;
+  --cream: #F4F6F8;
+  --ink: #07080A;
+  --s1: rgba(255, 255, 255, 0.05);
+  --s2: rgba(255, 255, 255, 0.08);
+  --line: rgba(235, 240, 245, 0.13);
+  --dim: rgba(235, 240, 245, 0.66);
+  --faint: rgba(235, 240, 245, 0.44);
   --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 * { box-sizing: border-box; }
@@ -58,10 +58,10 @@ body.night { filter: brightness(0.62) sepia(0.35) hue-rotate(-8deg) saturate(0.8
 @keyframes aurora-b { from { transform: translate(30px, 18px) scale(1.05); } to { transform: translate(-40px, -24px) scale(0.98); } }
 #scene .contour { opacity: 0.5; }
 #scene .ring {
-  fill: none; stroke: rgba(185,146,86,0.20); stroke-width: 1;
+  fill: none; stroke: rgba(79,140,255,0.20); stroke-width: 1;
 }
 #scene .ring.dash {
-  stroke-dasharray: 3 9; stroke: rgba(247,243,234,0.16);
+  stroke-dasharray: 3 9; stroke: rgba(235,240,245,0.16);
   animation: spin 260s linear infinite; transform-origin: 0 0;
 }
 #scene .ring.dash.slow { animation-duration: 420s; animation-direction: reverse; }

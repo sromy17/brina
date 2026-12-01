@@ -39,6 +39,7 @@
       "Fri"
     ],
     "channel": "dev",
-    "brief": true
+    "brief": true,
+    "auto_assembly": true
   }
 }

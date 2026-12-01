@@ -60,6 +60,10 @@ async function loadPicker() {
     return b;
   }));
   if (!workouts.length) box.innerHTML = '<div class="pick">No workout list yet — it lives in morning_config.json</div>';
+  // Automation (Dec 1, 2026): opening this page starts the
+  // next unfinished exercise by itself -- no tapping through.
+  const next = workouts.find((x) => !x.done);
+  if (next) setTimeout(() => startExercise(next), 350);
 }
 
 function startExercise(w) {
@@ -246,8 +250,8 @@ function onResults(res) {
   const lm = res.poseLandmarks;
   if (!lm) return;
   if (window.drawConnectors && window.POSE_CONNECTIONS) {
-    drawConnectors(ctx, lm, POSE_CONNECTIONS, { color: "rgba(185,146,86,0.85)", lineWidth: 3 });
-    drawLandmarks(ctx, lm, { color: "#F7F3EA", lineWidth: 1, radius: 3 });
+    drawConnectors(ctx, lm, POSE_CONNECTIONS, { color: "rgba(79,140,255,0.85)", lineWidth: 3 });
+    drawLandmarks(ctx, lm, { color: "#F4F6F8", lineWidth: 1, radius: 3 });
   }
   if (!S || !S.counter || S.resting) return;
   const [L, R] = KINDS[S.kind].joints;

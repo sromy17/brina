@@ -1,18 +1,18 @@
 /* BRINA Morning Mode -- the instrument, morning edition.
-   Same design system as the Console v3 (tonal forest ladder,
-   gold tertiary, light display type, aurora + etched dots),
+   Design system (Dec 1, 2026, his call): modern graphite --
+   near-black neutrals, white type, one signal-blue accent.
    composed for the first screen of the day: greeting and
    weather as the hero, the day and the workout list as the
    body, markets/sports/tech as a quiet rail. */
 :root {
-  --gold: #B99256;
-  --cream: #F7F3EA;
-  --ink: #050b08;
-  --s1: rgba(18, 46, 34, 0.55);
-  --s2: rgba(24, 58, 42, 0.62);
-  --line: rgba(247, 243, 234, 0.13);
-  --dim: rgba(247, 243, 234, 0.68);
-  --faint: rgba(247, 243, 234, 0.45);
+  --gold: #4F8CFF;
+  --cream: #F4F6F8;
+  --ink: #07080A;
+  --s1: rgba(255, 255, 255, 0.05);
+  --s2: rgba(255, 255, 255, 0.08);
+  --line: rgba(235, 240, 245, 0.13);
+  --dim: rgba(235, 240, 245, 0.68);
+  --faint: rgba(235, 240, 245, 0.45);
   --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 * { box-sizing: border-box; }
@@ -25,11 +25,11 @@ body {
 .aurora { position: fixed; border-radius: 50%; filter: blur(70px); z-index: 0; pointer-events: none; }
 .aurora.a { width: 55vw; height: 55vw; left: -12vw; top: -18vw; background: rgba(23, 87, 60, 0.5); animation: drift 100s ease-in-out infinite alternate; }
 .aurora.b { width: 48vw; height: 48vw; right: -10vw; bottom: -16vw; background: rgba(15, 77, 92, 0.38); animation: drift 130s ease-in-out infinite alternate-reverse; }
-.aurora.c { width: 30vw; height: 30vw; right: 16vw; top: -10vw; background: rgba(185, 146, 86, 0.16); animation: drift 150s ease-in-out infinite alternate; }
+.aurora.c { width: 30vw; height: 30vw; right: 16vw; top: -10vw; background: rgba(79, 140, 255, 0.16); animation: drift 150s ease-in-out infinite alternate; }
 @keyframes drift { from { transform: translate(-2vw, -1vw) scale(1); } to { transform: translate(2.5vw, 1.5vw) scale(1.07); } }
 .dotfield {
   position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.05;
-  background-image: radial-gradient(rgba(247,243,234,0.9) 1px, transparent 1.3px);
+  background-image: radial-gradient(rgba(235,240,245,0.9) 1px, transparent 1.3px);
   background-size: 34px 34px;
   -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 72%);
           mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 72%);
@@ -53,23 +53,23 @@ body {
 .panel {
   background: var(--s1); border: 1px solid var(--line); border-radius: 24px;
   padding: 20px 22px; backdrop-filter: blur(18px) saturate(1.2);
-  box-shadow: 0 12px 34px rgba(0,0,0,0.30), inset 0 1px 0 rgba(247,243,234,0.06);
+  box-shadow: 0 12px 34px rgba(0,0,0,0.30), inset 0 1px 0 rgba(235,240,245,0.06);
 }
-.panel.accent { background: var(--s2); border-color: rgba(185,146,86,0.35); }
+.panel.accent { background: var(--s2); border-color: rgba(79,140,255,0.35); }
 .panel h3 { margin: 0 0 12px; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
 .panel h3 .src { color: var(--faint); letter-spacing: 0.08em; text-transform: none; font-weight: 400; margin-left: 8px; }
 ul.rows { list-style: none; margin: 0; padding: 0; }
-ul.rows li { display: flex; gap: 14px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid rgba(247,243,234,0.07); font-size: 18px; }
+ul.rows li { display: flex; gap: 14px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid rgba(235,240,245,0.07); font-size: 18px; }
 ul.rows li:last-child { border-bottom: none; }
 ul.rows .t { color: var(--gold); font-variant-numeric: tabular-nums; min-width: 86px; font-size: 16px; }
 ul.rows.slim li { font-size: 15.5px; padding: 5.5px 0; }
 ul.checks li { cursor: pointer; }
 ul.checks .box {
   flex: none; width: 21px; height: 21px; border-radius: 7px; align-self: center;
-  border: 1.5px solid rgba(185,146,86,0.6); display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid rgba(79,140,255,0.6); display: inline-flex; align-items: center; justify-content: center;
   color: transparent; font-size: 14px; transition: all 0.3s var(--ease);
 }
-ul.checks li.done .box { background: var(--gold); color: #12291d; }
+ul.checks li.done .box { background: var(--gold); color: #FFFFFF; }
 ul.checks li.done .wname { color: var(--faint); text-decoration: line-through; }
 ul.checks .wdetail { color: var(--dim); font-size: 15px; margin-left: auto; font-variant-numeric: tabular-nums; }
 .foot { color: var(--faint); font-size: 13.5px; margin-top: 12px; }
@@ -82,7 +82,7 @@ ul.checks .wdetail { color: var(--dim); font-size: 15px; margin-left: auto; font
 .headline b { color: var(--cream); font-weight: 600; letter-spacing: 0.06em; font-size: 12.5px; text-transform: uppercase; margin-right: 7px; }
 a.headline:hover { color: var(--gold); }
 ol.tech { list-style: none; margin: 0; padding: 0; counter-reset: t; }
-ol.tech li { padding: 5px 0; font-size: 15px; border-bottom: 1px solid rgba(247,243,234,0.06); }
+ol.tech li { padding: 5px 0; font-size: 15px; border-bottom: 1px solid rgba(235,240,245,0.06); }
 ol.tech li:last-child { border-bottom: none; }
 ol.tech .idx { color: var(--gold); font-size: 11.5px; letter-spacing: 0.1em; margin-right: 9px; }
 ol.tech a { color: var(--dim); text-decoration: none; }

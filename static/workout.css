@@ -1,9 +1,9 @@
 /* BRINA camera workout (Dec 1, 2026) -- the Fitness Coach
    surface: camera stage, huge rep HUD, tap fallback. */
 :root {
-  --gold: #B99256; --cream: #F7F3EA; --ink: #050b08;
-  --s1: rgba(18, 46, 34, 0.55); --line: rgba(247,243,234,0.13);
-  --dim: rgba(247,243,234,0.68); --faint: rgba(247,243,234,0.45);
+  --gold: #4F8CFF; --cream: #F4F6F8; --ink: #07080A;
+  --s1: rgba(255, 255, 255, 0.05); --line: rgba(235,240,245,0.13);
+  --dim: rgba(235,240,245,0.68); --faint: rgba(235,240,245,0.45);
   --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -50,7 +50,7 @@ body { margin: 0; background: var(--ink); color: var(--cream); font-family: -app
 .hud-set { position: absolute; top: -46px; right: 18px; background: rgba(0,0,0,0.55); padding: 5px 12px; border-radius: 999px; font-size: 14px; }
 .tap {
   width: 100%; min-height: 84px; margin-top: 14px; border: none; border-radius: 20px;
-  background: var(--gold); color: #12291d; font-size: 22px; font-weight: 700; font-family: inherit; cursor: pointer;
+  background: var(--gold); color: #FFFFFF; font-size: 22px; font-weight: 700; font-family: inherit; cursor: pointer;
 }
 .tap:active { transform: scale(0.985); }
 .rest { text-align: center; padding: 22px 0 6px; }
@@ -59,14 +59,14 @@ body { margin: 0; background: var(--ink); color: var(--cream); font-family: -app
 .controls { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
 .btn {
   flex: 1; min-height: 50px; border-radius: 14px; border: 1px solid var(--line); cursor: pointer;
-  background: rgba(247,243,234,0.06); color: var(--cream); font-size: 15.5px; font-family: inherit; padding: 0 8px;
+  background: rgba(235,240,245,0.06); color: var(--cream); font-size: 15.5px; font-family: inherit; padding: 0 8px;
 }
-.btn.gold { background: var(--gold); color: #12291d; border-color: var(--gold); font-weight: 650; }
+.btn.gold { background: var(--gold); color: #FFFFFF; border-color: var(--gold); font-weight: 650; }
 .status { color: var(--dim); font-size: 14.5px; margin-top: 12px; min-height: 20px; text-align: center; }
 
 .cam-pick { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
 .cam-pick label { color: var(--dim); font-size: 14.5px; }
 .cam-pick select {
   flex: 1; min-height: 44px; border-radius: 12px; border: 1px solid var(--line);
-  background: rgba(247,243,234,0.06); color: var(--cream); font-family: inherit; font-size: 15px; padding: 0 10px;
+  background: rgba(235,240,245,0.06); color: var(--cream); font-family: inherit; font-size: 15px; padding: 0 10px;
 }
