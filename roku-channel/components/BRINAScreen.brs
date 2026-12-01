@@ -167,6 +167,18 @@ sub init()
     m.fadeTimer.repeat = true
     m.fadeTimer.observeField("fire", "onFadeTick")
     m.video.observeField("state", "onVideoState")
+    m.bootTimer = CreateObject("roSGNode", "Timer")
+    m.bootTimer.duration = 0.05
+    m.bootTimer.repeat = true
+    m.bootTimer.observeField("fire", "onBootFade")
+    m.fadeInTimer = CreateObject("roSGNode", "Timer")
+    m.fadeInTimer.duration = 0.04
+    m.fadeInTimer.repeat = true
+    m.fadeInTimer.observeField("fire", "onFadeIn")
+    m.fadeInNode = invalid
+    m.bootReady = false
+    m.bootFading = false
+    m.workoutSel = 0
     m.clockTask = CreateObject("roSGNode", "ClockTask")
     m.clockTask.observeField("timestring", "onClock")
     m.clockTask.control = "RUN"
@@ -177,6 +189,13 @@ sub init()
     m.moTask.observeField("data", "onMorning")
     m.moTask.control = "RUN"
     m.bootg = N("bootg") : m.bootT = 0
+    m.bootHint = N("bootHint")
+    m.moCandleG = N("moCandleG")
+    m.candW = [] : m.candB = []
+    for i = 0 to 29
+        m.candW.push(N("cw" + StrI(i).trim()))
+        m.candB.push(N("cb" + StrI(i).trim()))
+    end for
     m.bootaudio = N("bootaudio")
     if m.bootaudio <> invalid then
         bcn = CreateObject("roSGNode", "ContentNode")
@@ -184,13 +203,49 @@ sub init()
         m.bootaudio.content = bcn
         m.bootaudio.control = "play"
     end if
+    setFace(3)
     m.top.setFocus(true)
+end sub
+
+sub onBootFade()
+    if m.bootg = invalid then
+        m.bootTimer.control = "stop"
+        return
+    end if
+    op = m.bootg.opacity - 0.07
+    if op <= 0 then
+        m.bootg.opacity = 0
+        m.bootg.visible = false
+        m.bootTimer.control = "stop"
+    else
+        m.bootg.opacity = op
+    end if
+end sub
+
+sub onFadeIn()
+    nd = m.fadeInNode
+    if nd = invalid then
+        m.fadeInTimer.control = "stop"
+        return
+    end if
+    op = nd.opacity + 0.23
+    if op >= 1.0 then
+        nd.opacity = 1.0
+        m.fadeInTimer.control = "stop"
+        m.fadeInNode = invalid
+    else
+        nd.opacity = op
+    end if
 end sub
 
 sub onClock()
     if m.bootg <> invalid and m.bootg.visible = true then
         m.bootT = m.bootT + 1
-        if m.bootT >= 5 then m.bootg.visible = false
+        if m.bootT >= 12 and m.bootReady <> true and m.bootHint <> invalid then m.bootHint.text = "STILL CONNECTING -- CHECK THE MAC SERVER"
+        if m.bootReady = true and m.bootT >= 2 and m.bootFading <> true then
+            m.bootFading = true
+            m.bootTimer.control = "start"
+        end if
     end if
     m.clockL.text = m.clockTask.timestring
     m.dateL.text = m.clockTask.datestring
@@ -672,6 +727,7 @@ sub setFace(n as integer)
     m.hint.visible = (n <> 1 and n <> 4 and n <> 5)
     m.dimveil.opacity = 0
     if n = 2 then m.dimveil.opacity = 0.6
+    if n = 4 or n = 5 then m.dimveil.opacity = 0.55
     m.pillg.visible = (n < 3)
     if n = 1 then
         m.tickerText.translation = [0, 15]
@@ -687,6 +743,18 @@ sub setFace(n as integer)
         if n = 3 and m.moData <> invalid then fillMorning(m.moData)
         if n = 4 and m.moData <> invalid then fillMoney(m.moData)
         if n = 5 and m.moData <> invalid then fillChart(m.moData)
+    end if
+    grp = invalid
+    if n = 0 then grp = m.gHome
+    if n = 1 then grp = m.gDense
+    if n = 2 then grp = m.gMusic
+    if n = 3 then grp = m.gMorning
+    if n = 4 then grp = m.gMoney
+    if n = 5 then grp = m.gChart
+    if grp <> invalid then
+        grp.opacity = 0.3
+        m.fadeInNode = grp
+        m.fadeInTimer.control = "start"
     end if
 end sub
 
@@ -810,6 +878,7 @@ sub onMorning()
     if d = invalid then return
     m.moData = d
     fillMorning(d)
+    if m.bootReady <> true then m.bootReady = true
     if d.is_morning = true and not m.moPromoted and m.face = 0 then
         m.moPromoted = true
         setFace(3)
@@ -836,8 +905,7 @@ sub fillMorning(d as object)
         if npx.artist <> invalid then m.moMuArtist.text = npx.artist
         if m.moArt <> invalid and npx.art_uri <> invalid and npx.art_uri <> "" and npx.art_uri <> m.moArtUri then
             m.moArtUri = npx.art_uri
-            ' poster uri held back this round (bisect)
-            ' m.moArt.uri = npx.art_uri
+            m.moArt.uri = npx.art_uri
         end if
         m.moHasTrack = true
         if npx.playing = true then
@@ -871,7 +939,7 @@ sub fillMorning(d as object)
         end for
     end if
     if lines.count() = 0 then
-        m.moMeet.text = "No meetings found."
+        m.moMeet.text = "Nothing scheduled today."
     else
         m.moMeet.text = joinLines(lines)
     end if
@@ -893,6 +961,11 @@ sub fillMorning(d as object)
             if Left(det, 1) = "✓" then det = Mid(det, 10)
             line = wk[i].name
             if det <> "" then line = line + " " + det
+            mark = "[ ] "
+            if wk[i].done = true then mark = "[x] "
+            pre = " "
+            if m.workoutSel <> invalid and i = m.workoutSel then pre = ">"
+            line = pre + mark + line
             if wk[i].group = "upper" then upper.push(line) else knee.push(line)
         end for
     end if
@@ -906,13 +979,7 @@ sub fillMorning(d as object)
             if i < mk.count() then
                 fillRow(m.moSym[i], m.moPri[i], m.moBad[i], mk[i])
                 drawSpark(i, mk[i].spark, mk[i].change_pct >= 0)
-                if m.moSub[i] <> invalid then
-                    if mk[i].day_high <> invalid and mk[i].day_low <> invalid then
-                        m.moSub[i].text = "H $" + fmtNum(mk[i].day_high) + " · L $" + fmtNum(mk[i].day_low)
-                    else
-                        m.moSub[i].text = ""
-                    end if
-                end if
+                if m.moSub[i] <> invalid then m.moSub[i].text = ""
             else
                 if m.moSparkG[i] <> invalid then m.moSparkG[i].visible = false
                 if m.moSub[i] <> invalid then m.moSub[i].text = ""
@@ -972,7 +1039,7 @@ sub fillMorning(d as object)
     if wx <> invalid and wx.hourly <> invalid then
         tp = wx.hourly.temps
         if tp <> invalid and tp.count() > 6 then
-            m.sparkW = 380.0 : m.sparkH = 56.0
+            m.sparkW = 380.0 : m.sparkH = 44.0
             drawSpark(7, tp, true, invalid, "0xFFFFFFFF")
         end if
         rn = wx.hourly.rain
@@ -984,7 +1051,7 @@ sub fillMorning(d as object)
                     bh = rv * 0.2
                     if bh > 20 then bh = 20
                     m.rainBar[i].height = bh
-                    m.rainBar[i].translation = [446 + i * 16, 117 - bh]
+                    m.rainBar[i].translation = [856 + i * 16, 140 - bh]
                     m.rainBar[i].visible = (bh >= 1)
                 end if
             end for
@@ -1028,12 +1095,15 @@ sub fillMorning(d as object)
         gc = 0
         if gdays <> invalid and i < gdays.count() then gc = gdays[i]
         gtot = gtot + gc
-        gop = 0.12
-        if gc = 1 then gop = 0.4
-        if gc = 2 then gop = 0.65
-        if gc = 3 then gop = 0.85
-        if gc >= 4 then gop = 1.0
-        if m.moBlk[i] <> invalid then m.moBlk[i].opacity = gop
+        gcol = "0xFFFFFF26"
+        if gc = 1 then gcol = "0x30D15866"
+        if gc = 2 then gcol = "0x30D15899"
+        if gc = 3 then gcol = "0x30D158CC"
+        if gc >= 4 then gcol = "0x30D158FF"
+        if m.moBlk[i] <> invalid then
+            m.moBlk[i].color = gcol
+            m.moBlk[i].opacity = 1.0
+        end if
     end for
     if gdays <> invalid and gdays.count() > 0 then
         m.moGitTot.text = StrI(gtot).trim() + " commits · last 35 days"
@@ -1051,8 +1121,7 @@ sub fillMorning(d as object)
         end for
         if tech.count() > 0 and m.moTechImg <> invalid and tech[0].image <> invalid and tech[0].image <> "" and tech[0].image <> m.techImgUri then
             m.techImgUri = tech[0].image
-            ' poster uri held back this round (bisect)
-            ' m.moTechImg.uri = tech[0].image
+            m.moTechImg.uri = tech[0].image
         end if
     end if
     if tl.count() = 0 then tl.push("No tech headlines.")
@@ -1071,22 +1140,17 @@ sub drawSpark(idx as integer, pts as object, up as boolean, pts2 = invalid as ob
         return
     end if
     g.visible = true
-    need = pts.count() - 1
-    need2 = 0
-    if pts2 <> invalid and pts2.count() > 1 then need2 = pts2.count() - 1
-    segs = g.getChildren(-1, 0)
-    while segs.count() < need + need2
-        r = CreateObject("roSGNode", "Rectangle")
-        r.height = 2
-        g.appendChild(r)
-        segs = g.getChildren(-1, 0)
-    end while
+    W = m.sparkW : H = m.sparkH
+    stp = 3.0 : dotS = 3
+    if W > 200 then
+        stp = 4.0 : dotS = 4
+    end if
     lo = pts[0] : hi = pts[0]
     for each v in pts
         if v < lo then lo = v
         if v > hi then hi = v
     end for
-    if need2 > 0 then
+    if pts2 <> invalid and pts2.count() > 1 then
         for each v in pts2
             if v < lo then lo = v
             if v > hi then hi = v
@@ -1097,37 +1161,116 @@ sub drawSpark(idx as integer, pts as object, up as boolean, pts2 = invalid as ob
     col = "0xFF453AFF"
     if up then col = "0x30D158FF"
     if colOv <> "" then col = colOv
-    W = m.sparkW : H = m.sparkH
-    for j = 0 to need - 1
-        r = segs[j]
-        x1 = j * W / need
+    n = pts.count()
+    need = 0
+    for j = 0 to n - 2
+        need = need + Int(W / (n - 1) / stp) + 2
+    end for
+    n2 = 0
+    need2 = 0
+    if pts2 <> invalid and pts2.count() > 1 then
+        n2 = pts2.count()
+        for j = 0 to n2 - 2
+            need2 = need2 + Int(W / (n2 - 1) / stp) + 2
+        end for
+    end if
+    segs = g.getChildren(-1, 0)
+    while segs.count() < need + need2
+        r = CreateObject("roSGNode", "Rectangle")
+        g.appendChild(r)
+        segs = g.getChildren(-1, 0)
+    end while
+    di = 0
+    for j = 0 to n - 2
+        x1 = j * W / (n - 1)
         y1 = H - ((pts[j] - lo) / span) * (H - 4) - 2
-        x2 = (j + 1) * W / need
+        x2 = (j + 1) * W / (n - 1)
         y2 = H - ((pts[j + 1] - lo) / span) * (H - 4) - 2
-        dx = x2 - x1 : dy = y2 - y1
-        r.translation = [x1, y1 - 1]
-        r.width = Sqr(dx * dx + dy * dy)
-        r.rotation = Atn(dy / dx)
-        r.color = col
-        r.height = 2
-        r.visible = true
+        steps = Int((x2 - x1) / stp)
+        if steps < 1 then steps = 1
+        for s = 0 to steps
+            tt = s / steps
+            r = segs[di]
+            r.translation = [x1 + (x2 - x1) * tt - dotS / 2, y1 + (y2 - y1) * tt - dotS / 2]
+            r.width = dotS : r.height = dotS : r.rotation = 0
+            r.color = col
+            r.visible = true
+            di = di + 1
+        end for
     end for
-    for k = 0 to need2 - 1
-        r = segs[need + k]
-        x1 = k * W / need2
-        y1 = H - ((pts2[k] - lo) / span) * (H - 4) - 2
-        x2 = (k + 1) * W / need2
-        y2 = H - ((pts2[k + 1] - lo) / span) * (H - 4) - 2
-        dx = x2 - x1 : dy = y2 - y1
-        r.translation = [x1, y1 - 1]
-        r.width = Sqr(dx * dx + dy * dy)
-        r.rotation = Atn(dy / dx)
-        r.color = "0xFFFFFF59"
-        r.height = 1
-        r.visible = true
-    end for
-    for j = need + need2 to segs.count() - 1
+    if need2 > 0 then
+        for j = 0 to n2 - 2
+            x1 = j * W / (n2 - 1)
+            y1 = H - ((pts2[j] - lo) / span) * (H - 4) - 2
+            x2 = (j + 1) * W / (n2 - 1)
+            y2 = H - ((pts2[j + 1] - lo) / span) * (H - 4) - 2
+            steps = Int((x2 - x1) / stp)
+            if steps < 1 then steps = 1
+            for s = 0 to steps
+                tt = s / steps
+                r = segs[di]
+                r.translation = [x1 + (x2 - x1) * tt - 1, y1 + (y2 - y1) * tt - 1]
+                r.width = 2 : r.height = 2 : r.rotation = 0
+                r.color = "0xFFFFFF59"
+                r.visible = true
+                di = di + 1
+            end for
+        end for
+    end if
+    for j = di to segs.count() - 1
         segs[j].visible = false
+    end for
+end sub
+
+sub drawCandles(cs as object)
+    g = m.moCandleG
+    if g = invalid then return
+    if cs = invalid or cs.count() = 0 then
+        g.visible = false
+        return
+    end if
+    g.visible = true
+    W = 1140.0 : H = 380.0
+    lo = cs[0].l : hi = cs[0].h
+    for each c in cs
+        if c.l < lo then lo = c.l
+        if c.h > hi then hi = c.h
+    end for
+    span = hi - lo
+    if span <= 0 then span = 1
+    n = cs.count()
+    slot = W / n
+    for i = 0 to 29
+        wk = m.candW[i] : bd = m.candB[i]
+        if wk <> invalid and bd <> invalid then
+            if i < n then
+                c = cs[i]
+                cx = i * slot + slot / 2
+                yH = H - ((c.h - lo) / span) * (H - 8) - 4
+                yL = H - ((c.l - lo) / span) * (H - 8) - 4
+                yO = H - ((c.o - lo) / span) * (H - 8) - 4
+                yC = H - ((c.c - lo) / span) * (H - 8) - 4
+                col = "0x30D158FF"
+                if c.c < c.o then col = "0xFF453AFF"
+                yTop = yO
+                yBot = yC
+                if yC < yO then
+                    yTop = yC
+                    yBot = yO
+                end if
+                bh = yBot - yTop
+                if bh < 2 then bh = 2
+                wk.translation = [cx - 1, yH]
+                wk.width = 2 : wk.height = yL - yH
+                wk.color = col : wk.visible = true
+                bd.translation = [cx - 11, yTop]
+                bd.width = 22 : bd.height = bh
+                bd.color = col : bd.visible = true
+            else
+                wk.visible = false
+                bd.visible = false
+            end if
+        end if
     end for
 end sub
 
@@ -1229,7 +1372,11 @@ sub fillChart(d as object)
             m.moChHL.text = "LAST 30 DAYS"
         end if
     end if
-    if s.spark <> invalid and s.spark.count() > 1 then
+    if s.candles <> invalid and s.candles.count() > 4 then
+        if m.moSparkG[8] <> invalid then m.moSparkG[8].visible = false
+        drawCandles(s.candles)
+    else if s.spark <> invalid and s.spark.count() > 1 then
+        if m.moCandleG <> invalid then m.moCandleG.visible = false
         m.sparkW = 1140.0 : m.sparkH = 380.0
         drawSpark(8, s.spark, s.change_pct >= 0)
     end if

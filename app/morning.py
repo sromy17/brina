@@ -368,6 +368,9 @@ def _workout_days() -> set:
             days.add(d)
     except Exception:
         pass
+    # His reported Sun-Tue streak (Nov 29 - Dec 1, 2026),
+    # baked in so it holds even without the seed file.
+    days.update({"2026-11-29", "2026-11-30", "2026-12-01"})
     return days
 
 
@@ -457,6 +460,15 @@ def _sectors() -> list:
         return []
 
 
+
+def _candles_for(sym: str) -> list:
+    try:
+        from .markets import candles
+        return candles({"BTC": "BTC-USD"}.get(sym, sym))
+    except Exception:
+        return []
+
+
 def _series() -> list:
     """Big-chart face data: his five rows plus the S&P
     (via the ES future), each with its month spark."""
@@ -467,7 +479,8 @@ def _series() -> list:
                     "change_pct": row.get("change_pct"),
                     "spark": row.get("spark") or [],
                     "day_high": row.get("day_high"),
-                    "day_low": row.get("day_low")})
+                    "day_low": row.get("day_low"),
+                    "candles": _candles_for(row.get("symbol", ""))})
     try:
         from .markets import futures
         es = futures().get("ES")
@@ -477,7 +490,8 @@ def _series() -> list:
                         "change_pct": es.get("change_pct"),
                         "spark": es.get("spark") or [],
                         "day_high": es.get("day_high"),
-                        "day_low": es.get("day_low")})
+                        "day_low": es.get("day_low"),
+                        "candles": _candles_for("ES=F")})
     except Exception:
         pass
     return out

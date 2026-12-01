@@ -201,3 +201,44 @@ def sectors() -> list[dict]:
     if out:
         _sec_cache.update(at=time.time(), data=out)
     return out
+
+
+_candle_cache: dict = {"at": 0.0, "data": {}}
+
+
+def candles(sym: str, points: int = 30) -> list[dict]:
+    """Daily OHLC candles for the big-chart face, from
+    the same Yahoo chart payload as the closes. Cached
+    5 min; degrades to the last good set, then []."""
+    now = time.time()
+    hit = _candle_cache["data"].get(sym)
+    if hit and now - _candle_cache["at"] < _TTL:
+        return hit
+    out = []
+    try:
+        payload = _fetch_chart(sym)
+        result = (payload.get("chart") or {}).get("result") or []
+        node = result[0]
+        q = ((node.get("indicators") or {}).get("quote")
+             or [{}])[0]
+        o = q.get("open") or []
+        h = q.get("high") or []
+        l = q.get("low") or []
+        c = q.get("close") or []
+        n = min(len(o), len(h), len(l), len(c))
+        for i in range(n):
+            if None in (o[i], h[i], l[i], c[i]):
+                continue
+            out.append({"o": round(float(o[i]), 2),
+                        "h": round(float(h[i]), 2),
+                        "l": round(float(l[i]), 2),
+                        "c": round(float(c[i]), 2)})
+        out = out[-points:]
+    except Exception:
+        out = []
+    if not out and hit:
+        return hit
+    if out:
+        _candle_cache["data"][sym] = out
+        _candle_cache["at"] = now
+    return out

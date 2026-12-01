@@ -90,6 +90,24 @@ async def _warm_up():
             _t.Thread(target=_keep_fresh, daemon=True).start()
         except Exception:
             pass
+        try:
+            from .morning import build_morning
+            build_morning({}, None)  # warm every feed cache so
+            # the Roku's first poll answers instantly (Dec 1,
+            # 2026: a cold first poll took ~23s in his room)
+
+            def _keep_morning_fresh():
+                import time as _time2
+                while True:
+                    _time2.sleep(240)
+                    try:
+                        build_morning({}, None)
+                    except Exception:
+                        pass
+
+            _t.Thread(target=_keep_morning_fresh, daemon=True).start()
+        except Exception:
+            pass
 
     _t.Thread(target=_warm, daemon=True).start()
 
