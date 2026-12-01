@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#050b08">
+<title>BRINA</title>
+<link rel="stylesheet" href="/static/phone.css">
+</head>
+<body>
+<div class="aurora a"></div><div class="aurora b"></div>
+<main class="phone">
+  <header class="p-head">
+    <div>
+      <div class="wordmark">BRINA</div>
+      <div class="p-sub">Home Control</div>
+    </div>
+    <div class="p-clock" id="p-clock">--:--</div>
+  </header>
+
+  <section class="card hero">
+    <div class="hero-line">Start the whole morning with one tap</div>
+    <button id="btn-assembly" class="assembly">☀&ensp;Morning Assembly</button>
+    <div class="hero-status" id="assembly-status">Wakes the screen, opens BRINA, greets you, reads the brief.</div>
+    <div class="wake-row">
+      <div>
+        <div class="wake-title">Scheduled wake</div>
+        <div class="wake-detail" id="wake-detail">—</div>
+      </div>
+      <button id="wake-toggle" class="switch" aria-label="Toggle scheduled wake"><span></span></button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Ask BRINA</h3>
+    <div class="ask-row">
+      <input id="ask-input" type="text" placeholder="“make it cozy” · “is it gonna rain?”" autocomplete="off">
+      <button id="ask-btn">Ask</button>
+    </div>
+    <div class="stage-line" id="ask-reply"></div>
+    <div class="wake-detail" id="ask-status"></div>
+  </section>
+
+  <section class="card">
+    <h3>Room Mode</h3>
+    <div class="modes" id="modes">
+      <button data-mode="work">Work</button>
+      <button data-mode="relax">Relax</button>
+      <button data-mode="workout">Workout</button>
+      <button data-mode="sleep">Sleep</button>
+      <button data-mode="off">Off</button>
+    </div>
+    <div class="stage-line" id="stage-line"></div>
+  </section>
+
+  <section class="card">
+    <h3>Music</h3>
+    <div class="np" id="np-line">Nothing playing</div>
+    <div class="transport">
+      <button id="btn-prev" aria-label="Previous">⏮</button>
+      <button id="btn-play" class="big" aria-label="Play or pause">⏯</button>
+      <button id="btn-next" aria-label="Next">⏭</button>
+    </div>
+    <input type="range" id="volume" min="0" max="50" value="25" aria-label="Volume">
+  </section>
+
+  <section class="card">
+    <h3>Morning Workout</h3>
+    <div class="np" id="workout-line">—</div>
+    <div class="row-btns">
+      <a class="btn gold" href="/workout">Camera workout</a>
+      <button class="btn" id="btn-summary">Hear summary</button>
+    </div>
+    <div class="row-btns">
+      <a class="btn" href="/morning">Morning screen</a>
+      <a class="btn" href="/">Full dashboard</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Roku Screen</h3>
+    <div class="row-btns">
+      <button class="btn" id="btn-roku-home">Wake / Home</button>
+      <button class="btn" id="btn-roku-launch">Open BRINA</button>
+    </div>
+    <div class="row-btns">
+      <button class="btn" id="btn-face-up">Face ▲</button>
+      <button class="btn" id="btn-face-down">Face ▼</button>
+    </div>
+  </section>
+
+  <footer class="p-foot">BRINA · Bedroom · on your home network</footer>
+</main>
+<script src="/static/phone.js"></script>
+</body>
+</html>

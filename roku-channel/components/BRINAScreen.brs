@@ -1,0 +1,784 @@
+' BRINAScreen v2.6 (Nov 6, 2026): THREE MODES, his call --
+' 0 HOME: background, time, weather. Nothing else.
+' 1 DENSE: the everything wall -- sports, portfolio with
+'    spark chart, tech & AI with article photos, weather,
+'    calendar, top alert with photo, and the (slowed)
+'    scrolling ticker along the bottom.
+' 2 MUSIC: the screen dims, big album art, small clock.
+' UP/DOWN cycles modes. Accent adapts to the wallpaper
+' (systemOrange warm / systemBlue cool). Tiny BRINA chip
+' only -- no STANDBY, ever. Survival rules unchanged:
+' self-contained tasks, StrI always trimmed, invalid
+' guards in per-second callbacks.
+
+function N(id as string) as object
+    return m.top.findNode(id)
+end function
+
+sub init()
+    m.server = "BRINA_SERVER_URL"
+    m.clockg = N("clockg")
+    m.miniG = N("miniG")
+    m.clockL = N("clock")
+    m.dateL = N("dateline")
+    m.miniClockL = N("miniClock")
+    m.miniDateL = N("miniDate")
+    m.pill = N("pilltext")
+    m.dot = N("dot")
+    m.pillg = N("pillg")
+    m.hint = N("hint")
+    m.video = N("wallpaper")
+    m.dimveil = N("dimveil")
+    ' home
+    m.gHome = N("gHome")
+    m.hmTemp = N("hmTemp") : m.hmSky = N("hmSky") : m.hmFc = N("hmFc")
+    ' dense
+    m.gDense = N("gDense")
+    m.deSports = N("deSports")
+    m.deSym = [] : m.dePri = [] : m.deBad = []
+    for i = 0 to 2
+        m.deSym.push(N("deSym" + StrI(i).trim()))
+        m.dePri.push(N("dePri" + StrI(i).trim()))
+        m.deBad.push(N("deBad" + StrI(i).trim()))
+    end for
+    m.spark = []
+    for k = 0 to 19
+        m.spark.push(N("sp" + StrI(k).trim()))
+    end for
+    m.deTechImg = N("deTechImg")
+    m.deTechTop = N("deTechTop") : m.deTechList = N("deTechList")
+    m.deTemp = N("deTemp") : m.deWea = N("deWea") : m.deFc = N("deFc")
+    m.deCal = N("deCal")
+    m.alImg = N("alImg") : m.alTeam = N("alTeam")
+    m.alHead = N("alHead") : m.alDesc = N("alDesc")
+    m.tickerText = N("tickerText")
+    m.tickerHalf = 0
+    m.tickerTimer = CreateObject("roSGNode", "Timer")
+    m.tickerTimer.duration = 0.06
+    m.tickerTimer.repeat = true
+    m.tickerTimer.observeField("fire", "onTickScroll")
+    ' morning
+    m.gMorning = N("gMorning")
+    m.moGreet = N("moGreet") : m.moDay = N("moDay")
+    m.moMeet = N("moMeet") : m.moMeetSrc = N("moMeetSrc")
+    m.moWork = N("moWork") : m.moSports = N("moSports")
+    m.moTech = N("moTech")
+    m.moSym = [] : m.moPri = [] : m.moBad = []
+    for i = 0 to 2
+        m.moSym.push(N("moSym" + StrI(i).trim()))
+        m.moPri.push(N("moPri" + StrI(i).trim()))
+        m.moBad.push(N("moBad" + StrI(i).trim()))
+    end for
+    m.moData = invalid
+    m.moPromoted = false
+    ' music
+    m.gMusic = N("gMusic")
+    m.muArt = N("muArt") : m.muTitle = N("muTitle")
+    m.muArtist = N("muArtist") : m.muState = N("muState")
+    m.eqMusic = []
+    for i = 1 to 5
+        nd = N("muEq" + StrI(i).trim())
+        if nd <> invalid then m.eqMusic.push(nd)
+    end for
+    ' adaptive accent wearers
+    m.accNodes = []
+    accIds = ["acc_dense_0", "acc_dense_1", "acc_dense_2",
+              "acc_dense_3", "acc_dense_4", "acc_dense_5", "alTeam",
+              "acc_morn_0", "acc_morn_1", "acc_morn_2", "acc_morn_3"]
+    for each aid in accIds
+        nd = N(aid)
+        if nd <> invalid then m.accNodes.push(nd)
+    end for
+    m.face = 0
+    m.data = invalid
+    m.moods = []
+    m.themes = []
+    m.accent = "0x0A84FFFF"
+    m.tickCount = 0
+    m.playing = false
+    m.wallpapers = []
+    m.wpIndex = 0
+    m.wpErrors = 0
+    m.wpFailed = false
+    m.veil = N("fadeveil")
+    m.tint = N("tint")
+    m.band = N("band")
+    m.artUri = ""
+    m.artKey = ""
+    m.artRetry = 0
+    m.techUri = ""
+    m.alertUri = ""
+    m.muArt.observeField("loadStatus", "onArtStatus")
+    m.wpStart = 0
+    m.fadeDir = 0
+    m.fadeNext = -1
+    m.fadeTimer = CreateObject("roSGNode", "Timer")
+    m.fadeTimer.duration = 0.12
+    m.fadeTimer.repeat = true
+    m.fadeTimer.observeField("fire", "onFadeTick")
+    m.video.observeField("state", "onVideoState")
+    m.clockTask = CreateObject("roSGNode", "ClockTask")
+    m.clockTask.observeField("timestring", "onClock")
+    m.clockTask.control = "RUN"
+    m.task = CreateObject("roSGNode", "DataTask")
+    m.task.observeField("data", "onData")
+    m.task.control = "RUN"
+    m.moTask = CreateObject("roSGNode", "MorningTask")
+    m.moTask.observeField("data", "onMorning")
+    m.moTask.control = "RUN"
+    m.top.setFocus(true)
+end sub
+
+sub onClock()
+    m.clockL.text = m.clockTask.timestring
+    m.dateL.text = m.clockTask.datestring
+    if m.miniClockL <> invalid then
+        m.miniClockL.text = m.clockTask.timestring
+        m.miniDateL.text = m.clockTask.datestring
+    end if
+    m.tickCount = m.tickCount + 1
+    if m.tickCount mod 2 = 0 then
+        m.dot.opacity = 1.0
+    else
+        m.dot.opacity = 0.45
+    end if
+    if m.playing and m.face = 2 then
+        heights = [10, 18, 8, 20, 12]
+        for i = 0 to m.eqMusic.count() - 1
+            h = heights[(m.tickCount + i * 2) mod 5]
+            bar = m.eqMusic[i]
+            if bar <> invalid then
+                bar.height = h
+                bar.translation = [i * 10, 24 - h]
+            end if
+        end for
+    end if
+end sub
+
+function fmtNum(v as float) as string
+    return Str(v).trim()
+end function
+
+function fmtPct(v as float) as string
+    s = Str(v).trim()
+    if v >= 0 then return "+" + s + "%"
+    return s + "%"
+end function
+
+function pctColor(v as float) as string
+    if v >= 0 then return "0x30D158FF"
+    return "0xFF453AFF"
+end function
+
+sub fillRow(symN as object, priN as object, badN as object, mk as object)
+    if mk = invalid then return
+    if symN <> invalid then symN.text = mk.symbol
+    if priN <> invalid then priN.text = "$" + fmtNum(mk.price)
+    if badN <> invalid then
+        badN.text = fmtPct(mk.change_pct)
+        badN.color = pctColor(mk.change_pct)
+    end if
+end sub
+
+function joinLines(lines as object) as string
+    out = ""
+    for i = 0 to lines.count() - 1
+        if i > 0 then out = out + chr(10)
+        out = out + lines[i]
+    end for
+    return out
+end function
+
+function joinWith(lines as object, sep as string) as string
+    out = ""
+    for i = 0 to lines.count() - 1
+        if i > 0 then out = out + sep
+        out = out + lines[i]
+    end for
+    return out
+end function
+
+function teamText(d as object) as string
+    lines = []
+    scores = d.scores
+    if scores <> invalid then
+        for each g in scores
+            if g.state = "in" then
+                lines.push(g.away + " " + g.away_score + " @ " + g.home + " " + g.home_score)
+                lines.push("   " + g.detail + " " + g.clock)
+            else if g.state = "post" then
+                lines.push(g.away + " " + g.away_score + " @ " + g.home + " " + g.home_score + " · FINAL")
+            else
+                lines.push(g.away + " @ " + g.home + " · " + g.time)
+            end if
+            if lines.count() >= 5 then exit for
+        end for
+    end if
+    if lines.count() = 0 then
+        fx = d.fixtures
+        if fx <> invalid then
+            for each f in fx
+                lines.push(f.text)
+                lines.push("   " + f.league + " · " + f.time)
+                if lines.count() >= 5 then exit for
+            end for
+        end if
+    end if
+    if lines.count() = 0 then return "No Knicks, Chelsea," + chr(10) + "or big games today."
+    return joinLines(lines)
+end function
+
+function firstFixture(d as object) as string
+    scores = d.scores
+    if scores <> invalid then
+        for each g in scores
+            if g.state = "in" then
+                return g.away + " " + g.away_score + " @ " + g.home + " " + g.home_score + " · " + g.detail
+            else if g.state = "post" then
+                return g.away + " " + g.away_score + " @ " + g.home + " " + g.home_score + " · FINAL"
+            else
+                return g.away + " @ " + g.home + " · " + g.time
+            end if
+        end for
+    end if
+    fx = d.fixtures
+    if fx <> invalid and fx.count() > 0 then return fx[0].text
+    return "No games scheduled."
+end function
+
+sub onData()
+    d = m.task.data
+    if d = invalid then return
+    m.data = d
+    w = d.weather
+    if w <> invalid then
+        ' home weather trio
+        m.hmTemp.text = StrI(w.temp).trim() + "°"
+        skyLine = uCase(w.sky) + " · H " + StrI(w.high).trim() + "°  L " + StrI(w.low).trim() + "°"
+        if w.rain_pct <> invalid and w.rain_pct > 0 then skyLine = skyLine + " · " + StrI(w.rain_pct).trim() + "% RAIN"
+        m.hmSky.text = skyLine
+        fcBits = []
+        fc = w.forecast
+        if fc <> invalid and fc.count() > 0 then
+            for each day in fc
+                fcBits.push(day.day + " " + StrI(day.high).trim() + "°")
+            end for
+            m.hmFc.text = joinWith(fcBits, "    ")
+        end if
+        ' dense weather
+        m.deTemp.text = StrI(w.temp).trim() + "°"
+        m.deWea.text = skyLine
+        m.deFc.text = m.hmFc.text
+    end if
+    np = d.now_playing
+    if np <> invalid and np.title <> invalid and np.title <> "" then
+        m.muTitle.text = np.title
+        m.muArtist.text = np.artist
+        if np.art_uri <> invalid and np.art_uri <> "" and np.art_uri <> m.artUri then
+            ' The feed URL is already per-track keyed by the
+            ' server -- load it verbatim (2.8: the ?t=
+            ' reinvention added a variable, removed here).
+            m.artUri = np.art_uri
+            m.artKey = np.title + "|" + np.artist
+            m.artRetry = 0
+            m.muArt.uri = np.art_uri
+        end if
+        m.playing = (np.playing = true)
+        if m.playing then
+            m.muState.text = "PLAYING · VOL " + StrI(np.volume).trim()
+        else
+            m.muState.text = "PAUSED"
+        end if
+    else
+        m.muTitle.text = "Nothing playing"
+        m.muArtist.text = "Sonos · Bedroom"
+        m.muState.text = ""
+        m.playing = false
+        if m.artUri <> "" then
+            m.artUri = ""
+            m.artKey = ""
+            m.muArt.uri = "pkg:/images/artblank.png"
+        end if
+    end if
+    th = d.wallpaper_themes
+    if th <> invalid then m.themes = th
+    md = d.wallpaper_moods
+    if md <> invalid then m.moods = md
+    m.pill.text = "BRINA"
+    fillDense(d)
+    fillTicker(d)
+    wp = d.wallpapers
+    if wp <> invalid and wp.count() > 0 then
+        changed = (wp.count() <> m.wallpapers.count())
+        if not changed and m.wallpapers.count() > 0 then
+            changed = (wp[0] <> m.wallpapers[0])
+        end if
+        m.wallpapers = wp
+        if changed then
+            m.wpIndex = 0
+            m.wpErrors = 0
+            m.wpFailed = false
+            playWallpaper()
+        end if
+    end if
+    if m.wpFailed and m.wallpapers.count() > 0 then
+        m.wpFailed = false
+        m.wpErrors = 0
+        m.wpIndex = 0
+        playWallpaper()
+    end if
+    m.top.setFocus(true)
+end sub
+
+sub fillSports(d as object)
+    scores = d.scores
+    if scores <> invalid and scores.count() > 0 then
+        m.deSports.text = teamText(d)
+        return
+    end if
+    lines = []
+    hl = d.headlines
+    if hl <> invalid then
+        for each pair in [["CHELSEA", "Chelsea"], ["KNICKS", "Knicks"]]
+            arts = hl[pair[1]]
+            if arts <> invalid and arts.count() > 0 then
+                lines.push(pair[0])
+                na = arts.count()
+                if na > 2 then na = 2
+                for i = 0 to na - 1
+                    lines.push(arts[i].headline)
+                end for
+            end if
+        end for
+    end if
+    fx = d.fixtures
+    if fx <> invalid and fx.count() > 0 then lines.push(fx[0].text)
+    if lines.count() = 0 then
+        m.deSports.text = teamText(d)
+    else
+        m.deSports.text = joinLines(lines)
+    end if
+end sub
+
+sub fillDense(d as object)
+    fillSports(d)
+    mk = d.markets
+    if mk <> invalid then
+        for i = 0 to 2
+            if i < mk.count() then
+                fillRow(m.deSym[i], m.dePri[i], m.deBad[i], mk[i])
+            end if
+        end for
+        if mk.count() > 0 then fillSpark(mk[0])
+    end if
+    tech = d.tech
+    if tech <> invalid and tech.count() > 0 then
+        m.deTechTop.text = tech[0].title
+        rest = []
+        for i = 1 to tech.count() - 1
+            rest.push(tech[i].title)
+        end for
+        m.deTechList.text = joinLines(rest)
+        stamps = d.img_stamps
+        if tech[0].image <> invalid and tech[0].image <> "" then
+            uri = m.server + "/api/screen/proxy?k=" + tech[0].image
+            if stamps <> invalid and stamps.tech <> invalid then uri = uri + "&s=" + StrI(stamps.tech).trim()
+            if uri <> m.techUri then
+                m.techUri = uri
+                m.deTechImg.uri = uri
+            end if
+        end if
+    end if
+    cal = d.calendar
+    if cal <> invalid and cal.count() > 0 then
+        m.deCal.text = joinLines(cal)
+    else
+        m.deCal.text = "Calendar clear."
+    end if
+    ' top alert: Chelsea first, Knicks as fallback
+    hl = d.headlines
+    team = ""
+    story = invalid
+    if hl <> invalid then
+        if hl["Chelsea"] <> invalid and hl["Chelsea"].count() > 0 then
+            team = "CHELSEA"
+            story = hl["Chelsea"][0]
+        else if hl["Knicks"] <> invalid and hl["Knicks"].count() > 0 then
+            team = "KNICKS"
+            story = hl["Knicks"][0]
+        end if
+    end if
+    if story <> invalid then
+        m.alTeam.text = team
+        m.alHead.text = story.headline
+        m.alDesc.text = story.description
+        stamps2 = d.img_stamps
+        if story.image <> invalid and story.image <> "" then
+            key = LCase(team) + "0"
+            uri2 = m.server + "/api/screen/proxy?k=" + key
+            if stamps2 <> invalid and stamps2.team <> invalid then uri2 = uri2 + "&s=" + StrI(stamps2.team).trim()
+            if uri2 <> m.alertUri then
+                m.alertUri = uri2
+                m.alImg.uri = uri2
+            end if
+        end if
+    else
+        m.alTeam.text = ""
+        m.alHead.text = "No alerts right now."
+        m.alDesc.text = ""
+    end if
+end sub
+
+sub fillSpark(mk as object)
+    pts = mk.spark
+    if pts = invalid or pts.count() = 0 then return
+    lo = pts[0] : hi = pts[0]
+    for each v in pts
+        if v < lo then lo = v
+        if v > hi then hi = v
+    end for
+    span = hi - lo
+    if span <= 0 then span = 1
+    colr = pctColor(mk.change_pct)
+    for k = 0 to m.spark.count() - 1
+        bar = m.spark[k]
+        if bar = invalid then continue for
+        if k < pts.count() then
+            h = 5 + (pts[k] - lo) / span * 39
+            bar.height = h
+            bar.translation = [k * 14, 52 - h]
+            bar.color = colr
+            bar.visible = true
+        else
+            bar.visible = false
+        end if
+    end for
+end sub
+
+sub fillTicker(d as object)
+    segs = []
+    mk = d.markets
+    if mk <> invalid then
+        for each q in mk
+            segs.push(q.symbol + " $" + fmtNum(q.price) + " " + fmtPct(q.change_pct))
+        end for
+    end if
+    w = d.weather
+    if w <> invalid then
+        segs.push("DURHAM " + StrI(w.temp).trim() + "° " + uCase(w.sky) + " · H " + StrI(w.high).trim() + "° L " + StrI(w.low).trim() + "°")
+    end if
+    hl = d.headlines
+    if hl <> invalid then
+        if hl["Chelsea"] <> invalid and hl["Chelsea"].count() > 0 then segs.push("CHELSEA: " + hl["Chelsea"][0].headline)
+        if hl["Knicks"] <> invalid and hl["Knicks"].count() > 0 then segs.push("KNICKS: " + hl["Knicks"][0].headline)
+    end if
+    tech = d.tech
+    if tech <> invalid and tech.count() > 0 then segs.push(tech[0].title)
+    segs.push(firstFixture(d))
+    body = joinWith(segs, "   •   ")
+    if body = "" then body = "BRINA"
+    m.tickerText.text = body + "   •   " + body
+    m.tickerHalf = (body.len() + 5) * 10
+end sub
+
+sub onTickScroll()
+    if m.tickerHalf <= 0 then return
+    x = m.tickerText.translation[0] - 2
+    if x <= -m.tickerHalf then x = x + m.tickerHalf
+    m.tickerText.translation = [x, 15]
+end sub
+
+sub applyAccent()
+    for each nd in m.accNodes
+        if nd <> invalid then nd.color = m.accent
+    end for
+    for each bar in m.eqMusic
+        if bar <> invalid then bar.color = m.accent
+    end for
+end sub
+
+sub playWallpaper()
+    if m.wallpapers.count() = 0 then return
+    url = m.server + m.wallpapers[m.wpIndex]
+    content = CreateObject("roSGNode", "ContentNode")
+    content.url = url
+    if LCase(Right(url, 4)) = ".mov" then
+        content.streamFormat = "mov"
+    else
+        content.streamFormat = "mp4"
+    end if
+    mood = invalid
+    if m.moods <> invalid and m.wpIndex < m.moods.count() then mood = m.moods[m.wpIndex]
+    if mood <> invalid and mood.dark = true then
+        m.tint.opacity = 0.45
+        m.band.opacity = 0.6
+    else
+        m.tint.opacity = 1.0
+        m.band.opacity = 1.0
+    end if
+    if mood <> invalid and mood.family <> invalid then
+        want = "0xFF9F0AFF"
+        if mood.family = "warm" then want = "0x0A84FFFF"
+        if want <> m.accent then
+            m.accent = want
+            applyAccent()
+        end if
+    end if
+    m.video.content = content
+    m.video.control = "play"
+    m.wpStart = m.tickCount
+    print("[brina] wallpaper " + StrI(m.wpIndex).trim() + ": " + url)
+    m.top.setFocus(true)
+end sub
+
+sub onArtStatus()
+    if m.muArt.loadStatus = "failed" and m.artUri <> "" and m.artRetry < 2 then
+        m.artRetry = m.artRetry + 1
+        m.muArt.uri = m.artUri + "&r=" + StrI(m.artRetry).trim()
+    end if
+end sub
+
+sub onVideoState()
+    print("[brina] video state=" + m.video.state)
+    if m.video.state = "playing" then m.wpErrors = 0
+    if m.video.state = "error" then
+        em = m.video.errorMsg
+        if em = invalid then em = ""
+        print("[brina] video error code=" + StrI(m.video.errorCode).trim() + " msg=" + em)
+        m.wpErrors = m.wpErrors + 1
+        if m.wallpapers.count() > 0 and m.wpErrors >= m.wallpapers.count() then
+            print("[brina] all wallpapers failed; holding gradient until next data refresh")
+            m.wpFailed = true
+            return
+        end if
+    end if
+    if m.video.state = "finished" then
+        if m.wallpapers.count() > 0 then
+            if m.tickCount - m.wpStart < 90 then
+                m.fadeNext = m.wpIndex
+            else
+                m.fadeNext = (m.wpIndex + 1) mod m.wallpapers.count()
+            end if
+            m.fadeDir = 1
+            m.fadeTimer.control = "start"
+        end if
+        return
+    end if
+    if m.video.state = "error" then
+        if m.wallpapers.count() > 0 then
+            m.wpIndex = (m.wpIndex + 1) mod m.wallpapers.count()
+            playWallpaper()
+        end if
+    end if
+end sub
+
+sub onFadeTick()
+    if m.fadeDir = 1 then
+        m.veil.opacity = m.veil.opacity + 0.17
+        if m.veil.opacity >= 0.85 then
+            m.veil.opacity = 0.85
+            m.wpIndex = m.fadeNext
+            playWallpaper()
+            m.fadeDir = 2
+        end if
+    else if m.fadeDir = 2 then
+        m.veil.opacity = m.veil.opacity - 0.17
+        if m.veil.opacity <= 0 then
+            m.veil.opacity = 0
+            m.fadeDir = 0
+            m.fadeTimer.control = "stop"
+        end if
+    end if
+end sub
+
+sub setFace(n as integer)
+    m.face = n
+    m.gHome.visible = (n = 0)
+    m.gDense.visible = (n = 1)
+    m.gMusic.visible = (n = 2)
+    m.gMorning.visible = (n = 3)
+    m.clockg.visible = (n = 0)
+    m.miniG.visible = (n <> 0)
+    m.hint.visible = (n <> 1)
+    m.dimveil.opacity = 0
+    if n = 2 then m.dimveil.opacity = 0.6
+    m.pillg.visible = true
+    if n = 1 then
+        m.tickerText.translation = [0, 15]
+        m.tickerTimer.control = "start"
+    else
+        m.tickerTimer.control = "stop"
+    end if
+    if m.data <> invalid then
+        if n = 1 then
+            fillDense(m.data)
+            fillTicker(m.data)
+        end if
+        if n = 3 and m.moData <> invalid then fillMorning(m.moData)
+    end if
+end sub
+
+sub relay(key as string)
+    m.task.poke = true
+    t = CreateObject("roSGNode", "RelayTask")
+    t.target = m.server + "/api/screen/remote"
+    q = chr(34)
+    t.payload = "{" + q + "key" + q + ":" + q + key + q + "}"
+    t.control = "RUN"
+end sub
+
+function onKeyEvent(key as string, press as boolean) as boolean
+    if not press then return false
+    print("[brina] key=" + key)
+    if key = "down" then
+        setFace((m.face + 1) mod 4)
+        return true
+    else if key = "up" then
+        setFace((m.face + 3) mod 4)
+        return true
+    else if key = "OK" then
+        m.task.poke = true
+        return true
+    else if key = "play" or key = "pause" then
+        relay("playpause")
+        return true
+    else if key = "right" then
+        relay("next")
+        return true
+    else if key = "left" then
+        relay("prev")
+        return true
+    else if key = "fastforward" then
+        if m.wallpapers.count() > 0 then
+            m.wpIndex = (m.wpIndex + 1) mod m.wallpapers.count()
+            playWallpaper()
+        end if
+        return true
+    else if key = "rewind" then
+        if m.wallpapers.count() > 0 then
+            m.wpIndex = (m.wpIndex + m.wallpapers.count() - 1) mod m.wallpapers.count()
+            playWallpaper()
+        end if
+        return true
+    end if
+    return false
+end function
+
+' --- Morning face (Dec 1, 2026): face 3, fed by MorningTask
+' from /api/morning. Auto-promotes ONCE per channel launch
+' when a morning payload arrives and the face is HOME --
+' a face he picked himself is never overridden.
+sub onMorning()
+    d = m.moTask.data
+    if d = invalid then return
+    m.moData = d
+    fillMorning(d)
+    if d.is_morning = true and not m.moPromoted and m.face = 0 then
+        m.moPromoted = true
+        setFace(3)
+    end if
+end sub
+
+sub fillMorning(d as object)
+    if d = invalid then return
+    if d.greeting <> invalid and d.greeting <> "" then
+        m.moGreet.text = d.greeting + ", " + d.name
+    end if
+    bits = []
+    if d.date <> invalid then bits.push(d.date)
+    w = d.weather
+    if w <> invalid then
+        bits.push(StrI(w.temp).trim() + "° " + uCase(w.sky) + " · H " + StrI(w.high).trim() + "°  L " + StrI(w.low).trim() + "°")
+        if w.rain_pct <> invalid and w.rain_pct > 0 then bits.push(StrI(w.rain_pct).trim() + "% RAIN")
+    end if
+    m.moDay.text = joinWith(bits, "  ·  ")
+    lines = []
+    ms = d.meetings
+    if ms <> invalid then
+        for each mt in ms
+            t = mt.title
+            if mt.time <> invalid and mt.time <> "" then t = mt.time + "   " + t
+            lines.push(t)
+            if lines.count() >= 6 then exit for
+        end for
+    end if
+    if lines.count() = 0 then
+        m.moMeet.text = "No meetings found."
+    else
+        m.moMeet.text = joinLines(lines)
+    end if
+    src = d.meetings_source
+    if src = "fallback" then
+        m.moMeetSrc.text = "FROM YOUR HARD-CODED LIST"
+    else if src = "calendar" then
+        m.moMeetSrc.text = "GOOGLE CALENDAR"
+    else
+        m.moMeetSrc.text = ""
+    end if
+    wl = []
+    wk = d.workouts
+    if wk <> invalid then
+        for each ex in wk
+            t2 = ex.name
+            if ex.detail <> invalid and ex.detail <> "" then t2 = t2 + "  —  " + ex.detail
+            wl.push(t2)
+            if wl.count() >= 8 then exit for
+        end for
+    end if
+    if wl.count() = 0 then
+        m.moWork.text = "No workout list set."
+    else
+        m.moWork.text = joinLines(wl)
+    end if
+    mk = d.markets
+    if mk <> invalid then
+        for i = 0 to 2
+            if i < mk.count() then fillRow(m.moSym[i], m.moPri[i], m.moBad[i], mk[i])
+        end for
+    end if
+    m.moSports.text = moSportsText(d)
+    tl = []
+    tech = d.tech
+    if tech <> invalid then
+        for i = 0 to tech.count() - 1
+            if i >= 3 then exit for
+            tl.push(tech[i].title)
+        end for
+    end if
+    if tl.count() > 0 then
+        m.moTech.text = "TECH — " + joinWith(tl, "    •    ")
+    else
+        m.moTech.text = ""
+    end if
+end sub
+
+function moSportsText(d as object) as string
+    lines = []
+    sp = d.sports
+    if sp <> invalid then
+        scores = sp.scores
+        if scores <> invalid then
+            for each g in scores
+                if g.state = "in" then
+                    lines.push(g.away + " " + g.away_score + " @ " + g.home + " " + g.home_score + " · " + g.detail)
+                else if g.state = "post" then
+                    lines.push(g.away + " " + g.away_score + " @ " + g.home + " " + g.home_score + " · FINAL")
+                else
+                    lines.push(g.away + " @ " + g.home + " · " + g.time)
+                end if
+                if lines.count() >= 3 then exit for
+            end for
+        end if
+        if lines.count() = 0 then
+            hl = sp.headlines
+            if hl <> invalid then
+                for each h in hl
+                    lines.push(h.headline)
+                    if lines.count() >= 3 then exit for
+                end for
+            end if
+        end if
+    end if
+    if lines.count() = 0 then return "No games or headlines right now."
+    return joinLines(lines)
+end function

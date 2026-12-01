@@ -1,0 +1,97 @@
+/* BRINA Morning Mode -- the instrument, morning edition.
+   Same design system as the Console v3 (tonal forest ladder,
+   gold tertiary, light display type, aurora + etched dots),
+   composed for the first screen of the day: greeting and
+   weather as the hero, the day and the workout list as the
+   body, markets/sports/tech as a quiet rail. */
+:root {
+  --gold: #B99256;
+  --cream: #F7F3EA;
+  --ink: #050b08;
+  --s1: rgba(18, 46, 34, 0.55);
+  --s2: rgba(24, 58, 42, 0.62);
+  --line: rgba(247, 243, 234, 0.13);
+  --dim: rgba(247, 243, 234, 0.68);
+  --faint: rgba(247, 243, 234, 0.45);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: var(--ink); color: var(--cream);
+  font-family: -apple-system, "SF Pro Display", "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+.aurora { position: fixed; border-radius: 50%; filter: blur(70px); z-index: 0; pointer-events: none; }
+.aurora.a { width: 55vw; height: 55vw; left: -12vw; top: -18vw; background: rgba(23, 87, 60, 0.5); animation: drift 100s ease-in-out infinite alternate; }
+.aurora.b { width: 48vw; height: 48vw; right: -10vw; bottom: -16vw; background: rgba(15, 77, 92, 0.38); animation: drift 130s ease-in-out infinite alternate-reverse; }
+.aurora.c { width: 30vw; height: 30vw; right: 16vw; top: -10vw; background: rgba(185, 146, 86, 0.16); animation: drift 150s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translate(-2vw, -1vw) scale(1); } to { transform: translate(2.5vw, 1.5vw) scale(1.07); } }
+.dotfield {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.05;
+  background-image: radial-gradient(rgba(247,243,234,0.9) 1px, transparent 1.3px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 72%);
+          mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 72%);
+}
+.morning { position: relative; z-index: 1; max-width: 1500px; margin: 0 auto; padding: 30px 40px 26px; }
+.m-top { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.wordmark { font-size: 25px; font-weight: 300; letter-spacing: 0.46em; line-height: 1; }
+.wordmark::after { content: ""; display: block; width: 46px; height: 2px; background: var(--gold); margin-top: 10px; }
+.brand-sub { margin-top: 9px; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--faint); }
+.m-clock { text-align: right; }
+#clock { font-size: clamp(44px, 5.4vw, 76px); font-weight: 200; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+#dateline { color: var(--dim); font-size: 16px; margin-top: 5px; }
+.m-hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; padding: 30px 0 26px; }
+.greeting { font-size: clamp(38px, 4.6vw, 64px); font-weight: 300; letter-spacing: -0.015em; line-height: 1.05; }
+.dayline { color: var(--dim); font-size: clamp(16px, 1.5vw, 20px); margin-top: 10px; }
+.m-weather { text-align: right; }
+#w-temp { font-size: clamp(52px, 6vw, 88px); font-weight: 200; line-height: 1; font-variant-numeric: tabular-nums; }
+.w-detail { color: var(--dim); font-size: 16.5px; margin-top: 6px; }
+.m-grid { display: grid; grid-template-columns: 1.15fr 1fr 0.95fr; gap: 20px; align-items: start; }
+.rail { display: flex; flex-direction: column; gap: 20px; }
+.panel {
+  background: var(--s1); border: 1px solid var(--line); border-radius: 24px;
+  padding: 20px 22px; backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: 0 12px 34px rgba(0,0,0,0.30), inset 0 1px 0 rgba(247,243,234,0.06);
+}
+.panel.accent { background: var(--s2); border-color: rgba(185,146,86,0.35); }
+.panel h3 { margin: 0 0 12px; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.panel h3 .src { color: var(--faint); letter-spacing: 0.08em; text-transform: none; font-weight: 400; margin-left: 8px; }
+ul.rows { list-style: none; margin: 0; padding: 0; }
+ul.rows li { display: flex; gap: 14px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid rgba(247,243,234,0.07); font-size: 18px; }
+ul.rows li:last-child { border-bottom: none; }
+ul.rows .t { color: var(--gold); font-variant-numeric: tabular-nums; min-width: 86px; font-size: 16px; }
+ul.rows.slim li { font-size: 15.5px; padding: 5.5px 0; }
+ul.checks li { cursor: pointer; }
+ul.checks .box {
+  flex: none; width: 21px; height: 21px; border-radius: 7px; align-self: center;
+  border: 1.5px solid rgba(185,146,86,0.6); display: inline-flex; align-items: center; justify-content: center;
+  color: transparent; font-size: 14px; transition: all 0.3s var(--ease);
+}
+ul.checks li.done .box { background: var(--gold); color: #12291d; }
+ul.checks li.done .wname { color: var(--faint); text-decoration: line-through; }
+ul.checks .wdetail { color: var(--dim); font-size: 15px; margin-left: auto; font-variant-numeric: tabular-nums; }
+.foot { color: var(--faint); font-size: 13.5px; margin-top: 12px; }
+.empty { color: var(--dim); font-size: 16px; }
+.mkt-row { display: flex; justify-content: space-between; align-items: center; font-size: 17px; padding: 5px 0; font-variant-numeric: tabular-nums; }
+.mkt-row .sym { color: var(--dim); letter-spacing: 0.06em; }
+.mkt-row .up { color: #7fd08c; } .mkt-row .down { color: #e08a7f; }
+.mkt-row svg { opacity: 0.75; }
+.headline { display: block; color: var(--dim); font-size: 14.5px; line-height: 1.4; padding: 3px 0; text-decoration: none; }
+.headline b { color: var(--cream); font-weight: 600; letter-spacing: 0.06em; font-size: 12.5px; text-transform: uppercase; margin-right: 7px; }
+a.headline:hover { color: var(--gold); }
+ol.tech { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+ol.tech li { padding: 5px 0; font-size: 15px; border-bottom: 1px solid rgba(247,243,234,0.06); }
+ol.tech li:last-child { border-bottom: none; }
+ol.tech .idx { color: var(--gold); font-size: 11.5px; letter-spacing: 0.1em; margin-right: 9px; }
+ol.tech a { color: var(--dim); text-decoration: none; }
+ol.tech a:hover { color: var(--cream); }
+.m-foot { padding-top: 20px; color: var(--faint); font-size: 14.5px; min-height: 24px; }
+.hidden { display: none !important; }
+@media (max-width: 1000px) {
+  .m-grid { grid-template-columns: 1fr; }
+  .m-hero { flex-direction: column; align-items: flex-start; }
+  .m-weather { text-align: left; }
+  .morning { padding: 22px 20px; }
+}

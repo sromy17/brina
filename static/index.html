@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>BRINA</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+
+  <!-- Standby: the system is off. One job -- power on. -->
+  <main id="view-standby" class="view">
+    <div class="standby-inner">
+      <div class="pill"><span class="dot dot-off"></span><span id="standby-status">System off</span></div>
+      <h1 class="wordmark">BRINA</h1>
+      <p class="tagline">Home Control</p>
+      <button id="power-on" class="power-btn" aria-label="Power on BRINA">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M6.3 6.5a8 8 0 1 0 11.4 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+            <p class="hint">Tap to power on</p>
+      <a href="/console" style="display:inline-block;margin-top:16px;color:#B99256;font-size:15px;text-decoration:none;border:1px solid rgba(185,146,86,.45);padding:8px 18px;border-radius:999px;">Open the Ambient Console →</a>
+    </div>
+  </main>
+
+  <!-- Control: the room, once she's awake. -->
+  <main id="view-control" class="view hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot dot-on"></span>
+        <span class="brand-name">BRINA</span>
+        <span id="mode" class="badge"></span>
+      </div>
+      <button id="power-off" class="power-small" aria-label="Power off">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M6.3 6.5a8 8 0 1 0 11.4 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <section>
+      <h2 class="section-label">Modes</h2>
+      <div id="room-modes" class="tiles"></div>
+      <p id="mode-status" class="mode-status hidden" aria-live="polite"></p>
+      <div id="ask-slot"></div>
+      <div id="steps-card" class="card hidden">
+        <h3 class="card-title">In the room</h3>
+        <ul id="manual-steps" class="steps"></ul>
+      </div>
+    </section>
+
+    <section id="roku-section" class="hidden">
+      <h2 class="section-label">Screen</h2>
+      <div class="card">
+        <div class="brief-head">
+          <div>
+            <div class="brief-date">Roku · Monitor HDMI 2</div>
+            <div id="roku-state" class="brief-weather">Checking…</div>
+          </div>
+        </div>
+        <div class="ask-row-btns" style="margin-top:10px;">
+          <button id="roku-on" class="btn btn-gold">Roku on</button>
+          <button id="roku-off" class="btn btn-ghost">Roku off</button>
+          <button id="roku-home" class="btn btn-ghost">Home</button>
+          <button id="roku-play" class="btn btn-ghost">Play / Pause</button>
+        </div>
+        <p id="roku-note" class="brief-weather" style="margin-top:8px;">Roku off = the monitor falls back to your laptop.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-label">Today</h2>
+      <div class="card brief-card">
+        <div class="brief-head">
+          <div>
+            <div id="brief-date" class="brief-date">Loading your day…</div>
+            <div id="brief-weather" class="brief-weather"></div>
+          </div>
+          <button id="brief-speak" class="btn btn-gold">▶ Brief me</button>
+        </div>
+        <ul id="brief-fixtures" class="brief-list"></ul>
+        <ul id="brief-calendar" class="brief-list brief-cal"></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-label">Your teams</h2>
+      <div class="card news-card">
+        <div id="team-news" class="news-list">
+          <p class="news-empty">Loading headlines\u2026</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-label">Now Playing</h2>
+      <div id="speakers"></div>
+    </section>
+
+    <section id="lights-section" class="hidden">
+      <h2 class="section-label">Lights</h2>
+      <div id="lights" class="tiles"></div>
+    </section>
+
+    <p id="error" class="error" role="alert"></p>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

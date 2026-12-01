@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets & local credentials (live in ~/.brina on the host, never in git)
+.env
+*token*
+*secret*
+
+# Local TTS model weights (large, re-downloadable)
+models/
+
+# Runtime data
+workout_log.json
+*.log
+
+# Archives & OS
+*.zip
+.DS_Store

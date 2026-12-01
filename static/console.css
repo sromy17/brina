@@ -1,0 +1,183 @@
+/* BRINA Ambient Console v3 -- composed, not gridded.
+   Design research baked in (Nov 4, 2026):
+   - Apple StandBy / HIG: one focused idea per zone,
+     hero type >= 56pt, read across the room, density
+     matched to glance distance; night = monochrome tint.
+   - JARVIS (Peripheral awareness): gauges stay small and
+     peripheral until the moment promotes them -- the stage
+     rearranges around what matters NOW.
+   - Material 3: tonal ladder from ONE seed (forest
+     #0E3B2C), gold as the tertiary accent, type as ROLES
+     (display is REGULAR weight -- heavy bold reads "app",
+     light-and-huge reads "designed"), 8dp rhythm, radii
+     mixed by hierarchy.
+   - The name: BRINA set once, confidently -- letterspaced
+     light capitals over a hairline gold rule, the way
+     premium audio marks itself. Never repeated in pills.
+   Composition is a full-viewport poster: identity band,
+   main band (time | stage | rail), a ruled strip at the
+   base. Empty zones COLLAPSE -- nothing earns a box it
+   has no data for. */
+:root {
+  --seed: #0E3B2C;
+  --gold: #B99256;
+  --cream: #F7F3EA;
+  --ink: #060d0a;
+  --s1: rgba(18, 46, 34, 0.52);
+  --s2: rgba(24, 58, 42, 0.60);
+  --line: rgba(247, 243, 234, 0.13);
+  --dim: rgba(247, 243, 234, 0.66);
+  --faint: rgba(247, 243, 234, 0.44);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--ink); color: var(--cream);
+  font-family: -apple-system, "SF Pro Display", "Segoe UI", sans-serif;
+  overflow: hidden;
+  transition: filter 2.4s var(--ease);
+}
+body.night { filter: brightness(0.62) sepia(0.35) hue-rotate(-8deg) saturate(0.85); }
+
+/* ---------- scene: the instrument (v3.1) ----------
+   The landscape read "Roku" (his word) -- homey, when this
+   is a high-tech system. Tech reads through PRECISION, not
+   brightness: an aurora mesh (visionOS-style color field,
+   heavily blurred, near-still), an etched dot matrix that
+   fades radially like an instrument panel, concentric
+   sonar rings behind the stage (a nod to the Sonos at the
+   system's heart), and one gold hairline. Everything at
+   whisper opacity on 70-300s loops. */
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+#scene .blob { will-change: transform; }
+#scene .ba { animation: aurora-a 95s ease-in-out infinite alternate; }
+#scene .bb { animation: aurora-b 120s ease-in-out infinite alternate; }
+#scene .bc { animation: aurora-a 140s ease-in-out infinite alternate-reverse; }
+@keyframes aurora-a { from { transform: translate(-36px, -20px) scale(1); } to { transform: translate(44px, 26px) scale(1.08); } }
+@keyframes aurora-b { from { transform: translate(30px, 18px) scale(1.05); } to { transform: translate(-40px, -24px) scale(0.98); } }
+#scene .contour { opacity: 0.5; }
+#scene .ring {
+  fill: none; stroke: rgba(185,146,86,0.20); stroke-width: 1;
+}
+#scene .ring.dash {
+  stroke-dasharray: 3 9; stroke: rgba(247,243,234,0.16);
+  animation: spin 260s linear infinite; transform-origin: 0 0;
+}
+#scene .ring.dash.slow { animation-duration: 420s; animation-direction: reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#scene .dotfield { opacity: 0.055; transition: opacity 2.4s var(--ease); }
+body.night #scene .dotfield { opacity: 0.11; }
+body[data-phase="dawn"] #aa-0 { stop-color: #6b5a26; }
+body[data-phase="dusk"] #aa-0 { stop-color: #5c3a1e; }
+body[data-phase="dusk"] #ab-0 { stop-color: #27355e; }
+body[data-phase="night"] #aa-0 { stop-color: #0d2f4d; }
+body[data-phase="night"] #ab-0 { stop-color: #0a2438; }
+body[data-phase="night"] #ac-0 { stop-color: #8a97b8; }
+#aa-0, #ab-0, #ac-0 { transition: stop-color 2.4s var(--ease); }
+
+/* ---------- the poster ---------- */
+.console {
+  position: relative; z-index: 1; height: 100dvh;
+  display: grid; grid-template-rows: auto 1fr auto;
+  padding: 34px 44px 30px; max-width: 1680px; margin: 0 auto;
+}
+.band-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding-bottom: 20px; border-bottom: 1px solid var(--line);
+}
+.wordmark {
+  font-size: 30px; font-weight: 300; letter-spacing: 0.46em;
+  line-height: 1; color: var(--cream);
+}
+.wordmark::after {
+  content: ""; display: block; width: 54px; height: 2px;
+  background: var(--gold); margin-top: 12px;
+}
+.brand-sub {
+  margin-top: 10px; font-size: 12px; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--faint);
+}
+.status-cluster {
+  display: flex; align-items: center; gap: 16px; padding-top: 8px;
+  font-size: 16px; color: var(--dim); letter-spacing: 0.04em;
+}
+.status-sep { width: 1px; height: 18px; background: var(--line); }
+#mode-text { color: var(--gold); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 13.5px; }
+
+.band-main {
+  display: grid; grid-template-columns: 0.92fr 1.9fr 0.95fr;
+  gap: 40px; align-items: center; padding: 26px 0 8px; min-height: 0;
+}
+#clock {
+  font-size: clamp(84px, 10.5vw, 168px); font-weight: 200;
+  letter-spacing: -0.02em; line-height: 0.98;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 6px 44px rgba(0,0,0,0.5);
+}
+#dateline { font-size: clamp(19px, 1.6vw, 25px); font-weight: 500; margin-top: 14px; }
+.dayline { font-size: clamp(15px, 1.25vw, 19px); color: var(--dim); margin-top: 7px; max-width: 30ch; line-height: 1.45; }
+
+.stage { display: flex; align-items: center; gap: 34px; min-width: 0; }
+#stage-art {
+  width: clamp(180px, 19vw, 300px); height: clamp(180px, 19vw, 300px);
+  border-radius: 22px; object-fit: cover;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+}
+.kicker {
+  font-size: 13px; letter-spacing: 0.34em; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin-bottom: 14px;
+}
+#stage-title { font-size: clamp(26px, 2.6vw, 42px); font-weight: 500; letter-spacing: -0.01em; }
+#stage-big {
+  font-size: clamp(60px, 7.2vw, 124px); font-weight: 250;
+  letter-spacing: -0.015em; line-height: 1.02;
+  font-variant-numeric: tabular-nums; margin-top: 6px;
+}
+#stage-sub { font-size: clamp(16px, 1.4vw, 21px); color: var(--dim); margin-top: 12px; line-height: 1.5; max-width: 44ch; }
+.stage.swap .stage-text, .stage.swap #stage-art { animation: stage-in 0.9s var(--ease) both; }
+@keyframes stage-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.rail { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+.module h4, .strip-block h4 {
+  margin: 0 0 9px; font-size: 11.5px; letter-spacing: 0.28em;
+  text-transform: uppercase; color: var(--gold); font-weight: 600;
+}
+.module { padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.module:last-child { border-bottom: none; padding-bottom: 0; }
+.mod-big { font-size: clamp(19px, 1.6vw, 24px); font-weight: 550; line-height: 1.3; }
+.mod-dim { color: var(--dim); font-size: 15px; margin-top: 3px; }
+.mkt-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 17.5px; padding: 3.5px 0; font-variant-numeric: tabular-nums;
+}
+.mkt-row .sym { color: var(--dim); letter-spacing: 0.06em; }
+.mkt-row .up { color: #7fd08c; } .mkt-row .down { color: #e08a7f; }
+.team-name { color: var(--cream); font-size: 14px; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; margin: 10px 0 3px; }
+.team-name:first-child { margin-top: 0; }
+.headline { display: block; color: var(--dim); font-size: 15px; line-height: 1.4; padding: 2.5px 0; text-decoration: none; }
+a.headline:hover { color: var(--gold); }
+
+.band-strip {
+  display: flex; gap: 44px; padding-top: 20px;
+  border-top: 1px solid var(--line); min-height: 118px;
+}
+.strip-block { min-width: 300px; }
+.strip-block.grow { flex: 1; min-width: 0; }
+ul.strip-lines { list-style: none; margin: 0; padding: 0; }
+ul.strip-lines li { font-size: 16px; padding: 3px 0; white-space: nowrap; }
+ul.strip-lines .when { color: var(--gold); margin-right: 10px; font-variant-numeric: tabular-nums; }
+ol.tech-lines {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3px 36px;
+}
+ol.tech-lines li { font-size: 15.5px; padding: 3px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+ol.tech-lines .idx { color: var(--gold); font-size: 12px; letter-spacing: 0.12em; margin-right: 10px; font-variant-numeric: tabular-nums; }
+ol.tech-lines a { color: var(--dim); text-decoration: none; }
+ol.tech-lines a:hover { color: var(--cream); }
+.hidden { display: none !important; }
+@media (max-width: 1150px) {
+  .band-main { grid-template-columns: 1fr; gap: 22px; align-items: start; }
+  .console { overflow-y: auto; }
+  ol.tech-lines { grid-template-columns: 1fr; }
+}

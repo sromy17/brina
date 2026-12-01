@@ -1,0 +1,78 @@
+"""Markets for the BRINA screen feed (Nov 6, 2026) -- the
+data the Gemini design directions assume: a PORTFOLIO /
+Market Watch module. Symbols are HIS actual holdings --
+QQQM and VXUS (the $1,500/mo auto-invest split) -- plus SPY
+as the market bellwether (the Quant Lab paper system runs
+on it). VOO from the design briefs is NOT held; never show
+him tickers he doesn't own as "portfolio".
+
+Source: Yahoo Finance's public chart API (no key). One
+call per symbol (1-month daily series): last close vs the
+prior close = day change %; the last 20 closes ride along
+as `spark` points -- the channel draws the sparkline
+itself from points. (Stooq's CSV was the first pick; it
+returns empty bodies from this network, Yahoo answers.)
+Cached 5 minutes; any failure degrades to [] and the
+faces hide the module."""
+from __future__ import annotations
+
+import json
+import time
+import urllib.request
+
+_SYMBOLS = ["QQQM", "VXUS", "SPY"]
+_cache: dict = {"at": 0.0, "data": []}
+_TTL = 300
+
+
+def _fetch_chart(sym: str) -> dict:
+    req = urllib.request.Request(
+        f"https://query1.finance.yahoo.com/v8/finance/chart/"
+        f"{sym}?range=1mo&interval=1d",
+        headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel "
+                              "Mac OS X 10_15_7) BRINA/1.0"})
+    with urllib.request.urlopen(req, timeout=10) as r:
+        return json.load(r)
+
+
+def _quote(sym: str, payload: dict) -> dict | None:
+    try:
+        result = (payload.get("chart") or {}).get("result") or []
+        if not result:
+            return None
+        node = result[0]
+        closes = [c for c in ((node.get("indicators") or {})
+                              .get("quote") or [{}])[0]
+                  .get("close") or [] if c is not None]
+        if len(closes) < 2:
+            return None
+        last, prev = closes[-1], closes[-2]
+        price = (node.get("meta") or {}).get(
+            "regularMarketPrice") or last
+        if not prev:
+            return None
+        return {
+            "symbol": sym,
+            "price": round(float(price), 2),
+            "change_pct": round((last - prev) / prev * 100, 2),
+            "spark": [round(float(c), 2) for c in closes[-20:]],
+        }
+    except Exception:
+        return None
+
+
+def get_markets(force: bool = False) -> list[dict]:
+    if (not force and _cache["data"]
+            and time.time() - _cache["at"] < _TTL):
+        return _cache["data"]
+    out = []
+    for sym in _SYMBOLS:
+        try:
+            q = _quote(sym, _fetch_chart(sym))
+        except Exception:
+            q = None
+        if q:
+            out.append(q)
+    if out:
+        _cache.update(at=time.time(), data=out)
+    return out

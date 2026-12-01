@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="DataTask" extends="Task">
+  <interface>
+    <field id="data" type="assocarray" alwaysNotify="true" />
+    <field id="poke" type="bool" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/DataTask.brs" />
+</component>

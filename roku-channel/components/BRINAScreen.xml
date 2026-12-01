@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="BRINAScreen" extends="Scene">
+  <script type="text/brightscript" uri="pkg:/components/BRINAScreen.brs" />
+  <children>
+    <Video id="wallpaper" translation="[0,0]" width="1280" height="720"><ContentNode role="content" /></Video>
+    <Rectangle id="tint" width="1280" height="720" color="0x0C0E1133" />
+    <Poster id="band" uri="pkg:/images/band.png" translation="[0,340]" width="1280" height="380" />
+    <Poster uri="pkg:/images/scrim.png" translation="[0,0]" width="760" height="340" />
+    <Rectangle id="dimveil" width="1280" height="720" color="0x000000FF" opacity="0" />
+    <Group id="clockg">
+<Label id="clock" translation="[64,40]" width="700" height="118" color="0xFFFFFFFF" text="--:--"><Font role="font" uri="pkg:/fonts/Inter-Light.ttf" size="104" /></Label>
+<Label id="dateline" translation="[66,166]" width="700" height="36" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="25" /></Label>
+    </Group>
+    <Group id="miniG" visible="false">
+<Label id="miniClock" translation="[64,34]" width="300" height="42" color="0xFFFFFFFF" text="--:--"><Font role="font" uri="pkg:/fonts/Inter-Light.ttf" size="30" /></Label>
+<Label id="miniDate" translation="[65,76]" width="400" height="24" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="15" /></Label>
+    </Group>
+    <Group id="pillg">
+      <Poster uri="pkg:/images/pill2.png" translation="[1124,40]" width="92" height="36" />
+      <Poster id="dot" uri="pkg:/images/dot.png" translation="[1138,53]" width="10" height="10" />
+<Label id="pilltext" translation="[1156,46]" width="56" height="26" color="0xFFFFFFFF" text="BRINA"><Font role="font" uri="pkg:/fonts/Inter-Medium.ttf" size="15" /></Label>
+    </Group>
+    <Group id="gHome">
+<Label id="hmTemp" translation="[66,228]" width="200" height="68" color="0xFFFFFFFF" text="--°"><Font role="font" uri="pkg:/fonts/Inter-Light.ttf" size="56" /></Label>
+<Label id="hmSky" translation="[66,302]" width="700" height="30" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="20" /></Label>
+<Label id="hmFc" translation="[66,338]" width="800" height="26" color="0xFFFFFF73" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
+    </Group>
+    <Group id="gDense" visible="false">
+      <Group translation="[64,104]">
+        <Poster uri="pkg:/images/panel_380x256.png" width="380" height="256" />
+<Label id="acc_dense_0" translation="[20,14]" width="300" height="22" color="0x0A84FFFF" text="SPORTS"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="14" /></Label>
+<Label id="deSports" translation="[20,44]" width="340" height="196" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="16" /></Label>
+        <Group translation="[0,272]">
+          <Poster uri="pkg:/images/panel_380x252.png" width="380" height="252" />
+<Label id="acc_dense_1" translation="[20,14]" width="300" height="22" color="0x0A84FFFF" text="PORTFOLIO"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="14" /></Label>
+<Label id="deSym0" translation="[20,48]" width="82" height="28" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="18" /></Label>
+<Label id="dePri0" translation="[110,49]" width="96" height="28" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="17" /></Label>
+<Label id="deBad0" translation="[214,50]" width="66" height="24" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="14" /></Label>
+<Label id="deSym1" translation="[20,86]" width="82" height="28" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="18" /></Label>
+<Label id="dePri1" translation="[110,87]" width="96" height="28" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="17" /></Label>
+<Label id="deBad1" translation="[214,88]" width="66" height="24" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="14" /></Label>
+<Label id="deSym2" translation="[20,124]" width="82" height="28" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="18" /></Label>
+<Label id="dePri2" translation="[110,125]" width="96" height="28" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="17" /></Label>
+<Label id="deBad2" translation="[214,126]" width="66" height="24" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="14" /></Label>
+          <Group translation="[20,180]">
+            <Rectangle id="sp0" translation="[0,30]" width="9" height="10" color="0x30D158FF" />
+            <Rectangle id="sp1" translation="[14,30]" width="9" height="10" color="0x30D158FF" />
+            <Rectangle id="sp2" translation="[28,30]" width="9" height="10" color="0x30D158FF" />
+            <Rectangle id="sp3" translation="[42,30]" width="9" height="10" color="0x30D158FF" />
+            <Rectangle id="sp4" translation="[56,30]" width="9" height="10" color="0x30D158FF" />
+            <Rectangle id="sp5" translation="[70,30]" width="9" height="10" color="0x30D158FF" />
+            <Rectangle id="sp6" translation="[84,30]" width="9" height="10" color="0x30D158FF" />
+            <Rectangle id="sp7" translation="[98,30]" width="9" height="10" color="0x30D158FF" />
+            <Rectangle id="sp8" translation="[112,30]" width="9" height="10" color="0x30D158FF" />
+            <Rectangle id="sp9" translation="[126,30]" width="9" height="10" color="0x30D158FF" />
+            <Rectangle id="sp10" translation="[140,30]" width="9" height="10" color="0x30D158FF" />
+            <Rectangle id="sp11" translation="[154,30]" width="9" height="10" color="0x30D158FF" />
+            <Rectangle id="sp12" translation="[168,30]" width="9" height="10" color="0x30D158FF" />
+            <Rectangle id="sp13" translation="[182,30]" width="9" height="10" color="0x30D158FF" />
+            <Rectangle id="sp14" translation="[196,30]" width="9" height="10" color="0x30D158FF" />
+            <Rectangle id="sp15" translation="[210,30]" width="9" height="10" color="0x30D158FF" />
+            <Rectangle id="sp16" translation="[224,30]" width="9" height="10" color="0x30D158FF" />
+            <Rectangle id="sp17" translation="[238,30]" width="9" height="10" color="0x30D158FF" />
+            <Rectangle id="sp18" translation="[252,30]" width="9" height="10" color="0x30D158FF" />
+            <Rectangle id="sp19" translation="[266,30]" width="9" height="10" color="0x30D158FF" />
+          </Group>
+<Label id="deSparkSym" translation="[316,192]" width="60" height="22" color="0xFFFFFF73" text="QQQM"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+        </Group>
+      </Group>
+      <Group translation="[460,104]">
+        <Poster uri="pkg:/images/panel_380x524.png" width="380" height="524" />
+<Label id="acc_dense_2" translation="[20,14]" width="300" height="22" color="0x0A84FFFF" text="TECH &amp; AI"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="14" /></Label>
+        <Poster id="deTechImg" uri="pkg:/images/artblank.png" translation="[20,44]" width="340" height="186" />
+<Label id="deTechTop" translation="[20,242]" width="340" height="66" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Medium.ttf" size="17" /></Label>
+<Label id="deTechList" translation="[20,316]" width="340" height="192" color="0xFFFFFFA6" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="15" /></Label>
+      </Group>
+      <Group translation="[856,104]">
+        <Poster uri="pkg:/images/panel_360x160.png" width="360" height="160" />
+<Label id="acc_dense_3" translation="[20,14]" width="300" height="22" color="0x0A84FFFF" text="WEATHER"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="14" /></Label>
+<Label id="deTemp" translation="[20,42]" width="100" height="54" color="0xFFFFFFFF" text="--°"><Font role="font" uri="pkg:/fonts/Inter-Light.ttf" size="42" /></Label>
+<Label id="deWea" translation="[126,48]" width="214" height="72" color="0xFFFFFFA6" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="15" /></Label>
+<Label id="deFc" translation="[20,120]" width="320" height="28" color="0xFFFFFF73" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+        <Group translation="[0,174]">
+          <Poster uri="pkg:/images/panel_360x170.png" width="360" height="170" />
+<Label id="acc_dense_4" translation="[20,14]" width="300" height="22" color="0x0A84FFFF" text="CALENDAR"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="14" /></Label>
+<Label id="deCal" translation="[20,44]" width="320" height="116" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="16" /></Label>
+        </Group>
+        <Group translation="[0,358]">
+          <Poster uri="pkg:/images/panel_360x166.png" width="360" height="166" />
+<Label id="acc_dense_5" translation="[20,14]" width="300" height="22" color="0x0A84FFFF" text="TOP ALERT"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="14" /></Label>
+          <Poster id="alImg" uri="pkg:/images/artblank.png" translation="[20,44]" width="104" height="72" />
+<Label id="alTeam" translation="[136,44]" width="204" height="20" color="0x0A84FFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
+<Label id="alHead" translation="[136,66]" width="204" height="46" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Medium.ttf" size="14" /></Label>
+<Label id="alDesc" translation="[20,122]" width="320" height="36" color="0xFFFFFFA6" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+        </Group>
+      </Group>
+      <Poster uri="pkg:/images/panel_1232x54.png" translation="[24,644]" width="1232" height="54" />
+      <Group translation="[24,644]" clippingRect="[0,0,1232,54]">
+<Label id="tickerText" translation="[0,15]" width="6000" height="26" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="18" /></Label>
+      </Group>
+    </Group>
+    <Group id="gMusic" visible="false">
+      <Poster uri="pkg:/images/glow.png" translation="[76,146]" width="428" height="428" opacity="0.5" />
+      <Poster id="muArt" uri="pkg:/images/artblank.png" translation="[110,180]" width="360" height="360" />
+<Label id="muTitle" translation="[530,216]" width="660" height="96" color="0xFFFFFFFF" text="Nothing playing" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Medium.ttf" size="34" /></Label>
+<Label id="muArtist" translation="[530,320]" width="660" height="36" color="0xFFFFFFA6" text="Sonos · Bedroom"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="22" /></Label>
+<Group translation="[530,386]">
+<Rectangle id="muEq1" translation="[0,14]" width="5" height="10" color="0x0A84FFFF" />
+<Rectangle id="muEq2" translation="[10,8]" width="5" height="16" color="0x0A84FFFF" />
+<Rectangle id="muEq3" translation="[20,16]" width="5" height="8" color="0x0A84FFFF" />
+<Rectangle id="muEq4" translation="[30,6]" width="5" height="18" color="0x0A84FFFF" />
+<Rectangle id="muEq5" translation="[40,12]" width="5" height="12" color="0x0A84FFFF" />
+</Group>
+<Label id="muState" translation="[596,388]" width="300" height="24" color="0xFFFFFF73" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="16" /></Label>
+    </Group>
+    <Group id="gMorning" visible="false">
+<Label id="moGreet" translation="[64,100]" width="1152" height="58" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Light.ttf" size="44" /></Label>
+<Label id="moDay" translation="[66,162]" width="1152" height="30" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="19" /></Label>
+      <Group translation="[64,196]">
+        <Poster uri="pkg:/images/panel_380x256.png" width="380" height="256" />
+<Label id="acc_morn_0" translation="[20,14]" width="300" height="22" color="0x0A84FFFF" text="TODAY"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="14" /></Label>
+<Label id="moMeet" translation="[20,44]" width="340" height="168" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="16" /></Label>
+<Label id="moMeetSrc" translation="[20,224]" width="340" height="18" color="0xFFFFFF59" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
+      </Group>
+      <Group translation="[460,196]">
+        <Poster uri="pkg:/images/panel_380x256.png" width="380" height="256" />
+<Label id="acc_morn_1" translation="[20,14]" width="300" height="22" color="0x0A84FFFF" text="MORNING WORKOUT"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="14" /></Label>
+<Label id="moWork" translation="[20,44]" width="340" height="196" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="16" /></Label>
+      </Group>
+      <Group translation="[856,196]">
+        <Poster uri="pkg:/images/panel_380x256.png" width="380" height="256" />
+<Label id="acc_morn_2" translation="[20,14]" width="300" height="22" color="0x0A84FFFF" text="WATCHLIST"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="14" /></Label>
+<Label id="moSym0" translation="[20,48]" width="82" height="28" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="18" /></Label>
+<Label id="moPri0" translation="[110,49]" width="96" height="28" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="17" /></Label>
+<Label id="moBad0" translation="[214,50]" width="90" height="24" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="14" /></Label>
+<Label id="moSym1" translation="[20,86]" width="82" height="28" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="18" /></Label>
+<Label id="moPri1" translation="[110,87]" width="96" height="28" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="17" /></Label>
+<Label id="moBad1" translation="[214,88]" width="90" height="24" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="14" /></Label>
+<Label id="moSym2" translation="[20,124]" width="82" height="28" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="18" /></Label>
+<Label id="moPri2" translation="[110,125]" width="96" height="28" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="17" /></Label>
+<Label id="moBad2" translation="[214,126]" width="90" height="24" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="14" /></Label>
+<Label id="acc_morn_3" translation="[20,166]" width="300" height="22" color="0x0A84FFFF" text="SPORTS"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="14" /></Label>
+<Label id="moSports" translation="[20,194]" width="340" height="52" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+      </Group>
+      <Group translation="[24,472]">
+        <Poster uri="pkg:/images/panel_1232x54.png" width="1232" height="54" />
+<Label id="moTech" translation="[20,16]" width="1190" height="24" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
+      </Group>
+    </Group>
+<Label id="hint" translation="[64,688]" width="900" height="22" color="0xFFFFFF59" text="UP / DOWN — MODES    LEFT / RIGHT — TRACK    PLAY — SONOS    FF — SCENE"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+    <Rectangle id="fadeveil" width="1280" height="720" color="0x000000FF" opacity="0" />
+  </children>
+</component>

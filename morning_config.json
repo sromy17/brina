@@ -1,0 +1,44 @@
+{
+  "_note": "BRINA Morning Mode config -- edit freely, no restart needed. workouts: the list that pops up on the morning screen. meetings_fallback: used ONLY when the Google Calendar feed comes back empty (the bridge Shravan approved Dec 1, 2026).",
+  "workouts": [
+    {
+      "name": "Quad sets",
+      "detail": "2 x 10 -- PT staple"
+    },
+    {
+      "name": "Heel slides",
+      "detail": "2 x 10 -- PT staple"
+    },
+    {
+      "name": "Straight-leg raises",
+      "detail": "2 x 10 -- PT staple"
+    },
+    {
+      "name": "Glute bridges",
+      "detail": "2 x 12"
+    },
+    {
+      "name": "Standing calf raises",
+      "detail": "2 x 12"
+    },
+    {
+      "name": "Push-ups",
+      "detail": "3 x 8"
+    }
+  ],
+  "meetings_fallback": [],
+  "wake": {
+    "_note": "Morning wake assembly. enabled stays false until the in-room ECP test passes (Dec 1, 2026). time is local, 24h. days uses Mon/Tue/Wed/Thu/Fri/Sat/Sun.",
+    "enabled": false,
+    "time": "07:00",
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+    ],
+    "channel": "dev",
+    "brief": true
+  }
+}

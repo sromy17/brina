@@ -1,0 +1,4 @@
+# Only needed in ADAPTER_MODE=real, on top of requirements.txt
+soco>=0.30          # Sonos, local network control
+python-kasa>=0.7    # TP-Link Kasa bulbs / plugs, local network control
+tinytuya>=1.13     # Tuya WiFi bulbs (Feit), local network control

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRINA Console</title>
+<link rel="stylesheet" href="/static/console.css">
+</head>
+<body>
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <radialGradient id="aurora-a" cx="0.5" cy="0.5" r="0.5">
+      <stop id="aa-0" offset="0" stop-color="#17573c" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#17573c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aurora-b" cx="0.5" cy="0.5" r="0.5">
+      <stop id="ab-0" offset="0" stop-color="#0f4d5c" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#0f4d5c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aurora-c" cx="0.5" cy="0.5" r="0.5">
+      <stop id="ac-0" offset="0" stop-color="#B99256" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#B99256" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="1.2" fill="#F7F3EA"/>
+    </pattern>
+    <radialGradient id="dotmask" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.85"/>
+      <stop offset="0.7" stop-color="#fff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="dots-mask">
+      <rect width="1600" height="900" fill="url(#dotmask)"/>
+    </mask>
+    <linearGradient id="hairline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B99256" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#B99256" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#B99256" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#050b08"/>
+  <g class="aurora">
+    <ellipse class="blob ba" cx="420" cy="300" rx="560" ry="380" fill="url(#aurora-a)"/>
+    <ellipse class="blob bb" cx="1230" cy="620" rx="640" ry="420" fill="url(#aurora-b)"/>
+    <ellipse class="blob bc" cx="1050" cy="180" rx="430" ry="300" fill="url(#aurora-c)"/>
+  </g>
+  <g class="contour" transform="translate(1010 430)">
+    <circle r="120" class="ring"/>
+    <circle r="200" class="ring dash"/>
+    <circle r="285" class="ring"/>
+    <circle r="375" class="ring dash slow"/>
+  </g>
+  <rect class="dotfield" width="1600" height="900" fill="url(#dots)" mask="url(#dots-mask)"/>
+  <rect x="0" y="648" width="1600" height="1" fill="url(#hairline)"/>
+</svg>
+<main class="console">
+  <header class="band-top">
+    <div class="brand">
+      <div class="wordmark">BRINA</div>
+      <div class="brand-sub">Home Control · Bedroom</div>
+    </div>
+    <div class="status-cluster">
+      <span id="mode-text">Standby</span>
+      <span class="status-sep"></span>
+      <span id="weather-chip">—</span>
+    </div>
+  </header>
+
+  <section class="band-main">
+    <div class="col-time">
+      <div id="clock">--:--</div>
+      <div id="dateline">—</div>
+      <div id="dayline" class="dayline">—</div>
+    </div>
+
+    <div class="stage" id="stage">
+      <img id="stage-art" class="hidden" alt="">
+      <div class="stage-text">
+        <div id="stage-kicker" class="kicker">—</div>
+        <div id="stage-title">—</div>
+        <div id="stage-big">—</div>
+        <div id="stage-sub">—</div>
+      </div>
+    </div>
+
+    <aside class="rail">
+      <div class="module" id="mod-next">
+        <h4>Next Up</h4>
+        <div id="next-body" class="mod-big">—</div>
+        <div id="next-sub" class="mod-dim"></div>
+      </div>
+      <div class="module" id="mod-etf">
+        <h4>Your ETFs</h4>
+        <div id="mkt-list"></div>
+      </div>
+      <div class="module" id="mod-teams">
+        <h4>Your Teams</h4>
+        <div id="teams-news"></div>
+      </div>
+    </aside>
+  </section>
+
+  <footer class="band-strip">
+    <div class="strip-block" id="strip-games">
+      <h4>Today's Games</h4>
+      <ul id="games-list" class="strip-lines"></ul>
+    </div>
+    <div class="strip-block grow" id="strip-tech">
+      <h4>Tech — tap to read</h4>
+      <ol id="tech-list" class="tech-lines"></ol>
+    </div>
+  </footer>
+</main>
+<script src="/static/console.js"></script>
+</body>
+</html>

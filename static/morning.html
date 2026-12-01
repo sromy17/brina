@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BRINA — Morning</title>
+<link rel="stylesheet" href="/static/morning.css">
+</head>
+<body>
+<div class="aurora a"></div><div class="aurora b"></div><div class="aurora c"></div>
+<div class="dotfield"></div>
+<main class="morning">
+  <header class="m-top">
+    <div class="brand">
+      <div class="wordmark">BRINA</div>
+      <div class="brand-sub">Morning Mode</div>
+    </div>
+    <div class="m-clock">
+      <div id="clock">--:--</div>
+      <div id="dateline">—</div>
+    </div>
+  </header>
+
+  <section class="m-hero">
+    <div>
+      <div id="greeting" class="greeting">—</div>
+      <div id="dayline" class="dayline">—</div>
+    </div>
+    <div class="m-weather">
+      <div id="w-temp">—</div>
+      <div id="w-detail" class="w-detail">—</div>
+    </div>
+  </section>
+
+  <section class="m-grid">
+    <div class="panel" id="p-meetings">
+      <h3>Today <span id="meetings-src" class="src"></span></h3>
+      <ul id="meetings" class="rows"></ul>
+      <div id="meetings-empty" class="empty hidden">No meetings found</div>
+    </div>
+
+    <div class="panel accent" id="p-workouts">
+      <h3>Morning Workout</h3>
+      <ul id="workouts" class="rows checks"></ul>
+      <div class="foot" id="workout-count"></div>
+    </div>
+
+    <aside class="rail">
+      <div class="panel" id="p-markets">
+        <h3>Watchlist</h3>
+        <div id="markets"></div>
+      </div>
+      <div class="panel" id="p-sports">
+        <h3>Sports</h3>
+        <ul id="scores" class="rows slim"></ul>
+        <div id="headlines"></div>
+      </div>
+      <div class="panel" id="p-tech">
+        <h3>Tech — tap to read</h3>
+        <ol id="tech" class="tech"></ol>
+      </div>
+    </aside>
+  </section>
+
+  <footer class="m-foot">
+    <span id="np-line"></span>
+  </footer>
+</main>
+<script src="/static/morning.js"></script>
+</body>
+</html>
