@@ -20,7 +20,9 @@ import json
 import time
 import urllib.request
 
-_SYMBOLS = ["VTI", "VXUS", "FZROX", "FZILX"]
+_CORE = ["VTI", "VXUS", "FZROX", "FZILX"]
+_SYMBOLS = _CORE + ["BTC-USD"]
+_DISPLAY = {"BTC-USD": "BTC"}
 _cache: dict = {"at": 0.0, "data": []}
 _TTL = 300
 
@@ -78,6 +80,7 @@ def get_markets(force: bool = False) -> list[dict]:
         except Exception:
             q = None
         if q:
+            q["symbol"] = _DISPLAY.get(sym, sym)
             out.append(q)
     if out:
         _cache.update(at=time.time(), data=out)
@@ -88,7 +91,8 @@ def portfolio_spark() -> tuple[list, float]:
     """His holdings as one line: each symbol's closes normalized
     to % change, averaged. Returns (points, change_pct)."""
     sparks = [q["spark"] for q in get_markets()
-              if q.get("spark") and len(q["spark"]) > 1]
+              if q.get("symbol") in _CORE
+              and q.get("spark") and len(q["spark"]) > 1]
     if not sparks:
         return [], 0.0
     n = min(len(sp) for sp in sparks)
@@ -98,3 +102,26 @@ def portfolio_spark() -> tuple[list, float]:
         if vals:
             out.append(round(sum(vals) / len(vals), 3))
     return out, (out[-1] if out else 0.0)
+
+
+_FUT = [("ES=F", "ES"), ("NQ=F", "NQ"), ("YM=F", "YM"),
+        ("^TNX", "TNX"), ("^VIX", "VIX")]
+_fut_cache: dict = {"at": 0.0, "data": {}}
+
+
+def futures() -> dict:
+    """Overnight futures + the two gauges a townhouse
+    buyer watches: the 10-year yield and the VIX."""
+    if _fut_cache["data"] and time.time() - _fut_cache["at"] < _TTL:
+        return _fut_cache["data"]
+    out = {}
+    for sym, key in _FUT:
+        try:
+            q = _quote(sym, _fetch_chart(sym))
+        except Exception:
+            q = None
+        if q:
+            out[key] = q
+    if out:
+        _fut_cache.update(at=time.time(), data=out)
+    return out

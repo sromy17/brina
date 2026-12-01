@@ -69,7 +69,7 @@ sub init()
     m.moArtUri = invalid : m.techImgUri = ""
     m.moSym = [] : m.moPri = [] : m.moBad = [] : m.moSparkG = []
     m.moSub = []
-    for i = 0 to 3
+    for i = 0 to 4
         m.moSym.push(N("moSym" + StrI(i).trim()))
         m.moPri.push(N("moPri" + StrI(i).trim()))
         m.moBad.push(N("moBad" + StrI(i).trim()))
@@ -77,11 +77,16 @@ sub init()
         m.moSub.push(N("moSub" + StrI(i).trim()))
     end for
     m.moClock = N("moClock")
+    m.moTicker = N("moTicker") : m.tickFlip = false
+    m.wkBar = []
+    for i = 0 to 4
+        m.wkBar.push(N("wkBar" + StrI(i).trim()))
+    end for
     m.moFore = N("moFore") : m.moWork2 = N("moWork2")
     m.moProg = N("moProg") : m.moGit = N("moGit")
     m.moGitTot = N("moGitTot")
     m.moMixPct = N("moMixPct")
-    m.moSparkG.push(N("moSparkG4"))
+    m.moSparkG.push(N("moSparkG5"))
     m.moHasTrack = false
     m.sparkW = 132.0 : m.sparkH = 34.0
     m.moBlk = []
@@ -848,7 +853,8 @@ sub fillMorning(d as object)
     m.moProg.text = ""
     mk = d.markets
     if mk <> invalid then
-        for i = 0 to 2
+        m.sparkW = 132.0 : m.sparkH = 20.0
+        for i = 0 to 4
             if i < mk.count() then
                 fillRow(m.moSym[i], m.moPri[i], m.moBad[i], mk[i])
                 drawSpark(i, mk[i].spark, mk[i].change_pct >= 0)
@@ -872,8 +878,8 @@ sub fillMorning(d as object)
         m.moMixPct.text = fmtPct(pc)
         m.moMixPct.color = pctColor(pc)
         m.sparkW = 300.0 : m.sparkH = 26.0
-        drawSpark(4, ps, pc >= 0)
-        m.sparkW = 132.0 : m.sparkH = 34.0
+        drawSpark(5, ps, pc >= 0)
+        m.sparkW = 132.0 : m.sparkH = 20.0
     end if
     m.moSports.text = moSportsText(d)
     ib = d.inbox
@@ -885,6 +891,18 @@ sub fillMorning(d as object)
         end for
     end if
     if m.moInbox <> invalid then m.moInbox.text = joinLines(il)
+    tk = d.ticker
+    if m.tickFlip and d.ticker_news <> invalid and d.ticker_news <> "" then tk = d.ticker_news
+    if m.moTicker <> invalid and tk <> invalid then m.moTicker.text = tk
+    m.tickFlip = not m.tickFlip
+    ww = d.workout_week
+    if ww <> invalid and ww.done <> invalid then
+        for i = 0 to 4
+            if m.wkBar[i] <> invalid then
+                if i < ww.done then m.wkBar[i].color = "0x30D158FF" else m.wkBar[i].color = "0x3A3A3CFF"
+            end if
+        end for
+    end if
     gl = []
     gact = d.activity
     if gact <> invalid then

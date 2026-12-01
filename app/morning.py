@@ -220,8 +220,80 @@ def build_morning(room_status: dict | None = None,
         "inbox": _inbox(),
         "sports": _sports(),
         "tech": _tech(),
+        "ticker": _ticker(),
+        "ticker_news": _ticker_news(),
+        "workout_week": _workout_week(),
         "activity": _activity(),
         "activity_days": _activity_days(),
         "mode": (room_status or {}).get("mode", ""),
         "now_playing": now_playing,
     }
+
+
+def _pct(v) -> str:
+    try:
+        return f"{float(v):+.2f}%"
+    except Exception:
+        return ""
+
+
+def _ticker() -> str:
+    """One-line market wire for the ticker band: overnight
+    futures, the 10-year yield, the VIX, Bitcoin."""
+    try:
+        from .markets import futures
+        fut = futures()
+    except Exception:
+        fut = {}
+    head = []
+    for key, label in (("ES", "S&P"), ("NQ", "NASDAQ"), ("YM", "DOW")):
+        q = fut.get(key)
+        if q:
+            head.append(f"{label} {_pct(q.get('change_pct'))}")
+    tail = []
+    tnx = fut.get("TNX")
+    if tnx:
+        tail.append(f"10Y {float(tnx['price']):.2f}%")
+    vix = fut.get("VIX")
+    if vix:
+        tail.append(f"VIX {float(vix['price']):.1f}")
+    for row in _markets():
+        if row.get("symbol") == "BTC":
+            tail.append(f"BTC ${float(row['price']):,.0f} "
+                        f"{_pct(row.get('change_pct'))}")
+    parts = []
+    if head:
+        parts.append("FUTURES  " + "  ·  ".join(head))
+    if tail:
+        parts.append("  ·  ".join(tail))
+    return "      ".join(parts)
+
+
+def _ticker_news() -> str:
+    try:
+        titles = [x.get("title", "") for x in _tech()
+                  if x.get("title")]
+    except Exception:
+        titles = []
+    if not titles:
+        return ""
+    return "TECH  " + "   ·   ".join(x[:64] for x in titles[:4])
+
+
+def _workout_week() -> dict:
+    """Days with any logged work this Mon-Sun week."""
+    try:
+        from datetime import timedelta
+        from .workout import _load
+        log = _load() or {}
+        today = datetime.now(ET).date()
+        monday = today - timedelta(days=today.weekday())
+        done = 0
+        for i in range(7):
+            day = (monday + timedelta(days=i)).isoformat()
+            entry = log.get(day) or {}
+            if entry.get("completed") or entry.get("camera"):
+                done += 1
+        return {"done": done, "goal": 5}
+    except Exception:
+        return {"done": 0, "goal": 5}
