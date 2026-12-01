@@ -139,10 +139,22 @@ sub init()
     m.moTask = CreateObject("roSGNode", "MorningTask")
     m.moTask.observeField("data", "onMorning")
     m.moTask.control = "RUN"
+    m.bootg = N("bootg") : m.bootT = 0
+    m.bootaudio = N("bootaudio")
+    if m.bootaudio <> invalid then
+        bcn = CreateObject("roSGNode", "ContentNode")
+        bcn.url = "pkg:/sounds/boot.wav"
+        m.bootaudio.content = bcn
+        m.bootaudio.control = "play"
+    end if
     m.top.setFocus(true)
 end sub
 
 sub onClock()
+    if m.bootg <> invalid and m.bootg.visible = true then
+        m.bootT = m.bootT + 1
+        if m.bootT >= 5 then m.bootg.visible = false
+    end if
     m.clockL.text = m.clockTask.timestring
     m.dateL.text = m.clockTask.datestring
     if m.miniClockL <> invalid then
@@ -760,7 +772,7 @@ sub fillMorning(d as object)
     if npx <> invalid and npx.title <> invalid and npx.title <> "" then
         m.moMuTitle.text = npx.title
         if npx.artist <> invalid then m.moMuArtist.text = npx.artist
-        if npx.art_uri <> invalid and npx.art_uri <> "" and npx.art_uri <> m.moArtUri then
+        if m.moArt <> invalid and npx.art_uri <> invalid and npx.art_uri <> "" and npx.art_uri <> m.moArtUri then
             m.moArtUri = npx.art_uri
             m.moArt.uri = npx.art_uri
         end if
@@ -888,7 +900,7 @@ sub fillMorning(d as object)
             if Len(tt) > 66 then tt = Left(tt, 66) + "..."
             tl.push(tt)
         end for
-        if tech.count() > 0 and tech[0].image <> invalid and tech[0].image <> "" and tech[0].image <> m.techImgUri then
+        if tech.count() > 0 and m.moTechImg <> invalid and tech[0].image <> invalid and tech[0].image <> "" and tech[0].image <> m.techImgUri then
             m.techImgUri = tech[0].image
             m.moTechImg.uri = tech[0].image
         end if
