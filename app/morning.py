@@ -85,7 +85,7 @@ def _workouts() -> list[dict]:
             # verbatim, so the done mark rides the detail --
             # the name itself stays clean for matching.
             detail = ("\u2713 Done \u00b7 " + detail) if detail else "\u2713 Done"
-        out.append({"name": name, "detail": detail, "done": is_done})
+        out.append({"name": name, "detail": detail, "done": is_done, "group": w.get("group", "knee")})
     return out
 
 

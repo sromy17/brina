@@ -3,27 +3,63 @@
   "workouts": [
     {
       "name": "Quad sets",
-      "detail": "2 x 10 -- PT staple"
+      "detail": "2x10",
+      "group": "knee"
     },
     {
       "name": "Heel slides",
-      "detail": "2 x 10 -- PT staple"
+      "detail": "2x10",
+      "group": "knee"
     },
     {
       "name": "Straight-leg raises",
-      "detail": "2 x 10 -- PT staple"
+      "detail": "2x10",
+      "group": "knee"
     },
     {
       "name": "Glute bridges",
-      "detail": "2 x 12"
+      "detail": "2x12",
+      "group": "knee"
     },
     {
       "name": "Standing calf raises",
-      "detail": "2 x 12"
+      "detail": "2x12",
+      "group": "knee"
     },
     {
       "name": "Push-ups",
-      "detail": "3 x 8"
+      "detail": "3x8",
+      "group": "upper"
+    },
+    {
+      "name": "DB floor press",
+      "detail": "2x10",
+      "group": "upper"
+    },
+    {
+      "name": "DB curls",
+      "detail": "3x10",
+      "group": "upper"
+    },
+    {
+      "name": "DB hammer curls",
+      "detail": "2x10",
+      "group": "upper"
+    },
+    {
+      "name": "DB overhead press",
+      "detail": "2x10",
+      "group": "upper"
+    },
+    {
+      "name": "DB rows",
+      "detail": "2x10",
+      "group": "upper"
+    },
+    {
+      "name": "DB wrist curls",
+      "detail": "2x12",
+      "group": "upper"
     }
   ],
   "meetings_fallback": [],

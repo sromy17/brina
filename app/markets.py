@@ -20,7 +20,7 @@ import json
 import time
 import urllib.request
 
-_SYMBOLS = ["VTI", "VXUS", "QQQM"]
+_SYMBOLS = ["VTI", "VXUS", "FZROX", "FZILX"]
 _cache: dict = {"at": 0.0, "data": []}
 _TTL = 300
 

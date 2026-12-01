@@ -149,7 +149,9 @@
 <Label id="moBad3" translation="[530,370]" width="128" height="22" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="12" /></Label>
 <Group id="moSparkG3" translation="[672,368]" />
 <Label id="moSub3" translation="[372,393]" width="280" height="16" color="0xFFFFFF59" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
-<Label translation="[372,424]" width="420" height="18" color="0xFFFFFFA6" text="VTI · VXUS — BROKERAGE · QQQM — ROTH"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="12" /></Label>
+<Label id="moMixLab" translation="[372,424]" width="90" height="16" color="0xFFFFFFFF" text="MY MIX"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="12" /></Label>
+<Label id="moMixPct" translation="[372,442]" width="90" height="14" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
+<Group id="moSparkG4" translation="[470,428]" />
 <Label translation="[858,184]" width="320" height="20" color="0xFFFFFFFF" text="SHIPPED — GITHUB"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
 <Label id="moGit" translation="[858,210]" width="366" height="118" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
 <Rectangle id="moBlk0" translation="[858,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
@@ -176,6 +178,7 @@
 <Poster id="moTechImg" translation="[56,522]" width="150" height="120" />
 <Label id="moTechList" translation="[222,522]" width="322" height="120" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
 <Label translation="[592,496]" width="200" height="20" color="0xFFFFFFFF" text="MUSIC"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
+<Rectangle translation="[592,522]" width="76" height="76" color="0xFFFFFF14" />
 <Poster id="moArt" translation="[592,522]" width="76" height="76" />
 <Label id="moMuTitle" translation="[676,524]" width="172" height="42" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
 <Label id="moMuArtist" translation="[676,568]" width="172" height="18" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
