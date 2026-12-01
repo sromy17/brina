@@ -95,3 +95,10 @@ ol.tech a:hover { color: var(--cream); }
   .m-weather { text-align: left; }
   .morning { padding: 22px 20px; }
 }
+
+ul.activity { list-style: none; margin: 0; padding: 0; }
+ul.activity li { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); font-size: 15px; }
+ul.activity li:first-child { border-top: none; }
+ul.activity .repo { color: var(--gold); font-weight: 600; white-space: nowrap; }
+ul.activity .cmsg { color: var(--cream); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ul.activity .ago { color: var(--faint); margin-left: auto; font-size: 13px; }

@@ -105,6 +105,16 @@ async function refresh() {
       li.append(a); return li;
     }));
 
+    $("activity").replaceChildren(...(d.activity || []).map(c => {
+      const li = document.createElement("li");
+      const mins = c.when ? Math.max(1, Math.round((Date.now() - new Date(c.when)) / 60000)) : null;
+      const ago = mins == null ? "" : mins < 60 ? mins + "m" : mins < 1440 ? Math.round(mins / 60) + "h" : Math.round(mins / 1440) + "d";
+      const r = document.createElement("span"); r.className = "repo"; r.textContent = c.repo;
+      const m2 = document.createElement("span"); m2.className = "cmsg"; m2.textContent = c.message;
+      const a = document.createElement("span"); a.className = "ago"; a.textContent = ago;
+      li.append(r, m2, a); return li;
+    }));
+
     const np = d.now_playing;
     $("np-line").textContent = np && np.title
       ? `♪ ${np.title}${np.artist ? " — " + np.artist : ""}` : "";

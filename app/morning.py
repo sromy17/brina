@@ -152,6 +152,16 @@ def _tech() -> list[dict]:
         return []
 
 
+def _activity() -> list:
+    """Recent GitHub commits for the RECENT CHANGES strip --
+    degrades to [] offline, never blocks the morning."""
+    try:
+        from .github_activity import recent_commits
+        return recent_commits(5)
+    except Exception:
+        return []
+
+
 def build_morning(room_status: dict | None = None,
                   now_playing: dict | None = None) -> dict:
     now = datetime.now(ET)
@@ -174,6 +184,7 @@ def build_morning(room_status: dict | None = None,
         "markets": _markets(),
         "sports": _sports(),
         "tech": _tech(),
+        "activity": _activity(),
         "mode": (room_status or {}).get("mode", ""),
         "now_playing": now_playing,
     }

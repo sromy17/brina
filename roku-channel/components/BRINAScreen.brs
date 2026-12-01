@@ -745,8 +745,22 @@ sub fillMorning(d as object)
             tl.push(tech[i].title)
         end for
     end if
-    if tl.count() > 0 then
+    cl = []
+    act = d.activity
+    if act <> invalid then
+        for i = 0 to act.count() - 1
+            if i >= 3 then exit for
+            cl.push(act[i].repo + ": " + act[i].message)
+        end for
+    end if
+    if m.stripFlip = invalid then m.stripFlip = false
+    m.stripFlip = not m.stripFlip
+    if m.stripFlip and cl.count() > 0 then
+        m.moTech.text = "SHIPPED — " + joinWith(cl, "    •    ")
+    else if tl.count() > 0 then
         m.moTech.text = "TECH — " + joinWith(tl, "    •    ")
+    else if cl.count() > 0 then
+        m.moTech.text = "SHIPPED — " + joinWith(cl, "    •    ")
     else
         m.moTech.text = ""
     end if

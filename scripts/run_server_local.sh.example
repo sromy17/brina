@@ -7,11 +7,11 @@
 # is gitignored -- your device id never reaches GitHub.
 cd "$(dirname "$0")/.."
 export BRINA_LLM=on
-export ROKU_IP='PASTE_ROKU_IP'
-export BRINA_SPOTIFY_DEVICE_ID='PASTE_DEVICE_ID'
-export BRINA_RELAX_PLAYLIST='PASTE_RELAX_URL'
-export BRINA_WORKOUT_PLAYLIST='PASTE_WORKOUT_URL'
-export BRINA_WORK_PLAYLIST='PASTE_WORK_URL'
+export ROKU_IP='10.5.1.236'  # your Roku (Nov 5 session) -- if it changed, Roku Settings > Network shows the current one
+export BRINA_SPOTIFY_DEVICE_ID='02088b14a1e19697a51a296ccadb699b072e168d'
+export BRINA_RELAX_PLAYLIST='https://open.spotify.com/playlist/25uBcigBmwZS2YaW4Fcfum'
+export BRINA_WORKOUT_PLAYLIST='https://open.spotify.com/playlist/2mvviqSZae8IGv1Wd8Ieca'
+export BRINA_WORK_PLAYLIST='https://open.spotify.com/playlist/0ojIpfTvW8xp27gd8oiqVp'
 export ADAPTER_MODE=real
 source .venv/bin/activate
 # caffeinate keeps the Mac awake while BRINA runs (no sudo).

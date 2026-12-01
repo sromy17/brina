@@ -25,6 +25,7 @@ cat > "$LA/com.brina.server.plist" <<PLIST
   <key>StandardErrorPath</key><string>$DIR/logs-server.log</string>
 </dict></plist>
 PLIST
+ROKU_IP="${ROKU_IP:-$(grep -oE \"ROKU_IP='[0-9.]+'\" "$DIR/scripts/run_server_local.sh" | grep -oE '[0-9.]+' | head -1)}"
 ENVBLK=""
 if [ -n "$ROKU_IP" ]; then
   ENVBLK="<key>EnvironmentVariables</key><dict><key>ROKU_IP</key><string>$ROKU_IP</string></dict>"
