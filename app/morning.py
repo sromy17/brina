@@ -40,10 +40,10 @@ def _greeting(now: datetime) -> str:
     if h < 5:
         return "Still up"
     if h < 12:
-        return "Good morning"
+        return "Good Morning"
     if h < 17:
-        return "Good afternoon"
-    return "Good evening"
+        return "Good Afternoon"
+    return "Good Evening"
 
 
 def _meetings() -> tuple[list[dict], str]:
