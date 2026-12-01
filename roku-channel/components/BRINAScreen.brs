@@ -89,7 +89,7 @@ sub init()
         nd = N(aid)
         if nd <> invalid then m.accNodes.push(nd)
     end for
-    m.face = 0
+    m.face = 3
     m.data = invalid
     m.moods = []
     m.themes = []
@@ -627,9 +627,53 @@ sub relay(key as string)
     t.control = "RUN"
 end sub
 
+sub relayPost(path as string, payload as string)
+    t = CreateObject("roSGNode", "RelayTask")
+    t.target = m.server + path
+    t.payload = payload
+    t.control = "RUN"
+    if m.moTask <> invalid then m.moTask.poke = true
+end sub
+
+sub moveWorkoutSel(delta as integer)
+    if m.moWorkouts = invalid or m.moWorkouts.count() = 0 then return
+    if m.workoutSel = invalid then m.workoutSel = 0
+    m.workoutSel = m.workoutSel + delta
+    if m.workoutSel < 0 then m.workoutSel = 0
+    if m.workoutSel > m.moWorkouts.count() - 1 then m.workoutSel = m.moWorkouts.count() - 1
+    if m.moData <> invalid then fillMorning(m.moData)
+end sub
+
+sub toggleWorkout()
+    if m.moWorkouts = invalid or m.moWorkouts.count() = 0 then return
+    if m.workoutSel = invalid then m.workoutSel = 0
+    ex = m.moWorkouts[m.workoutSel]
+    if ex = invalid then return
+    q = chr(34)
+    doneVal = "true"
+    if ex.done = true then doneVal = "false"
+    payload = "{" + q + "name" + q + ":" + q + ex.name + q + "," + q + "done" + q + ":" + doneVal + "}"
+    relayPost("/api/workout/complete", payload)
+    ex.done = (doneVal = "true")
+    m.moWorkouts[m.workoutSel] = ex
+    if m.moData <> invalid then fillMorning(m.moData)
+end sub
+
 function onKeyEvent(key as string, press as boolean) as boolean
     if not press then return false
     print("[brina] key=" + key)
+    if m.face = 3 then
+        if key = "down" then
+            moveWorkoutSel(1)
+            return true
+        else if key = "up" then
+            moveWorkoutSel(-1)
+            return true
+        else if key = "OK" then
+            toggleWorkout()
+            return true
+        end if
+    end if
     if key = "down" then
         setFace((m.face + 1) mod 4)
         return true
@@ -717,10 +761,20 @@ sub fillMorning(d as object)
     end if
     wl = []
     wk = d.workouts
+    m.moWorkouts = wk
+    if m.workoutSel = invalid then m.workoutSel = 0
     if wk <> invalid then
-        for each ex in wk
-            t2 = ex.name
-            if ex.detail <> invalid and ex.detail <> "" then t2 = t2 + "  —  " + ex.detail
+        if m.workoutSel > wk.count() - 1 then m.workoutSel = wk.count() - 1
+        if m.workoutSel < 0 then m.workoutSel = 0
+        for i = 0 to wk.count() - 1
+            ex = wk[i]
+            det = ""
+            if ex.detail <> invalid then det = ex.detail
+            if Left(det, 8) = "✓ Done · " then det = Mid(det, 9)
+            t2 = "   " + ex.name
+            if i = m.workoutSel then t2 = ">  " + ex.name
+            if ex.done = true then t2 = t2 + "  ✓"
+            if det <> "" then t2 = t2 + "  —  " + det
             wl.push(t2)
             if wl.count() >= 8 then exit for
         end for
@@ -753,17 +807,10 @@ sub fillMorning(d as object)
             cl.push(act[i].repo + ": " + act[i].message)
         end for
     end if
-    if m.stripFlip = invalid then m.stripFlip = false
-    m.stripFlip = not m.stripFlip
-    if m.stripFlip and cl.count() > 0 then
-        m.moTech.text = "SHIPPED — " + joinWith(cl, "    •    ")
-    else if tl.count() > 0 then
-        m.moTech.text = "TECH — " + joinWith(tl, "    •    ")
-    else if cl.count() > 0 then
-        m.moTech.text = "SHIPPED — " + joinWith(cl, "    •    ")
-    else
-        m.moTech.text = ""
-    end if
+    strip = []
+    if tl.count() > 0 then strip.push("TECH — " + joinWith(tl, "    •    "))
+    if cl.count() > 0 then strip.push("SHIPPED — " + joinWith(cl, "    •    "))
+    m.moTech.text = joinLines(strip)
 end sub
 
 function moSportsText(d as object) as string

@@ -7,7 +7,7 @@
     <Poster id="band" uri="pkg:/images/band.png" translation="[0,340]" width="1280" height="380" />
     <Poster uri="pkg:/images/scrim.png" translation="[0,0]" width="760" height="340" />
     <Rectangle id="dimveil" width="1280" height="720" color="0x000000FF" opacity="0" />
-    <Group id="clockg">
+    <Group id="clockg" visible="false">
 <Label id="clock" translation="[64,40]" width="700" height="118" color="0xFFFFFFFF" text="--:--"><Font role="font" uri="pkg:/fonts/Inter-Light.ttf" size="104" /></Label>
 <Label id="dateline" translation="[66,166]" width="700" height="36" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="25" /></Label>
     </Group>
@@ -20,7 +20,7 @@
       <Poster id="dot" uri="pkg:/images/dot.png" translation="[1138,53]" width="10" height="10" />
 <Label id="pilltext" translation="[1156,46]" width="56" height="26" color="0xFFFFFFFF" text="BRINA"><Font role="font" uri="pkg:/fonts/Inter-Medium.ttf" size="15" /></Label>
     </Group>
-    <Group id="gHome">
+    <Group id="gHome" visible="false">
 <Label id="hmTemp" translation="[66,228]" width="200" height="68" color="0xFFFFFFFF" text="--°"><Font role="font" uri="pkg:/fonts/Inter-Light.ttf" size="56" /></Label>
 <Label id="hmSky" translation="[66,302]" width="700" height="30" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="20" /></Label>
 <Label id="hmFc" translation="[66,338]" width="800" height="26" color="0xFFFFFF73" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
@@ -113,7 +113,7 @@
 </Group>
 <Label id="muState" translation="[596,388]" width="300" height="24" color="0xFFFFFF73" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="16" /></Label>
     </Group>
-    <Group id="gMorning" visible="false">
+    <Group id="gMorning" visible="true">
 <Label id="moGreet" translation="[64,100]" width="1152" height="58" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Light.ttf" size="44" /></Label>
 <Label id="moDay" translation="[66,162]" width="1152" height="30" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="19" /></Label>
       <Group translation="[64,196]">
@@ -144,7 +144,7 @@
       </Group>
       <Group translation="[24,472]">
         <Poster uri="pkg:/images/panel_1232x54.png" width="1232" height="54" />
-<Label id="moTech" translation="[20,16]" width="1190" height="24" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
+<Label id="moTech" translation="[20,10]" width="1190" height="48" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
       </Group>
     </Group>
 <Label id="hint" translation="[64,688]" width="900" height="22" color="0xFFFFFF59" text="UP / DOWN — MODES    LEFT / RIGHT — TRACK    PLAY — SONOS    FF — SCENE"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
