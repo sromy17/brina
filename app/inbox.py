@@ -14,7 +14,7 @@ import pathlib
 _PATH = pathlib.Path(__file__).resolve().parent.parent / "inbox_digest.json"
 
 
-def digest(limit: int = 5) -> list[dict]:
+def digest(limit: int = 6) -> list[dict]:
     try:
         raw = json.loads(_PATH.read_text())
         items = raw.get("items", []) if isinstance(raw, dict) else []
