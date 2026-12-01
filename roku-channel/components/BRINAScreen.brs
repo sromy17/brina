@@ -926,7 +926,7 @@ sub fillMorning(d as object)
         bc = 0.0
         if d.benchmark_change <> invalid then bc = d.benchmark_change
         m.moMixPct.text = "YOU " + fmtPct(pc) + "  ·  S&P " + fmtPct(bc)
-        m.moMixPct.color = "0xFFFFFFFF
+        m.moMixPct.color = "0xFFFFFFFF"
         m.sparkW = 300.0 : m.sparkH = 26.0
         drawSpark(5, ps, pc >= 0, d.benchmark_spark)
         m.sparkW = 132.0 : m.sparkH = 20.0
