@@ -20,7 +20,7 @@ import json
 import time
 import urllib.request
 
-_SYMBOLS = ["VTI", "VXUS", "QQQM", "SPY"]
+_SYMBOLS = ["VTI", "VXUS", "QQQM"]
 _cache: dict = {"at": 0.0, "data": []}
 _TTL = 300
 
@@ -82,3 +82,19 @@ def get_markets(force: bool = False) -> list[dict]:
     if out:
         _cache.update(at=time.time(), data=out)
     return out
+
+
+def portfolio_spark() -> tuple[list, float]:
+    """His holdings as one line: each symbol's closes normalized
+    to % change, averaged. Returns (points, change_pct)."""
+    sparks = [q["spark"] for q in get_markets()
+              if q.get("spark") and len(q["spark"]) > 1]
+    if not sparks:
+        return [], 0.0
+    n = min(len(sp) for sp in sparks)
+    out = []
+    for j in range(n):
+        vals = [(sp[j] / sp[0] - 1.0) * 100.0 for sp in sparks if sp[0]]
+        if vals:
+            out.append(round(sum(vals) / len(vals), 3))
+    return out, (out[-1] if out else 0.0)

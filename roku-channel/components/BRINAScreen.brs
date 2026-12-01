@@ -62,15 +62,20 @@ sub init()
     m.moGreet = N("moGreet") : m.moDay = N("moDay")
     m.moMeet = N("moMeet") : m.moMeetSrc = N("moMeetSrc")
     m.moWork = N("moWork") : m.moSports = N("moSports")
-    m.moTech = N("moTech")
+    m.moTechList = N("moTechList") : m.moTechImg = N("moTechImg")
+    m.moArt = N("moArt") : m.moMuTitle = N("moMuTitle")
+    m.moMuArtist = N("moMuArtist") : m.moMuState = N("moMuState")
+    m.moArtUri = invalid : m.techImgUri = ""
     m.moSym = [] : m.moPri = [] : m.moBad = [] : m.moSparkG = []
-    for i = 0 to 2
+    m.moSub = []
+    for i = 0 to 3
         m.moSym.push(N("moSym" + StrI(i).trim()))
         m.moPri.push(N("moPri" + StrI(i).trim()))
         m.moBad.push(N("moBad" + StrI(i).trim()))
         m.moSparkG.push(N("moSparkG" + StrI(i).trim()))
+        m.moSub.push(N("moSub" + StrI(i).trim()))
     end for
-    m.moClock = N("moClock") : m.moNP = N("moNP")
+    m.moClock = N("moClock")
     m.moFore = N("moFore") : m.moWork2 = N("moWork2")
     m.moProg = N("moProg") : m.moGit = N("moGit")
     m.moGitTot = N("moGitTot")
@@ -195,7 +200,13 @@ sub fillRow(symN as object, priN as object, badN as object, mk as object)
     if symN <> invalid then symN.text = mk.symbol
     if priN <> invalid then priN.text = "$" + fmtNum(mk.price)
     if badN <> invalid then
-        badN.text = fmtPct(mk.change_pct)
+        if mk.change_abs <> invalid then
+            sgn = "-$"
+            if mk.change_abs >= 0 then sgn = "+$"
+            badN.text = sgn + fmtNum(Abs(mk.change_abs)) + "  " + fmtPct(mk.change_pct)
+        else
+            badN.text = fmtPct(mk.change_pct)
+        end if
         badN.color = pctColor(mk.change_pct)
     end if
 end sub
@@ -622,7 +633,7 @@ sub setFace(n as integer)
     m.hint.visible = (n <> 1)
     m.dimveil.opacity = 0
     if n = 2 then m.dimveil.opacity = 0.6
-    m.pillg.visible = true
+    m.pillg.visible = (n <> 3)
     if n = 1 then
         m.tickerText.translation = [0, 15]
         m.tickerTimer.control = "start"
@@ -758,12 +769,22 @@ sub fillMorning(d as object)
     m.moDay.text = joinWith(bits, "  ·  ")
     if d.time <> invalid then m.moClock.text = d.time
     npx = d.now_playing
-    if npx <> invalid and npx.playing = true and npx.title <> invalid and npx.title <> "" then
-        npt = npx.title
-        if npx.artist <> invalid and npx.artist <> "" then npt = npt + " — " + npx.artist
-        m.moNP.text = npt
+    if npx <> invalid and npx.title <> invalid and npx.title <> "" then
+        m.moMuTitle.text = npx.title
+        if npx.artist <> invalid then m.moMuArtist.text = npx.artist
+        if m.moArt <> invalid and npx.art_uri <> invalid and npx.art_uri <> "" and npx.art_uri <> m.moArtUri then
+            m.moArtUri = npx.art_uri
+            m.moArt.uri = npx.art_uri
+        end if
+        if npx.playing = true then
+            m.moMuState.text = "PLAYING — left / right changes track"
+        else
+            m.moMuState.text = "PAUSED — play button resumes"
+        end if
     else
-        m.moNP.text = ""
+        m.moMuTitle.text = "Nothing playing"
+        m.moMuArtist.text = ""
+        m.moMuState.text = ""
     end if
     if w <> invalid and w.forecast <> invalid and w.forecast.count() > 1 then
         fp = []
@@ -797,37 +818,25 @@ sub fillMorning(d as object)
     else
         m.moMeetSrc.text = ""
     end if
-    wl = []
     wk = d.workouts
     m.moWorkouts = wk
     if m.workoutSel = invalid then m.workoutSel = 0
+    cl1 = [] : cl2 = []
     if wk <> invalid then
         if m.workoutSel > wk.count() - 1 then m.workoutSel = wk.count() - 1
         if m.workoutSel < 0 then m.workoutSel = 0
         for i = 0 to wk.count() - 1
-            ex = wk[i]
-            det = ""
-            if ex.detail <> invalid then det = ex.detail
-            if Left(det, 8) = "✓ Done · " then det = Mid(det, 9)
-            t2 = "   " + ex.name
-            if i = m.workoutSel then t2 = ">  " + ex.name
-            if ex.done = true then t2 = t2 + "  ✓"
-            if det <> "" then t2 = t2 + "  —  " + det
-            wl.push(t2)
-            if wl.count() >= 8 then exit for
+            box = "[ ] "
+            if wk[i].done = true then box = "[x] "
+            t2 = box + wk[i].name
+            if i = m.workoutSel then t2 = "> " + t2
+            if i < 6 then cl1.push(t2) else cl2.push(t2)
+            if i >= 11 then exit for
         end for
     end if
-    if wl.count() = 0 then
-        m.moWork.text = "No workout list set."
-        m.moWork2.text = ""
-    else
-        wleft = [] : wright = []
-        for i = 0 to wl.count() - 1
-            if i < 3 then wleft.push(wl[i]) else wright.push(wl[i])
-        end for
-        m.moWork.text = joinLines(wleft)
-        m.moWork2.text = joinLines(wright)
-    end if
+    if cl1.count() = 0 then cl1.push("No workout set.")
+    m.moWork.text = joinLines(cl1)
+    m.moWork2.text = joinLines(cl2)
     prog = d.workout_progress
     if prog <> invalid then
         m.moProg.text = StrI(prog.done).trim() + " / " + StrI(prog.total).trim() + " DONE"
@@ -838,10 +847,29 @@ sub fillMorning(d as object)
             if i < mk.count() then
                 fillRow(m.moSym[i], m.moPri[i], m.moBad[i], mk[i])
                 drawSpark(i, mk[i].spark, mk[i].change_pct >= 0)
-            else if m.moSparkG[i] <> invalid then
-                m.moSparkG[i].visible = false
+                if m.moSub[i] <> invalid then
+                    if mk[i].day_high <> invalid and mk[i].day_low <> invalid then
+                        m.moSub[i].text = "H $" + fmtNum(mk[i].day_high) + " · L $" + fmtNum(mk[i].day_low)
+                    else
+                        m.moSub[i].text = ""
+                    end if
+                end if
+            else
+                if m.moSparkG[i] <> invalid then m.moSparkG[i].visible = false
+                if m.moSub[i] <> invalid then m.moSub[i].text = ""
             end if
         end for
+    end if
+    ps = d.portfolio_spark
+    if ps <> invalid and ps.count() > 1 then
+        pc = 0.0
+        if d.portfolio_change <> invalid then pc = d.portfolio_change
+        m.moSym[3].text = "MY MIX"
+        m.moPri[3].text = ""
+        m.moBad[3].text = fmtPct(pc)
+        m.moBad[3].color = pctColor(pc)
+        if m.moSub[3] <> invalid then m.moSub[3].text = "YOUR HOLDINGS — LAST 20 DAYS"
+        drawSpark(3, ps, pc >= 0)
     end if
     m.moSports.text = moSportsText(d)
     gl = []
@@ -879,21 +907,17 @@ sub fillMorning(d as object)
     if tech <> invalid then
         for i = 0 to tech.count() - 1
             if i >= 3 then exit for
-            tl.push(tech[i].title)
+            tt = tech[i].title
+            if Len(tt) > 66 then tt = Left(tt, 66) + "..."
+            tl.push(tt)
         end for
+        if tech.count() > 0 and m.moTechImg <> invalid and tech[0].image <> invalid and tech[0].image <> "" and tech[0].image <> m.techImgUri then
+            m.techImgUri = tech[0].image
+            m.moTechImg.uri = tech[0].image
+        end if
     end if
-    cl = []
-    act = d.activity
-    if act <> invalid then
-        for i = 0 to act.count() - 1
-            if i >= 3 then exit for
-            cl.push(act[i].repo + ": " + act[i].message)
-        end for
-    end if
-    strip = []
-    if tl.count() > 0 then strip.push("TECH — " + joinWith(tl, "    •    "))
-    if cl.count() > 0 then strip.push("SHIPPED — " + joinWith(cl, "    •    "))
-    m.moTech.text = joinLines(strip)
+    if tl.count() = 0 then tl.push("No tech headlines.")
+    m.moTechList.text = joinLines(tl)
 end sub
 
 ' Sparkline drawn natively: one thin rotated Rectangle per
@@ -925,7 +949,7 @@ sub drawSpark(idx as integer, pts as object, up as boolean)
     if span <= 0 then span = 1
     col = "0xFF453AFF"
     if up then col = "0x30D158FF"
-    W = 104.0 : H = 32.0
+    W = 132.0 : H = 34.0
     for j = 0 to segs.count() - 1
         r = segs[j]
         if j >= need then

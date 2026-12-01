@@ -123,6 +123,13 @@ def _markets() -> list[dict]:
     except Exception:
         return []
 
+def _portfolio() -> tuple[list, float]:
+    try:
+        from .markets import portfolio_spark
+        return portfolio_spark()
+    except Exception:
+        return [], 0.0
+
 
 def _sports() -> dict:
     scores, headlines = [], []
@@ -190,6 +197,8 @@ def build_morning(room_status: dict | None = None,
             "done": sum(1 for w in workouts if w["done"]),
             "total": len(workouts)},
         "markets": _markets(),
+        "portfolio_spark": _portfolio()[0],
+        "portfolio_change": _portfolio()[1],
         "sports": _sports(),
         "tech": _tech(),
         "activity": _activity(),
