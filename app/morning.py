@@ -64,8 +64,12 @@ def _meetings() -> tuple[list[dict], str]:
         return out, "calendar"
     fallback = _config().get("meetings_fallback") or []
     if fallback:
-        return ([{"time": f.get("time", ""), "title": f.get("title", "")}
-                 for f in fallback], "fallback")
+        today = datetime.now().strftime("%Y-%m-%d")
+        dated = [f for f in fallback
+                 if not f.get("date") or f.get("date") == today]
+        if dated:
+            return ([{"time": f.get("time", ""), "title": f.get("title", "")}
+                     for f in dated], "fallback")
     return [], "none"
 
 
@@ -126,9 +130,15 @@ def _markets() -> list[dict]:
 def _inbox() -> list[dict]:
     try:
         from .inbox import digest
-        return digest()
+        out = digest()
     except Exception:
-        return []
+        out = []
+    try:
+        from .lookout import items as lookout_items
+        out = out + lookout_items()
+    except Exception:
+        pass
+    return out
 
 
 def _portfolio() -> tuple[list, float]:

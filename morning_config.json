@@ -62,7 +62,23 @@
       "group": "upper"
     }
   ],
-  "meetings_fallback": [],
+  "meetings_fallback": [
+    {
+      "date": "2026-12-02",
+      "time": "8:00 AM",
+      "title": "Work \u2014 Fidelity"
+    },
+    {
+      "date": "2026-12-05",
+      "time": "11:00 AM",
+      "title": "Tour \u2014 Townes on Leesville"
+    },
+    {
+      "date": "2026-12-05",
+      "time": "12:30 PM",
+      "title": "Tour \u2014 Mica Ridge (Lennar)"
+    }
+  ],
   "wake": {
     "_note": "Morning wake assembly. enabled stays false until the in-room ECP test passes (Dec 1, 2026). time is local, 24h. days uses Mon/Tue/Wed/Thu/Fri/Sat/Sun.",
     "enabled": false,

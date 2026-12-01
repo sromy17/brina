@@ -880,7 +880,7 @@ sub fillMorning(d as object)
     il = []
     if ib <> invalid then
         for i = 0 to ib.count() - 1
-            if i >= 2 then exit for
+            if i >= 3 then exit for
             if ib[i].text <> invalid then il.push(ib[i].text)
         end for
     end if

@@ -22,3 +22,4 @@ workout_log.json
 scripts/run_server_local.sh
 logs-*.log
 inbox_digest.json
+lookout.json
