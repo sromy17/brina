@@ -115,6 +115,7 @@ sub init()
         m.formDots.push(row)
     end for
     m.moHasTrack = false
+    m.techIdx = 0
     m.sparkW = 132.0 : m.sparkH = 34.0
     m.moBlk = []
     for i = 0 to 34
@@ -171,11 +172,6 @@ sub init()
     m.bootTimer.duration = 0.05
     m.bootTimer.repeat = true
     m.bootTimer.observeField("fire", "onBootFade")
-    m.fadeInTimer = CreateObject("roSGNode", "Timer")
-    m.fadeInTimer.duration = 0.04
-    m.fadeInTimer.repeat = true
-    m.fadeInTimer.observeField("fire", "onFadeIn")
-    m.fadeInNode = invalid
     m.bootReady = false
     m.bootFading = false
     m.workoutSel = 0
@@ -222,26 +218,10 @@ sub onBootFade()
     end if
 end sub
 
-sub onFadeIn()
-    nd = m.fadeInNode
-    if nd = invalid then
-        m.fadeInTimer.control = "stop"
-        return
-    end if
-    op = nd.opacity + 0.23
-    if op >= 1.0 then
-        nd.opacity = 1.0
-        m.fadeInTimer.control = "stop"
-        m.fadeInNode = invalid
-    else
-        nd.opacity = op
-    end if
-end sub
 
 sub onClock()
     if m.bootg <> invalid and m.bootg.visible = true then
         m.bootT = m.bootT + 1
-        if m.bootT >= 12 and m.bootReady <> true and m.bootHint <> invalid then m.bootHint.text = "STILL CONNECTING -- CHECK THE MAC SERVER"
         if m.bootReady = true and m.bootT >= 2 and m.bootFading <> true then
             m.bootFading = true
             m.bootTimer.control = "start"
@@ -254,6 +234,13 @@ sub onClock()
         m.miniDateL.text = m.clockTask.datestring
     end if
     m.tickCount = m.tickCount + 1
+    if m.face = 3 and m.tickCount mod 90 = 0 and m.moData <> invalid and m.moData.tech <> invalid and m.moData.tech.count() > 1 then
+        tn = m.moData.tech.count()
+        if tn > 6 then tn = 6
+        if m.techIdx = invalid then m.techIdx = 0
+        m.techIdx = (m.techIdx + 1) mod tn
+        fillTech(m.moData)
+    end if
     if m.tickCount mod 2 = 0 then
         m.dot.opacity = 1.0
     else
@@ -723,7 +710,7 @@ sub setFace(n as integer)
     m.gMoney.visible = (n = 4)
     m.gChart.visible = (n = 5)
     m.clockg.visible = (n = 0)
-    m.miniG.visible = (n <> 0)
+    m.miniG.visible = (n = 1 or n = 2)
     m.hint.visible = (n <> 1 and n <> 4 and n <> 5)
     m.dimveil.opacity = 0
     if n = 2 then m.dimveil.opacity = 0.6
@@ -743,18 +730,6 @@ sub setFace(n as integer)
         if n = 3 and m.moData <> invalid then fillMorning(m.moData)
         if n = 4 and m.moData <> invalid then fillMoney(m.moData)
         if n = 5 and m.moData <> invalid then fillChart(m.moData)
-    end if
-    grp = invalid
-    if n = 0 then grp = m.gHome
-    if n = 1 then grp = m.gDense
-    if n = 2 then grp = m.gMusic
-    if n = 3 then grp = m.gMorning
-    if n = 4 then grp = m.gMoney
-    if n = 5 then grp = m.gChart
-    if grp <> invalid then
-        grp.opacity = 0.3
-        m.fadeInNode = grp
-        m.fadeInTimer.control = "start"
     end if
 end sub
 
@@ -882,6 +857,33 @@ sub onMorning()
     if d.is_morning = true and not m.moPromoted and m.face = 0 then
         m.moPromoted = true
         setFace(3)
+    end if
+end sub
+
+sub fillTech(d as object)
+    tech = d.tech
+    if tech = invalid or tech.count() = 0 then
+        m.moTechList.text = "No tech headlines."
+        return
+    end if
+    n = tech.count()
+    if n > 6 then n = 6
+    if m.techIdx = invalid then m.techIdx = 0
+    if m.techIdx >= n then m.techIdx = 0
+    lines = []
+    for i = 0 to n - 1
+        tt = tech[i].title
+        if tt = invalid then tt = ""
+        if Len(tt) > 42 then tt = Left(tt, 42) + "..."
+        pre = "  "
+        if i = m.techIdx then pre = "> "
+        lines.push(pre + tt)
+    end for
+    m.moTechList.text = joinLines(lines)
+    img = tech[m.techIdx].image
+    if m.moTechImg <> invalid and img <> invalid and img <> "" and img <> m.techImgUri then
+        m.techImgUri = img
+        m.moTechImg.uri = img
     end if
 end sub
 
@@ -1039,7 +1041,7 @@ sub fillMorning(d as object)
     if wx <> invalid and wx.hourly <> invalid then
         tp = wx.hourly.temps
         if tp <> invalid and tp.count() > 6 then
-            m.sparkW = 380.0 : m.sparkH = 44.0
+            m.sparkW = 380.0 : m.sparkH = 32.0
             drawSpark(7, tp, true, invalid, "0xFFFFFFFF")
         end if
         rn = wx.hourly.rain
@@ -1048,10 +1050,10 @@ sub fillMorning(d as object)
                 if m.rainBar[i] <> invalid then
                     rv = 0.0
                     if i < rn.count() then rv = rn[i]
-                    bh = rv * 0.2
-                    if bh > 20 then bh = 20
+                    bh = rv * 0.12
+                    if bh > 12 then bh = 12
                     m.rainBar[i].height = bh
-                    m.rainBar[i].translation = [856 + i * 16, 140 - bh]
+                    m.rainBar[i].translation = [840 + i * 16, 136 - bh]
                     m.rainBar[i].visible = (bh >= 1)
                 end if
             end for
@@ -1110,22 +1112,7 @@ sub fillMorning(d as object)
     else
         m.moGitTot.text = ""
     end if
-    tl = []
-    tech = d.tech
-    if tech <> invalid then
-        for i = 0 to tech.count() - 1
-            if i >= 3 then exit for
-            tt = tech[i].title
-            if Len(tt) > 66 then tt = Left(tt, 66) + "..."
-            tl.push(tt)
-        end for
-        if tech.count() > 0 and m.moTechImg <> invalid and tech[0].image <> invalid and tech[0].image <> "" and tech[0].image <> m.techImgUri then
-            m.techImgUri = tech[0].image
-            m.moTechImg.uri = tech[0].image
-        end if
-    end if
-    if tl.count() = 0 then tl.push("No tech headlines.")
-    m.moTechList.text = joinLines(tl)
+    fillTech(d)
 end sub
 
 ' Sparkline drawn natively: one thin rotated Rectangle per

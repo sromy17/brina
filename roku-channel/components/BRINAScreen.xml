@@ -119,34 +119,35 @@
 <Label id="moClock" translation="[900,24]" width="340" height="54" color="0xFFFFFFFF" text="" horizAlign="right"><Font role="font" uri="pkg:/fonts/Inter-Light.ttf" size="40" /></Label>
 <Label id="moDay" translation="[42,88]" width="820" height="26" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="18" /></Label>
 <Label id="moFore" translation="[42,118]" width="900" height="22" color="0xFFFFFFD9" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
-<Group id="moTempG" translation="[856,84]" />
-<Rectangle id="rain0" translation="[856,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain1" translation="[872,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain2" translation="[888,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain3" translation="[904,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain4" translation="[920,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain5" translation="[936,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain6" translation="[952,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain7" translation="[968,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain8" translation="[984,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain9" translation="[1000,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain10" translation="[1016,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain11" translation="[1032,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain12" translation="[1048,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain13" translation="[1064,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain14" translation="[1080,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain15" translation="[1096,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain16" translation="[1112,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain17" translation="[1128,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain18" translation="[1144,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain19" translation="[1160,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain20" translation="[1176,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain21" translation="[1192,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain22" translation="[1208,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle id="rain23" translation="[1224,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
-<Rectangle translation="[0,147]" width="1280" height="1" color="0xFFFFFF2E" />
-<Rectangle translation="[0,168]" width="1280" height="1" color="0xFFFFFF2E" />
-<Label id="moTicker" translation="[24,150]" width="1232" height="16" color="0xFFFFFFB3" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Poster translation="[824,72]" width="412" height="76" uri="pkg:/images/panel_wx.png" />
+<Label translation="[840,80]" width="300" height="14" color="0xFFFFFF59" text="TODAY BY THE HOUR"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="10" /></Label>
+<Group id="moTempG" translation="[840,96]" />
+<Rectangle id="rain0" translation="[840,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain1" translation="[856,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain2" translation="[872,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain3" translation="[888,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain4" translation="[904,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain5" translation="[920,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain6" translation="[936,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain7" translation="[952,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain8" translation="[968,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain9" translation="[984,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain10" translation="[1000,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain11" translation="[1016,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain12" translation="[1032,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain13" translation="[1048,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain14" translation="[1064,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain15" translation="[1080,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain16" translation="[1096,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain17" translation="[1112,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain18" translation="[1128,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain19" translation="[1144,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain20" translation="[1160,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain21" translation="[1176,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain22" translation="[1192,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain23" translation="[1208,136]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle translation="[0,145]" width="1280" height="26" color="0x000000B3" />
+<Label id="moTicker" translation="[24,151]" width="1232" height="16" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
 <Poster translation="[40,170]" width="300" height="296" uri="pkg:/images/panel_today.png" />
 <Poster translation="[356,170]" width="470" height="296" uri="pkg:/images/panel_invest.png" />
 <Poster translation="[842,170]" width="398" height="296" uri="pkg:/images/panel_github.png" />
@@ -239,9 +240,9 @@
 <Poster translation="[556,482]" width="248" height="178" uri="pkg:/images/panel_music.png" />
 <Poster translation="[820,482]" width="420" height="178" uri="pkg:/images/panel_workout.png" />
 <Label translation="[56,496]" width="300" height="20" color="0xFFFFFFFF" text="TECH NEWS"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
-<Rectangle translation="[56,522]" width="150" height="120" color="0x1C1C1EFF" />
-<Poster id="moTechImg" translation="[56,522]" width="150" height="120" />
-<Label id="moTechList" translation="[222,522]" width="302" height="120" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
+<Rectangle translation="[386,522]" width="150" height="120" color="0x1C1C1EFF" />
+<Poster id="moTechImg" translation="[386,522]" width="150" height="120" loadDisplayMode="scaleToFit" />
+<Label id="moTechList" translation="[56,522]" width="314" height="120" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
 <Label translation="[572,496]" width="200" height="20" color="0xFFFFFFFF" text="MUSIC"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
 <Rectangle translation="[572,522]" width="76" height="76" color="0x1C1C1EFF" />
 <Poster id="moArt" translation="[572,522]" width="76" height="76" />

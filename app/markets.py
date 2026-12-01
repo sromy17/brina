@@ -21,8 +21,8 @@ import time
 import urllib.request
 
 _CORE = ["VTI", "VXUS", "FZROX", "FZILX"]
-_SYMBOLS = _CORE + ["BTC-USD"]
-_DISPLAY = {"BTC-USD": "BTC"}
+_SYMBOLS = list(_CORE)
+_DISPLAY = {}
 _cache: dict = {"at": 0.0, "data": []}
 _TTL = 300
 

@@ -73,6 +73,22 @@ def _meetings() -> tuple[list[dict], str]:
     return [], "none"
 
 
+_DEFAULT_ROUTINE = [
+    {"name": "Quad sets", "detail": "2x10", "group": "knee"},
+    {"name": "Heel slides", "detail": "2x10", "group": "knee"},
+    {"name": "Straight-leg raises", "detail": "2x10", "group": "knee"},
+    {"name": "Glute bridges", "detail": "2x12", "group": "knee"},
+    {"name": "Standing calf raises", "detail": "2x12", "group": "knee"},
+    {"name": "Push-ups", "detail": "3x8", "group": "upper"},
+    {"name": "DB floor press", "detail": "2x10", "group": "upper"},
+    {"name": "DB curls", "detail": "3x10", "group": "upper"},
+    {"name": "DB hammer curls", "detail": "2x10", "group": "upper"},
+    {"name": "DB overhead press", "detail": "2x10", "group": "upper"},
+    {"name": "DB rows", "detail": "2x10", "group": "upper"},
+    {"name": "DB wrist curls", "detail": "2x12", "group": "upper"},
+]
+
+
 def _workouts() -> list[dict]:
     out = []
     try:
@@ -80,7 +96,10 @@ def _workouts() -> list[dict]:
         done = completed_today()
     except Exception:
         done = set()
-    for w in (_config().get("workouts") or []):
+    cfg_list = _config().get("workouts") or []
+    if not cfg_list:
+        cfg_list = _DEFAULT_ROUTINE
+    for w in cfg_list:
         name = w.get("name", "")
         is_done = name in done
         detail = w.get("detail", "")
@@ -232,7 +251,7 @@ def _sports() -> dict:
 def _tech() -> list[dict]:
     try:
         from .brief_extras import tech_headlines_rich
-        return tech_headlines_rich(5)
+        return tech_headlines_rich(8)
     except Exception:
         return []
 
@@ -307,7 +326,7 @@ def _pct(v) -> str:
 
 def _ticker() -> str:
     """One-line market wire for the ticker band: overnight
-    futures, the 10-year yield, the VIX, Bitcoin."""
+    futures, the 10-year yield, the VIX."""
     try:
         from .markets import futures
         fut = futures()
@@ -325,10 +344,6 @@ def _ticker() -> str:
     vix = fut.get("VIX")
     if vix:
         tail.append(f"VIX {float(vix['price']):.1f}")
-    for row in _markets():
-        if row.get("symbol") == "BTC":
-            tail.append(f"BTC ${float(row['price']):,.0f} "
-                        f"{_pct(row.get('change_pct'))}")
     parts = []
     if head:
         parts.append("FUTURES  " + "  ·  ".join(head))
