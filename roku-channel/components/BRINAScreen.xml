@@ -119,6 +119,31 @@
 <Label id="moClock" translation="[900,24]" width="340" height="54" color="0xFFFFFFFF" text="" horizAlign="right"><Font role="font" uri="pkg:/fonts/Inter-Light.ttf" size="40" /></Label>
 <Label id="moDay" translation="[42,88]" width="820" height="26" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="18" /></Label>
 <Label id="moFore" translation="[42,118]" width="900" height="22" color="0xFFFFFFD9" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
+<Group id="moTempG" translation="[446,34]" />
+<Rectangle id="rain0" translation="[446,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain1" translation="[462,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain2" translation="[478,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain3" translation="[494,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain4" translation="[510,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain5" translation="[526,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain6" translation="[542,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain7" translation="[558,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain8" translation="[574,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain9" translation="[590,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain10" translation="[606,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain11" translation="[622,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain12" translation="[638,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain13" translation="[654,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain14" translation="[670,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain15" translation="[686,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain16" translation="[702,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain17" translation="[718,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain18" translation="[734,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain19" translation="[750,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain20" translation="[766,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain21" translation="[782,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain22" translation="[798,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
+<Rectangle id="rain23" translation="[814,117]" width="10" height="1" color="0xFFFFFF59" visible="false" />
 <Rectangle translation="[0,147]" width="1280" height="1" color="0xFFFFFF2E" />
 <Rectangle translation="[0,168]" width="1280" height="1" color="0xFFFFFF2E" />
 <Label id="moTicker" translation="[24,150]" width="1232" height="16" color="0xFFFFFFB3" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
@@ -130,7 +155,17 @@
 <Label id="moMeetSrc" translation="[56,278]" width="268" height="16" color="0xFFFFFF59" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
 <Rectangle translation="[56,294]" width="268" height="1" color="0xFFFFFF2E" />
 <Label translation="[56,304]" width="260" height="20" color="0xFFFFFFFF" text="SPORTS"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
-<Label id="moSports" translation="[56,328]" width="268" height="32" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Label id="moSports" translation="[56,328]" width="200" height="32" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Rectangle id="fd0_0" translation="[262,332]" width="7" height="7" color="0xFFFFFF1F" />
+<Rectangle id="fd0_1" translation="[271,332]" width="7" height="7" color="0xFFFFFF1F" />
+<Rectangle id="fd0_2" translation="[280,332]" width="7" height="7" color="0xFFFFFF1F" />
+<Rectangle id="fd0_3" translation="[289,332]" width="7" height="7" color="0xFFFFFF1F" />
+<Rectangle id="fd0_4" translation="[298,332]" width="7" height="7" color="0xFFFFFF1F" />
+<Rectangle id="fd1_0" translation="[262,348]" width="7" height="7" color="0xFFFFFF1F" />
+<Rectangle id="fd1_1" translation="[271,348]" width="7" height="7" color="0xFFFFFF1F" />
+<Rectangle id="fd1_2" translation="[280,348]" width="7" height="7" color="0xFFFFFF1F" />
+<Rectangle id="fd1_3" translation="[289,348]" width="7" height="7" color="0xFFFFFF1F" />
+<Rectangle id="fd1_4" translation="[298,348]" width="7" height="7" color="0xFFFFFF1F" />
 <Label translation="[56,372]" width="260" height="20" color="0xFFFFFFFF" text="COMING UP"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
 <Label id="moInbox" translation="[56,396]" width="268" height="56" color="0xFFFFFFD9" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="12" /></Label>
 <Label translation="[372,184]" width="300" height="20" color="0xFFFFFFFF" text="MY INVESTMENTS"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
@@ -164,22 +199,43 @@
 <Group id="moSparkG5" translation="[470,388]" />
 <Label translation="[858,184]" width="320" height="20" color="0xFFFFFFFF" text="SHIPPED — GITHUB"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
 <Label id="moGit" translation="[858,210]" width="366" height="118" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
-<Rectangle id="moBlk0" translation="[858,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk1" translation="[883,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk2" translation="[908,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk3" translation="[933,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk4" translation="[958,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk5" translation="[983,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk6" translation="[1008,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk7" translation="[1033,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk8" translation="[1058,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk9" translation="[1083,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk10" translation="[1108,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk11" translation="[1133,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk12" translation="[1158,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
-<Rectangle id="moBlk13" translation="[1183,344]" width="17" height="17" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk0" translation="[858,330]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk1" translation="[858,349]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk2" translation="[858,368]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk3" translation="[858,387]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk4" translation="[858,406]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk5" translation="[884,330]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk6" translation="[884,349]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk7" translation="[884,368]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk8" translation="[884,387]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk9" translation="[884,406]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk10" translation="[910,330]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk11" translation="[910,349]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk12" translation="[910,368]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk13" translation="[910,387]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk14" translation="[910,406]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk15" translation="[936,330]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk16" translation="[936,349]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk17" translation="[936,368]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk18" translation="[936,387]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk19" translation="[936,406]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk20" translation="[962,330]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk21" translation="[962,349]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk22" translation="[962,368]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk23" translation="[962,387]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk24" translation="[962,406]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk25" translation="[988,330]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk26" translation="[988,349]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk27" translation="[988,368]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk28" translation="[988,387]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk29" translation="[988,406]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk30" translation="[1014,330]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk31" translation="[1014,349]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk32" translation="[1014,368]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk33" translation="[1014,387]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
+<Rectangle id="moBlk34" translation="[1014,406]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
 <Label translation="[858,370]" width="300" height="16" color="0xFFFFFF59" text="COMMITS — LAST 14 DAYS"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
-<Label id="moGitTot" translation="[858,394]" width="352" height="24" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="15" /></Label>
+<Label id="moGitTot" translation="[858,428]" width="352" height="24" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="15" /></Label>
 <Poster translation="[40,482]" width="520" height="178" uri="pkg:/images/panel_tech.png" />
 <Poster translation="[576,482]" width="288" height="178" uri="pkg:/images/panel_music.png" />
 <Poster translation="[880,482]" width="360" height="178" uri="pkg:/images/panel_workout.png" />
@@ -206,6 +262,62 @@
 <Label id="moStreak" translation="[896,662]" width="336" height="16" color="0x30D158FF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="12" /></Label>
     </Group>
 <Label id="hint" translation="[64,688]" width="900" height="22" color="0xFFFFFF59" text="DOWN — WORKOUT LIST    OK — CHECK OFF    PLAY — SONOS    LEFT / RIGHT — TRACK"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Group id="gMoney" visible="false">
+<Label translation="[40,30]" width="300" height="34" color="0xFFFFFFFF" text="MONEY"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="26" /></Label>
+<Label translation="[40,84]" width="300" height="18" color="0xFFFFFF59" text="NET WORTH"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="12" /></Label>
+<Label id="moNWVal" translation="[40,104]" width="500" height="48" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="38" /></Label>
+<Label id="moNWChg" translation="[40,156]" width="500" height="20" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
+<Group id="moNWG" translation="[40,186]" />
+<Label translation="[790,84]" width="300" height="18" color="0xFFFFFF59" text="HOUSE FUND"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="12" /></Label>
+<Label id="moHouseVal" translation="[790,108]" width="420" height="26" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="19" /></Label>
+<Label id="moHousePct" translation="[790,138]" width="200" height="42" color="0x30D158FF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="32" /></Label>
+<Rectangle translation="[790,196]" width="410" height="16" color="0xFFFFFF1F" />
+<Rectangle id="moHouseBar" translation="[790,196]" width="0" height="16" color="0x30D158FF" />
+<Label translation="[790,222]" width="410" height="16" color="0xFFFFFF59" text="Target, not a gate -- your call, Dec 1"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
+<Label translation="[40,372]" width="300" height="18" color="0xFFFFFF59" text="SECTORS TODAY"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="12" /></Label>
+<Rectangle id="secSq0" translation="[40,412]" width="96" height="52" color="0x3A3A3CFF" />
+<Label id="secSym0" translation="[48,418]" width="80" height="16" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="11" /></Label>
+<Label id="secPct0" translation="[48,438]" width="80" height="18" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Rectangle id="secSq1" translation="[146,412]" width="96" height="52" color="0x3A3A3CFF" />
+<Label id="secSym1" translation="[154,418]" width="80" height="16" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="11" /></Label>
+<Label id="secPct1" translation="[154,438]" width="80" height="18" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Rectangle id="secSq2" translation="[252,412]" width="96" height="52" color="0x3A3A3CFF" />
+<Label id="secSym2" translation="[260,418]" width="80" height="16" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="11" /></Label>
+<Label id="secPct2" translation="[260,438]" width="80" height="18" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Rectangle id="secSq3" translation="[358,412]" width="96" height="52" color="0x3A3A3CFF" />
+<Label id="secSym3" translation="[366,418]" width="80" height="16" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="11" /></Label>
+<Label id="secPct3" translation="[366,438]" width="80" height="18" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Rectangle id="secSq4" translation="[464,412]" width="96" height="52" color="0x3A3A3CFF" />
+<Label id="secSym4" translation="[472,418]" width="80" height="16" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="11" /></Label>
+<Label id="secPct4" translation="[472,438]" width="80" height="18" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Rectangle id="secSq5" translation="[570,412]" width="96" height="52" color="0x3A3A3CFF" />
+<Label id="secSym5" translation="[578,418]" width="80" height="16" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="11" /></Label>
+<Label id="secPct5" translation="[578,438]" width="80" height="18" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Rectangle id="secSq6" translation="[676,412]" width="96" height="52" color="0x3A3A3CFF" />
+<Label id="secSym6" translation="[684,418]" width="80" height="16" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="11" /></Label>
+<Label id="secPct6" translation="[684,438]" width="80" height="18" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Rectangle id="secSq7" translation="[782,412]" width="96" height="52" color="0x3A3A3CFF" />
+<Label id="secSym7" translation="[790,418]" width="80" height="16" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="11" /></Label>
+<Label id="secPct7" translation="[790,438]" width="80" height="18" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Rectangle id="secSq8" translation="[888,412]" width="96" height="52" color="0x3A3A3CFF" />
+<Label id="secSym8" translation="[896,418]" width="80" height="16" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="11" /></Label>
+<Label id="secPct8" translation="[896,438]" width="80" height="18" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Rectangle id="secSq9" translation="[994,412]" width="96" height="52" color="0x3A3A3CFF" />
+<Label id="secSym9" translation="[1002,418]" width="80" height="16" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="11" /></Label>
+<Label id="secPct9" translation="[1002,438]" width="80" height="18" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Rectangle id="secSq10" translation="[1100,412]" width="96" height="52" color="0x3A3A3CFF" />
+<Label id="secSym10" translation="[1108,418]" width="80" height="16" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="11" /></Label>
+<Label id="secPct10" translation="[1108,438]" width="80" height="18" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Label translation="[40,676]" width="700" height="18" color="0xFFFFFF59" text="OPTIONS (*) -- BIG CHART    BACK -- MORNING"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="12" /></Label>
+</Group>
+<Group id="gChart" visible="false">
+<Label id="moChSym" translation="[56,44]" width="600" height="48" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="38" /></Label>
+<Label id="moChPrice" translation="[56,100]" width="240" height="30" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="22" /></Label>
+<Label id="moChPct" translation="[306,104]" width="200" height="26" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="18" /></Label>
+<Group id="moChartG" translation="[70,160]" />
+<Label id="moChHL" translation="[56,566]" width="800" height="20" color="0xFFFFFF59" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
+<Label translation="[56,676]" width="900" height="18" color="0xFFFFFF59" text="OK / RIGHT -- NEXT    LEFT -- PREV    BACK -- MORNING"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="12" /></Label>
+</Group>
     <Rectangle id="fadeveil" width="1280" height="720" color="0x000000FF" opacity="0" />
 <Group id="bootg" visible="true">
 <Rectangle translation="[0,0]" width="1280" height="720" color="0x000000FF" />

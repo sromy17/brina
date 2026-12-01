@@ -367,3 +367,51 @@ def team_form(team: str) -> str | None:
         out = None
     _cache["form"][team] = (time.time(), out)
     return out
+
+
+def team_form_seq(team: str) -> list:
+    """Last five results as W/L/D letters, oldest first --
+    the form dots on the morning screen. Same ESPN
+    schedule endpoints as team_form; cached 6h."""
+    sources = {
+        "Chelsea": ("https://site.api.espn.com/apis/site/v2/sports/"
+                    "soccer/eng.1/teams/363/schedule"),
+        "Knicks": ("https://site.api.espn.com/apis/site/v2/sports/"
+                   "basketball/nba/teams/ny/schedule"),
+    }
+    full = {"Chelsea": "Chelsea", "Knicks": "New York Knicks"}.get(team)
+    if full is None:
+        return []
+    at, cached = _cache.setdefault("formseq", {}).get(team, (0.0, None))
+    if time.time() - at < 6 * 3600 and cached is not None:
+        return cached
+    out = []
+    try:
+        d = _get_json(sources[team])
+        done = []
+        for ev in d.get("events", []):
+            comp = (ev.get("competitions") or [{}])[0]
+            if not comp.get("status", {}).get("type", {}).get("completed"):
+                continue
+            done.append((ev.get("date", ""), comp))
+        done.sort(key=lambda x: x[0], reverse=True)
+        for _, comp in done[:5]:
+            mine = next((c for c in comp["competitors"]
+                         if c["team"]["displayName"] == full), None)
+            opp = next((c for c in comp["competitors"]
+                        if c["team"]["displayName"] != full), None)
+            if not mine or not opp:
+                continue
+            ms = (mine.get("score") or {}).get("displayValue")
+            os_ = (opp.get("score") or {}).get("displayValue")
+            if mine.get("winner"):
+                out.append("W")
+            elif ms is not None and ms == os_:
+                out.append("D")
+            else:
+                out.append("L")
+        out.reverse()
+    except Exception:
+        out = []
+    _cache["formseq"][team] = (time.time(), out)
+    return out

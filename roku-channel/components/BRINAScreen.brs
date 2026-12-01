@@ -88,10 +88,36 @@ sub init()
     m.moGitTot = N("moGitTot")
     m.moMixPct = N("moMixPct")
     m.moSparkG.push(N("moSparkG5"))
+    m.moSparkG.push(N("moNWG"))
+    m.moSparkG.push(N("moTempG"))
+    m.moSparkG.push(N("moChartG"))
+    m.gMoney = N("gMoney") : m.gChart = N("gChart")
+    m.moNWVal = N("moNWVal") : m.moNWChg = N("moNWChg")
+    m.moHouseVal = N("moHouseVal") : m.moHousePct = N("moHousePct") : m.moHouseBar = N("moHouseBar")
+    m.moChSym = N("moChSym") : m.moChPrice = N("moChPrice") : m.moChPct = N("moChPct") : m.moChHL = N("moChHL")
+    m.chartIdx = 0
+    m.rainBar = []
+    for i = 0 to 23
+        m.rainBar.push(N("rain" + StrI(i).trim()))
+    end for
+    m.secSq = [] : m.secSym = [] : m.secPct = []
+    for i = 0 to 10
+        m.secSq.push(N("secSq" + StrI(i).trim()))
+        m.secSym.push(N("secSym" + StrI(i).trim()))
+        m.secPct.push(N("secPct" + StrI(i).trim()))
+    end for
+    m.formDots = []
+    for r = 0 to 1
+        row = []
+        for c = 0 to 4
+            row.push(N("fd" + StrI(r).trim() + "_" + StrI(c).trim()))
+        end for
+        m.formDots.push(row)
+    end for
     m.moHasTrack = false
     m.sparkW = 132.0 : m.sparkH = 34.0
     m.moBlk = []
-    for i = 0 to 13
+    for i = 0 to 34
         m.moBlk.push(N("moBlk" + StrI(i).trim()))
     end for
     m.moData = invalid
@@ -639,12 +665,14 @@ sub setFace(n as integer)
     m.gDense.visible = (n = 1)
     m.gMusic.visible = (n = 2)
     m.gMorning.visible = (n = 3)
+    m.gMoney.visible = (n = 4)
+    m.gChart.visible = (n = 5)
     m.clockg.visible = (n = 0)
     m.miniG.visible = (n <> 0)
-    m.hint.visible = (n <> 1)
+    m.hint.visible = (n <> 1 and n <> 4 and n <> 5)
     m.dimveil.opacity = 0
     if n = 2 then m.dimveil.opacity = 0.6
-    m.pillg.visible = (n <> 3)
+    m.pillg.visible = (n < 3)
     if n = 1 then
         m.tickerText.translation = [0, 15]
         m.tickerTimer.control = "start"
@@ -657,6 +685,8 @@ sub setFace(n as integer)
             fillTicker(m.data)
         end if
         if n = 3 and m.moData <> invalid then fillMorning(m.moData)
+        if n = 4 and m.moData <> invalid then fillMoney(m.moData)
+        if n = 5 and m.moData <> invalid then fillChart(m.moData)
     end if
 end sub
 
@@ -714,7 +744,24 @@ function onKeyEvent(key as string, press as boolean) as boolean
         else if key = "OK" then
             toggleWorkout()
             return true
+        else if key = "info" or key = "options" then
+            setFace(4)
+            return true
         end if
+    end if
+    if m.face = 4 or m.face = 5 then
+        if key = "back" then
+            setFace(3)
+        else if key = "info" or key = "options" then
+            if m.face = 4 then setFace(5) else setFace(3)
+        else if key = "right" or key = "OK" then
+            if m.face = 5 then cycleChart(1)
+        else if key = "left" then
+            if m.face = 5 then cycleChart(-1)
+        else if key = "play" or key = "pause" then
+            relay("playpause")
+        end if
+        return true
     end if
     if key = "down" then
         setFace((m.face + 1) mod 4)
@@ -921,6 +968,48 @@ sub fillMorning(d as object)
         if st = 1 then m.moStreak.text = "STREAK · 1 DAY"
         if st > 1 then m.moStreak.text = "STREAK · " + StrI(st).trim() + " DAYS"
     end if
+    wx = d.weather
+    if wx <> invalid and wx.hourly <> invalid then
+        tp = wx.hourly.temps
+        if tp <> invalid and tp.count() > 6 then
+            m.sparkW = 380.0 : m.sparkH = 56.0
+            drawSpark(7, tp, true, invalid, "0xFFFFFFFF")
+        end if
+        rn = wx.hourly.rain
+        if rn <> invalid then
+            for i = 0 to 23
+                if m.rainBar[i] <> invalid then
+                    rv = 0.0
+                    if i < rn.count() then rv = rn[i]
+                    bh = rv * 0.2
+                    if bh > 20 then bh = 20
+                    m.rainBar[i].height = bh
+                    m.rainBar[i].translation = [446 + i * 16, 117 - bh]
+                    m.rainBar[i].visible = (bh >= 1)
+                end if
+            end for
+        end if
+    end if
+    scs = invalid
+    if d.sports <> invalid then scs = d.sports.scores
+    for r = 0 to 1
+        frm = invalid
+        if scs <> invalid and r < scs.count() then frm = scs[r].form
+        for c = 0 to 4
+            dot = m.formDots[r][c]
+            if dot <> invalid then
+                dc = "0xFFFFFF1F"
+                if frm <> invalid and c < frm.count() then
+                    if frm[c] = "W" then dc = "0x30D158FF"
+                    if frm[c] = "L" then dc = "0xFF453AFF"
+                    if frm[c] = "D" then dc = "0x8E8E93FF"
+                end if
+                dot.color = dc
+            end if
+        end for
+    end for
+    if m.face = 4 then fillMoney(d)
+    if m.face = 5 then fillChart(d)
     gl = []
     gact = d.activity
     if gact <> invalid then
@@ -935,7 +1024,7 @@ sub fillMorning(d as object)
     m.moGit.text = joinLines(gl)
     gdays = d.activity_days
     gtot = 0
-    for i = 0 to 13
+    for i = 0 to 34
         gc = 0
         if gdays <> invalid and i < gdays.count() then gc = gdays[i]
         gtot = gtot + gc
@@ -947,7 +1036,7 @@ sub fillMorning(d as object)
         if m.moBlk[i] <> invalid then m.moBlk[i].opacity = gop
     end for
     if gdays <> invalid and gdays.count() > 0 then
-        m.moGitTot.text = StrI(gtot).trim() + " commits · last 14 days"
+        m.moGitTot.text = StrI(gtot).trim() + " commits · last 35 days"
     else
         m.moGitTot.text = ""
     end if
@@ -974,7 +1063,7 @@ end sub
 ' segment between consecutive closes (the server already
 ' ships 20 closes per symbol in the payload). Green up /
 ' red down -- Apple semantic colors, the only color left.
-sub drawSpark(idx as integer, pts as object, up as boolean, pts2 = invalid as object)
+sub drawSpark(idx as integer, pts as object, up as boolean, pts2 = invalid as object, colOv = "" as string)
     g = m.moSparkG[idx]
     if g = invalid then return
     if pts = invalid or pts.count() < 2 then
@@ -1007,6 +1096,7 @@ sub drawSpark(idx as integer, pts as object, up as boolean, pts2 = invalid as ob
     if span <= 0 then span = 1
     col = "0xFF453AFF"
     if up then col = "0x30D158FF"
+    if colOv <> "" then col = colOv
     W = m.sparkW : H = m.sparkH
     for j = 0 to need - 1
         r = segs[j]
@@ -1071,3 +1161,76 @@ function moSportsText(d as object) as string
     if lines.count() = 0 then return "No games or headlines right now."
     return joinLines(lines)
 end function
+
+
+sub cycleChart(delta as integer)
+    if m.moData = invalid or m.moData.series = invalid then return
+    n = m.moData.series.count()
+    if n = 0 then return
+    m.chartIdx = (m.chartIdx + delta + n) mod n
+    fillChart(m.moData)
+end sub
+
+sub fillMoney(d as object)
+    if d = invalid or d.money = invalid then return
+    mn = d.money
+    if m.moNWVal <> invalid and mn.value <> invalid then m.moNWVal.text = "$" + fmtNum(mn.value)
+    if m.moNWChg <> invalid and mn.change_pct <> invalid then
+        m.moNWChg.text = fmtPct(mn.change_pct) + " since tracking began"
+        m.moNWChg.color = pctColor(mn.change_pct)
+    end if
+    if mn.points <> invalid and mn.points.count() > 1 then
+        m.sparkW = 660.0 : m.sparkH = 140.0
+        drawSpark(6, mn.points, mn.change_pct >= 0)
+    end if
+    hs = mn.house
+    if hs <> invalid then
+        if m.moHouseVal <> invalid then m.moHouseVal.text = "$" + StrI(Int(hs.saved + 0.5)).trim() + " of $" + StrI(Int(hs.target + 0.5)).trim()
+        if m.moHousePct <> invalid then m.moHousePct.text = StrI(Int(hs.pct + 0.5)).trim() + "%"
+        if m.moHouseBar <> invalid then m.moHouseBar.width = 410.0 * hs.pct / 100.0
+    end if
+    secs = d.sectors
+    if secs <> invalid then
+        for i = 0 to 10
+            if i < secs.count() then
+                sc = secs[i]
+                if m.secSym[i] <> invalid then m.secSym[i].text = sc.sym
+                if m.secPct[i] <> invalid then m.secPct[i].text = fmtPct(sc.change_pct)
+                if m.secSq[i] <> invalid then
+                    cp = sc.change_pct
+                    cc = "0x3A3A3CFF"
+                    if cp >= 1.5 then cc = "0x30D158FF"
+                    if cp >= 0.5 and cp < 1.5 then cc = "0x30D158B3"
+                    if cp > 0.05 and cp < 0.5 then cc = "0x30D15866"
+                    if cp <= -1.5 then cc = "0xFF453AFF"
+                    if cp <= -0.5 and cp > -1.5 then cc = "0xFF453AB3"
+                    if cp < -0.05 and cp > -0.5 then cc = "0xFF453A66"
+                    m.secSq[i].color = cc
+                end if
+            end if
+        end for
+    end if
+end sub
+
+sub fillChart(d as object)
+    if d = invalid or d.series = invalid or d.series.count() = 0 then return
+    if m.chartIdx >= d.series.count() then m.chartIdx = 0
+    s = d.series[m.chartIdx]
+    if m.moChSym <> invalid then m.moChSym.text = s.symbol
+    if m.moChPrice <> invalid and s.price <> invalid then m.moChPrice.text = "$" + fmtNum(s.price)
+    if m.moChPct <> invalid and s.change_pct <> invalid then
+        m.moChPct.text = fmtPct(s.change_pct)
+        m.moChPct.color = pctColor(s.change_pct)
+    end if
+    if m.moChHL <> invalid then
+        if s.day_high <> invalid and s.day_low <> invalid then
+            m.moChHL.text = "DAY HIGH $" + fmtNum(s.day_high) + "  ·  LOW $" + fmtNum(s.day_low) + "  ·  LAST 30 DAYS"
+        else
+            m.moChHL.text = "LAST 30 DAYS"
+        end if
+    end if
+    if s.spark <> invalid and s.spark.count() > 1 then
+        m.sparkW = 1140.0 : m.sparkH = 380.0
+        drawSpark(8, s.spark, s.change_pct >= 0)
+    end if
+end sub

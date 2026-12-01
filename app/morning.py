@@ -112,12 +112,51 @@ def save_wake_config(patch: dict) -> dict:
     return wake
 
 
+_HOURLY_CACHE = {"at": 0.0, "data": None}
+
+
+def _hourly() -> dict:
+    """Today's hourly temps + rain odds (Open-Meteo) for
+    the header curve. Cached 30 min; degrades to empty."""
+    import time as _time
+    if _HOURLY_CACHE["data"] and _time.time() - _HOURLY_CACHE["at"] < 1800:
+        return _HOURLY_CACHE["data"]
+    try:
+        import urllib.request as _u
+        url = ("https://api.open-meteo.com/v1/forecast"
+               "?latitude=36.0025&longitude=-78.9059"
+               "&hourly=temperature_2m,precipitation_probability"
+               "&forecast_days=1&temperature_unit=fahrenheit"
+               "&timezone=America%2FNew_York")
+        req = _u.Request(url, headers={"User-Agent": "BRINA/1.0"})
+        with _u.urlopen(req, timeout=10) as r:
+            d = json.load(r)
+        h = d.get("hourly") or {}
+        out = {
+            "temps": [float(v) if v is not None else 0.0
+                      for v in (h.get("temperature_2m") or [])[:24]],
+            "rain": [float(v) if v is not None else 0.0
+                     for v in (h.get("precipitation_probability") or [])[:24]],
+        }
+        _HOURLY_CACHE.update(at=_time.time(), data=out)
+        return out
+    except Exception:
+        return _HOURLY_CACHE["data"] or {"temps": [], "rain": []}
+
+
 def _weather() -> dict | None:
     try:
         from .brief import weather
-        return weather()
+        w = weather()
     except Exception:
         return None
+    if w is not None:
+        try:
+            w = dict(w)
+            w["hourly"] = _hourly()
+        except Exception:
+            pass
+    return w
 
 
 def _markets() -> list[dict]:
@@ -163,6 +202,21 @@ def _sports() -> dict:
     except Exception:
         pass
     try:
+        from .brief_extras import team_form_seq
+        for sc in scores:
+            if not sc.get("mine"):
+                continue
+            names = ((sc.get("home") or "") + " "
+                     + (sc.get("away") or ""))
+            key = ("Knicks" if "Knicks" in names else
+                   "Chelsea" if "Chelsea" in names else None)
+            if key:
+                seq = team_form_seq(key)
+                if seq:
+                    sc["form"] = seq
+    except Exception:
+        pass
+    try:
         from .news import get_news
         for team, items in (get_news() or {}).items():
             for it in (items or [])[:2]:
@@ -196,7 +250,7 @@ def _activity() -> list:
 def _activity_days() -> list:
     try:
         from .github_activity import activity_days
-        return activity_days(14)
+        return activity_days(35)
     except Exception:
         return []
 
@@ -234,6 +288,9 @@ def build_morning(room_status: dict | None = None,
         "ticker_news": _ticker_news(),
         "workout_week": _workout_week(),
         "workout_streak": _workout_streak(),
+        "money": _money(),
+        "sectors": _sectors(),
+        "series": _series(),
         "activity": _activity(),
         "activity_days": _activity_days(),
         "mode": (room_status or {}).get("mode", ""),
@@ -382,3 +439,45 @@ def _ticker_mortgage() -> str:
     if not bits:
         return ""
     return "MORTGAGE WATCH  " + "  ·  ".join(bits)
+
+
+def _money() -> dict:
+    try:
+        from .money import snapshot
+        return snapshot()
+    except Exception:
+        return {}
+
+
+def _sectors() -> list:
+    try:
+        from .markets import sectors
+        return sectors()
+    except Exception:
+        return []
+
+
+def _series() -> list:
+    """Big-chart face data: his five rows plus the S&P
+    (via the ES future), each with its month spark."""
+    out = []
+    for row in _markets():
+        out.append({"symbol": row.get("symbol", ""),
+                    "price": row.get("price"),
+                    "change_pct": row.get("change_pct"),
+                    "spark": row.get("spark") or [],
+                    "day_high": row.get("day_high"),
+                    "day_low": row.get("day_low")})
+    try:
+        from .markets import futures
+        es = futures().get("ES")
+        if es:
+            out.append({"symbol": "S&P 500",
+                        "price": es.get("price"),
+                        "change_pct": es.get("change_pct"),
+                        "spark": es.get("spark") or [],
+                        "day_high": es.get("day_high"),
+                        "day_low": es.get("day_low")})
+    except Exception:
+        pass
+    return out

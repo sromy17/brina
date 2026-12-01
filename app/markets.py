@@ -176,3 +176,28 @@ def benchmark_spark() -> tuple[list, float]:
     res = (out, out[-1] if out else 0.0)
     _bench_cache.update(at=time.time(), data=res)
     return res
+
+
+_SECTORS = [("XLK", "TECH"), ("XLF", "FIN"), ("XLE", "ENERGY"),
+            ("XLV", "HEALTH"), ("XLY", "DISCR"), ("XLP", "STAPLES"),
+            ("XLI", "INDUST"), ("XLB", "MATER"), ("XLRE", "ESTATE"),
+            ("XLU", "UTIL"), ("XLC", "COMMS")]
+_sec_cache: dict = {"at": 0.0, "data": []}
+
+
+def sectors() -> list[dict]:
+    """The 11 S&P sector SPDRs, % on the day -- the
+    heatmap strip. Bloomberg energy, Yahoo data."""
+    if _sec_cache["data"] and time.time() - _sec_cache["at"] < _TTL:
+        return _sec_cache["data"]
+    out = []
+    for sym, label in _SECTORS:
+        try:
+            q = _quote(sym, _fetch_chart(sym))
+        except Exception:
+            q = None
+        if q:
+            out.append({"sym": label, "change_pct": q["change_pct"]})
+    if out:
+        _sec_cache.update(at=time.time(), data=out)
+    return out

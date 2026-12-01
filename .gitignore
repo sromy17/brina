@@ -24,3 +24,4 @@ logs-*.log
 inbox_digest.json
 lookout.json
 workout_seed.json
+money_stats.json
