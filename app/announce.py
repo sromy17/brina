@@ -498,6 +498,13 @@ def _speak_on_sonos_locked(text: str, volume: int = 30,
             except Exception:
                 duration = 3.0
             speaker.play_uri(f"http://{ip}:8765/{audio.name}")
+            try:
+                # Re-assert: a leftover REPEAT_ALL (Sleep rain)
+                # that ignored the pre-play set would loop this
+                # line forever (his live bug, Dec 2, 2026).
+                speaker.play_mode = "NORMAL"
+            except Exception:
+                pass
             # THE CUT-OFF BUG (Nov 4, 2026): the old wait treated
             # ANY non-PLAYING state as "line finished" -- but a
             # Sonos buffering an HTTP file flickers PLAYING ->

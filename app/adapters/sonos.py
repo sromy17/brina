@@ -200,6 +200,30 @@ def _speak_live(speaker) -> None:
     except Exception:
         pass
     speaker.play_uri(f"http://{_local_ip()}:{TONE_PORT}/{out.name}")
+    # Watchdog (Dec 2, 2026): this path is fire-and-forget --
+    # nothing else ever stops the greeting. If a leftover
+    # repeat mode loops the file, kill it once it overruns.
+    import threading as _threading
+    import wave as _wave
+
+    try:
+        with _wave.open(str(out)) as w:
+            _dur = w.getnframes() / float(w.getframerate())
+    except Exception:
+        _dur = 4.0
+
+    def _guard():
+        _time.sleep(_dur + 2.5)
+        try:
+            t = speaker.get_current_track_info()
+            st = speaker.get_current_transport_info().get(
+                "current_transport_state")
+            if st == "PLAYING" and "brina_live" in (t.get("uri") or ""):
+                speaker.pause()
+        except Exception:
+            pass
+
+    _threading.Thread(target=_guard, daemon=True).start()
 
 
 def _art_uri(speaker, track) -> str | None:

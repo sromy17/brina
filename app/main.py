@@ -749,10 +749,25 @@ async def get_screen_proxy(k: str = ""):
     return Response(content=data, media_type=ctype)
 
 
-def _speak_brief_now() -> None:
+_LAST_BRIEF = {"at": 0.0}
+
+
+def _speak_brief_now(force: bool = False) -> None:
     """The spoken rundown, fired from code -- same body as
-    the /api/brief/speak endpoint (which now calls this)."""
+    the /api/brief/speak endpoint (which now calls this).
+
+    Guard (Dec 2, 2026): speeches serialize on the room
+    lock, so a re-trigger while one is playing QUEUES a
+    full second brief -- which reads as an endless loop.
+    Auto re-triggers within 90s are dropped; the manual
+    endpoint passes force=True."""
     import threading as _threading
+    import time as _time
+
+    if not force and _time.time() - _LAST_BRIEF["at"] < 90:
+        print("[brina] brief skipped: one just started")
+        return
+    _LAST_BRIEF["at"] = _time.time()
 
     def _go():
         ip = None
@@ -902,7 +917,7 @@ async def get_brief():
 @app.post("/api/brief/speak")
 async def speak_brief():
     """Morning-review button: Isabella reads the brief aloud."""
-    _speak_brief_now()
+    _speak_brief_now(force=True)
     return {"ok": True}
 
 
