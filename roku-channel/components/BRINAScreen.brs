@@ -98,7 +98,6 @@ sub init()
     m.moSparkG.push(N("moNWG"))
     m.moSparkG.push(N("moTempG"))
     m.moSparkG.push(N("moChartG"))
-    m.moSparkG.push(N("moStripG"))
     m.gMoney = N("gMoney") : m.gChart = N("gChart")
     m.moNWVal = N("moNWVal") : m.moNWChg = N("moNWChg")
     m.moHouseVal = N("moHouseVal") : m.moHousePct = N("moHousePct") : m.moHouseBar = N("moHouseBar")
@@ -604,7 +603,7 @@ sub onTickScroll()
     if m.face = 3 and m.moTickHalf > 0 and m.moTicker <> invalid then
         x = m.moTicker.translation[0] - 2
         if x <= -m.moTickHalf then x = x + m.moTickHalf
-        m.moTicker.translation = [x, 151]
+        m.moTicker.translation = [x, 699]
     end if
 end sub
 
@@ -726,8 +725,8 @@ sub setFace(n as integer)
     if n = 2 then m.dimveil.opacity = 0.6
     if n = 4 or n = 5 then m.dimveil.opacity = 0.55
     m.pillg.visible = (n < 3)
-    if n = 1 then
-        m.tickerText.translation = [0, 15]
+    if n = 1 or n = 3 then
+        if n = 1 then m.tickerText.translation = [0, 15]
         m.tickerTimer.control = "start"
     else
         m.tickerTimer.control = "stop"
@@ -1061,7 +1060,7 @@ sub fillMorning(d as object)
         m.moTickBody = tbody
         if m.moTicker <> invalid then
             m.moTicker.text = tbody + "   •   " + tbody
-            m.moTicker.translation = [0, 151]
+            m.moTicker.translation = [0, 699]
         end if
         m.moTickHalf = (tbody.len() + 5) * 7
     end if
@@ -1079,15 +1078,6 @@ sub fillMorning(d as object)
         m.moStreak.text = ""
         if st = 1 then m.moStreak.text = "STREAK · 1 DAY"
         if st > 1 then m.moStreak.text = "STREAK · " + StrI(st).trim() + " DAYS"
-    end if
-    wx = d.weather
-    if wx <> invalid and wx.hourly <> invalid then
-        tp = wx.hourly.temps
-        if tp <> invalid and tp.count() > 6 then
-            m.sparkW = 1248.0 : m.sparkH = 14.0
-            drawSpark(9, tp, true, invalid, "0xFFFFFFFF")
-            m.sparkW = 132.0 : m.sparkH = 20.0
-        end if
     end if
     scs = invalid
     if d.sports <> invalid then scs = d.sports.scores
