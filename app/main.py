@@ -98,16 +98,23 @@ async def _warm_up():
             pass
         try:
             from .morning import build_morning
-            build_morning({}, None)  # warm every feed cache so
-            # the Roku's first poll answers instantly (Dec 1,
-            # 2026: a cold first poll took ~23s in his room)
+            import time as _time3
+
+            def _warm_build():
+                built = build_morning(_room_status, _now_playing())
+                _MORNING_PAYLOAD_CACHE.update(
+                    {"at": _time3.time(), "payload": built})
+
+            _warm_build()  # warm every feed cache so the Roku's
+            # first poll answers instantly (Dec 1, 2026: a cold
+            # first poll took ~23s in his room)
 
             def _keep_morning_fresh():
                 import time as _time2
                 while True:
                     _time2.sleep(240)
                     try:
-                        build_morning({}, None)
+                        _warm_build()
                     except Exception:
                         pass
 
@@ -1102,6 +1109,9 @@ def _maybe_auto_assemble(src: str, payload: dict, fire=None) -> bool:
     return True
 
 
+_MORNING_PAYLOAD_CACHE = {"at": 0.0, "payload": None}
+
+
 @app.get("/api/morning")
 async def get_morning(src: str = ""):
     """Morning Mode feed (Dec 1, 2026): the detailed morning
@@ -1110,10 +1120,23 @@ async def get_morning(src: str = ""):
     morning page. Assembled in app/morning.py from the same
     trusted sources as the brief and the screen feed."""
     import asyncio as _a
+    import time as _t
 
     from .morning import build_morning
     np = await _a.to_thread(_now_playing)
-    payload = await _a.to_thread(build_morning, _room_status, np)
+    cached = _MORNING_PAYLOAD_CACHE["payload"]
+    if cached is not None and _t.time() - _MORNING_PAYLOAD_CACHE["at"] < 120:
+        # A full build can outlast the Roku channel's fetch
+        # patience when any one section's source hangs --
+        # the channel then never gets data and the splash
+        # never lifts, even though the server answers 200
+        # (his live bug, Dec 2, 2026). Serve the cached
+        # build; now_playing is refreshed on every poll.
+        payload = {**cached, "now_playing": np}
+    else:
+        payload = await _a.to_thread(build_morning, _room_status, np)
+        _MORNING_PAYLOAD_CACHE.update(
+            {"at": _t.time(), "payload": payload})
     _maybe_auto_assemble(src, payload)
     return payload
 
@@ -1146,6 +1169,7 @@ async def workout_complete(payload: dict):
     if not name:
         raise HTTPException(400, "name required")
     names = complete(name, bool(done))
+    _MORNING_PAYLOAD_CACHE["at"] = 0.0
     return {"ok": True, "completed": sorted(names)}
 
 
