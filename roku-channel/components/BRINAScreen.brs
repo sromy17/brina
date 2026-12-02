@@ -955,7 +955,7 @@ sub fillMorning(d as object)
     end if
     wk = d.workouts
     m.moWorkouts = wk
-    knee = ["KNEE"] : upper = ["UPPER"]
+    knee = [] : upper = []
     if wk <> invalid then
         for i = 0 to wk.count() - 1
             det = ""

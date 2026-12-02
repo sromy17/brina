@@ -236,13 +236,13 @@
 <Rectangle id="moBlk33" translation="[1014,387]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
 <Rectangle id="moBlk34" translation="[1014,406]" width="15" height="15" color="0x30D158FF" opacity="0.12" />
 <Label id="moGitTot" translation="[858,428]" width="352" height="24" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="15" /></Label>
-<Poster translation="[40,482]" width="500" height="178" uri="pkg:/images/panel_tech.png" />
-<Poster translation="[556,482]" width="248" height="178" uri="pkg:/images/panel_music.png" />
-<Poster translation="[820,482]" width="420" height="178" uri="pkg:/images/panel_workout.png" />
+<Poster translation="[40,482]" width="500" height="204" uri="pkg:/images/panel_tech.png" />
+<Poster translation="[556,482]" width="248" height="204" uri="pkg:/images/panel_music.png" />
+<Poster translation="[820,482]" width="420" height="204" uri="pkg:/images/panel_workout.png" />
 <Label translation="[56,496]" width="300" height="20" color="0xFFFFFFFF" text="TECH NEWS"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
-<Rectangle translation="[386,522]" width="150" height="120" color="0x1C1C1EFF" />
-<Poster id="moTechImg" translation="[386,522]" width="150" height="120" loadDisplayMode="scaleToFit" />
-<Label id="moTechList" translation="[56,522]" width="314" height="120" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Rectangle translation="[386,522]" width="150" height="150" color="0x1C1C1EFF" />
+<Poster id="moTechImg" translation="[386,522]" width="150" height="150" loadDisplayMode="scaleToFit" />
+<Label id="moTechList" translation="[56,522]" width="314" height="150" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
 <Label translation="[572,496]" width="200" height="20" color="0xFFFFFFFF" text="MUSIC"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
 <Rectangle translation="[572,522]" width="76" height="76" color="0x1C1C1EFF" />
 <Poster id="moArt" translation="[572,522]" width="76" height="76" />
@@ -257,11 +257,13 @@
 <Rectangle id="wkBar2" translation="[1096,500]" width="14" height="8" color="0x3A3A3CFF" />
 <Rectangle id="wkBar3" translation="[1116,500]" width="14" height="8" color="0x3A3A3CFF" />
 <Rectangle id="wkBar4" translation="[1136,500]" width="14" height="8" color="0x3A3A3CFF" />
-<Label id="moWork" translation="[836,522]" width="190" height="112" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="12" /></Label>
-<Label id="moWork2" translation="[1034,522]" width="190" height="112" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="12" /></Label>
-<Label id="moStreak" translation="[836,638]" width="380" height="16" color="0x30D158FF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="12" /></Label>
+<Label translation="[836,518]" width="120" height="14" color="0xFFFFFF59" text="KNEE"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="10" /></Label>
+<Label id="moWork" translation="[836,538]" width="196" height="128" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
+<Label translation="[1040,518]" width="120" height="14" color="0xFFFFFF59" text="UPPER"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="10" /></Label>
+<Label id="moWork2" translation="[1040,538]" width="192" height="128" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
+<Label id="moStreak" translation="[836,670]" width="380" height="14" color="0x30D158FF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="11" /></Label>
     </Group>
-<Label id="hint" translation="[64,688]" width="900" height="22" color="0xFFFFFF59" text="DOWN — WORKOUT LIST    OK — CHECK OFF    PLAY — SONOS    LEFT / RIGHT — TRACK"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Label id="hint" translation="[64,694]" width="900" height="22" color="0xFFFFFF59" text="DOWN — WORKOUT LIST    OK — CHECK OFF    PLAY — SONOS    LEFT / RIGHT — TRACK"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
 <Group id="gMoney" visible="false">
 <Label translation="[40,30]" width="300" height="34" color="0xFFFFFFFF" text="MONEY"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="26" /></Label>
 <Label translation="[40,84]" width="300" height="18" color="0xFFFFFF59" text="NET WORTH"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="12" /></Label>
