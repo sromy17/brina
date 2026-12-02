@@ -423,7 +423,7 @@ def power_greeting() -> str:
             "How can I help?")
 
 
-def speak_on_sonos(text: str, volume: int = 30, speaker_ip: str | None = None) -> bool:
+def speak_on_sonos(text: str, volume: int = 35, speaker_ip: str | None = None) -> bool:
     """Speak a line on the first Sonos, restoring whatever was
     playing -- the announce pipeline, callable from the server
     itself (mode activation phrases, Nov 3, 2026). Returns False
@@ -439,7 +439,7 @@ def speak_on_sonos(text: str, volume: int = 30, speaker_ip: str | None = None) -
         return _speak_on_sonos_locked(text, volume, speaker_ip)
 
 
-def _speak_on_sonos_locked(text: str, volume: int = 30,
+def _speak_on_sonos_locked(text: str, volume: int = 35,
                            speaker_ip: str | None = None) -> bool:
     try:
         import hashlib

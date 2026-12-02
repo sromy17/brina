@@ -333,7 +333,7 @@ class SonosAdapter(Adapter):
                 from ..announce import power_greeting, speak_on_sonos
                 speak_on_sonos(
                     power_greeting(),
-                    volume=30, speaker_ip=speaker.ip_address)
+                    volume=35, speaker_ip=speaker.ip_address)
             threading.Thread(target=_greet_over_music, daemon=True).start()
         if state != "PLAYING":
             # Power-on speaks at speaking volume (30) -- the chime
