@@ -927,7 +927,8 @@ sub fillMorning(d as object)
         m.moWxIcon.uri = icon
     end if
     wd = d.word
-    if wd <> invalid and wd.term <> invalid and wd.term <> "" then
+    if wd = invalid then wd = {term: "", def: ""}
+    if wd.term <> invalid and wd.term <> "" then
         m.moWordH.text = "WORD OF THE DAY"
         m.moWord.text = wd.term
         wdef = ""
@@ -941,7 +942,8 @@ sub fillMorning(d as object)
     end if
     if d.time <> invalid then m.moClock.text = d.time
     npx = d.now_playing
-    if npx <> invalid and npx.title <> invalid and npx.title <> "" then
+    if npx = invalid then npx = {title: "", artist: "", art_uri: "", playing: false}
+    if npx.title <> invalid and npx.title <> "" then
         m.moMuTitle.text = npx.title
         if npx.artist <> invalid then m.moMuArtist.text = npx.artist
         if m.moArt <> invalid and npx.art_uri <> invalid and npx.art_uri <> "" and npx.art_uri <> m.moArtUri then
