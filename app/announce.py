@@ -238,7 +238,7 @@ def generate_tts_kokoro(
     Shravan's Mac while this app runs in a Python 3.9 venv, so
     generation is delegated to scripts/kokoro_gen.py running under
     python3.10 — a bridge that disappears when the environments are
-    consolidated. Voice: $KOKORO_VOICE or bf_isabella (British female;
+    consolidated. Voice: $KOKORO_VOICE or af_heart (British female;
     crowned by Shravan Nov 3, 2026 after the auditions). Output is still
     measured by assert_not_silent before it is served.
     """
@@ -247,7 +247,7 @@ def generate_tts_kokoro(
     import subprocess
     import sys
 
-    chosen = voice or os.environ.get("KOKORO_VOICE") or "bf_isabella"
+    chosen = voice or os.environ.get("KOKORO_VOICE") or "af_heart"
     out = Path(out_file)
     helper = (
         Path(__file__).resolve().parent.parent / "scripts" / "kokoro_gen.py"
@@ -460,7 +460,7 @@ def _speak_on_sonos_locked(text: str, volume: int = 30,
         # regenerating the same sentence on every tap was most of
         # the post-click delay he felt (Nov 3, 2026).
         import os as _os
-        _voice = _os.environ.get("KOKORO_VOICE", "bf_isabella")
+        _voice = _os.environ.get("KOKORO_VOICE", "af_heart")
         _speed = _os.environ.get("KOKORO_SPEED", "0.90")
         cache = Path("/tmp") / (
             "brina_line_" + hashlib.sha1(

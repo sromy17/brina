@@ -61,7 +61,7 @@ async def _warm_up():
                 if not text:
                     continue
                 import os as _os2
-                _voice = _os2.environ.get("KOKORO_VOICE", "bf_isabella")
+                _voice = _os2.environ.get("KOKORO_VOICE", "af_heart")
                 _speed = _os2.environ.get("KOKORO_SPEED", "0.90")
                 cache = _P("/tmp") / (
                     "brina_line_"

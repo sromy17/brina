@@ -22,7 +22,7 @@ VOICES = PROJECT_ROOT / "models" / "voices-v1.0.bin"
 
 def main() -> int:
     text, out_path = sys.argv[1], Path(sys.argv[2])
-    voice = sys.argv[3] if len(sys.argv) > 3 else "bf_isabella"
+    voice = sys.argv[3] if len(sys.argv) > 3 else "af_heart"
     from kokoro_onnx import Kokoro
     import soundfile as sf
 
