@@ -179,15 +179,11 @@ def _speak_live(speaker) -> None:
     connection out loud, once the chime finishes."""
     import time as _time
 
-    from ..announce import generate_tts
+    from ..announce import generate_tts, power_greeting
 
     out = Path("/tmp/brina_live.wav")
     try:
-        generate_tts(
-            "All systems online. Welcome home, Shravan. "
-            "How can I help?",
-            out,
-        )
+        generate_tts(power_greeting(), out)
     except Exception:
         return  # the chime already proved the connection
     deadline = _time.time() + 5
@@ -310,10 +306,9 @@ class SonosAdapter(Adapter):
             # (silently do nothing) read as "Power is broken"
             # when he powered on over his own music (Nov 4, 2026).
             def _greet_over_music():
-                from ..announce import speak_on_sonos
+                from ..announce import power_greeting, speak_on_sonos
                 speak_on_sonos(
-                    "All systems online. Welcome home, Shravan. "
-                    "How can I help?",
+                    power_greeting(),
                     volume=30, speaker_ip=speaker.ip_address)
             threading.Thread(target=_greet_over_music, daemon=True).start()
         if state != "PLAYING":

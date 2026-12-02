@@ -410,6 +410,19 @@ ROOM_LOCK = _threading.RLock()
 
 # ---------- In-app speaking (mode phrases) ----------
 
+def power_greeting() -> str:
+    """The power-on line (his pick B, Nov 2026), time-aware since
+    Dec 2, 2026: before 10 AM it says good morning instead of
+    welcome home -- his call after the first live morning test."""
+    import datetime as _dt
+
+    if _dt.datetime.now().hour < 10:
+        return ("All systems online. Good morning, Shravan. "
+                "How can I help?")
+    return ("All systems online. Welcome home, Shravan. "
+            "How can I help?")
+
+
 def speak_on_sonos(text: str, volume: int = 30, speaker_ip: str | None = None) -> bool:
     """Speak a line on the first Sonos, restoring whatever was
     playing -- the announce pipeline, callable from the server

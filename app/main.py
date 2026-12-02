@@ -54,6 +54,9 @@ async def _warm_up():
             lines.append(
                 "All systems online. Welcome home, Shravan. "
                 "How can I help?")
+            lines.append(
+                "All systems online. Good morning, Shravan. "
+                "How can I help?")
             for text in lines:
                 if not text:
                     continue
