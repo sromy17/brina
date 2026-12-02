@@ -274,6 +274,31 @@ def _activity_days() -> list:
         return []
 
 
+def _spending():
+    """Remy's Updates (Dec 2, 2026, his ask): yesterday's
+    spend + the budget cycle's category split for the
+    board's donut, from spending.json -- a CFO-fed file
+    like money_stats.json. Categories fold to top 5 +
+    Other so the legend never overflows."""
+    try:
+        import json as _json
+        import pathlib as _pl
+
+        path = (_pl.Path(__file__).resolve().parent.parent
+                / "spending.json")
+        data = _json.loads(path.read_text())
+        cats = sorted(data.get("categories") or [],
+                      key=lambda c: -(c.get("amount") or 0))
+        if len(cats) > 6:
+            other = sum(c.get("amount") or 0 for c in cats[5:])
+            cats = cats[:5] + [
+                {"name": "Other", "amount": round(other, 2)}]
+        data["categories"] = cats
+        return data
+    except Exception:
+        return None
+
+
 def _word_today():
     try:
         from .brief_extras import word_today
@@ -320,6 +345,7 @@ def build_morning(room_status: dict | None = None,
         "workout_week": _workout_week(),
         "workout_streak": _workout_streak(),
         "money": _money(),
+        "spending": _spending(),
         "sectors": _sectors(),
         "series": _series(),
         "activity": _activity(),

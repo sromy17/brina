@@ -252,6 +252,61 @@
 <Label id="moStreak" translation="[836,646]" width="196" height="14" color="0x30D158FF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="11" /></Label>
     </Group>
 <Group id="gMoney" visible="false">
+    <Label id="moUpdT" translation="[40,486]" width="400" height="22" color="0xFF8E8E96" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
+    <Label id="moUpdTotal" translation="[40,512]" width="660" height="40" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Light.ttf" size="30" /></Label>
+    <Label id="moUpdNote" translation="[40,556]" width="660" height="40" color="0xFFC7C7CC" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
+    <Label id="moUpdCycle" translation="[40,604]" width="660" height="24" color="0xFF8E8E96" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="15" /></Label>
+    <Group id="moDonutG" translation="[742,492]">
+      <Rectangle id="dn0" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn1" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn2" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn3" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn4" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn5" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn6" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn7" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn8" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn9" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn10" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn11" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn12" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn13" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn14" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn15" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn16" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn17" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn18" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn19" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn20" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn21" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn22" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn23" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn24" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn25" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn26" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn27" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn28" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn29" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn30" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn31" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn32" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn33" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn34" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="dn35" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Label id="moDnC" translation="[43,80]" width="130" height="26" color="0xFFFFFFFF" text="" horizAlign="center"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="20" /></Label>
+    </Group>
+    <Rectangle id="lgSw0" translation="[970,500]" width="12" height="12" color="0xFFFFFFFF" visible="false" />
+    <Label id="lgTx0" translation="[990,493]" width="260" height="24" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="15" /></Label>
+    <Rectangle id="lgSw1" translation="[970,530]" width="12" height="12" color="0xFFFFFFFF" visible="false" />
+    <Label id="lgTx1" translation="[990,523]" width="260" height="24" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="15" /></Label>
+    <Rectangle id="lgSw2" translation="[970,560]" width="12" height="12" color="0xFFFFFFFF" visible="false" />
+    <Label id="lgTx2" translation="[990,553]" width="260" height="24" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="15" /></Label>
+    <Rectangle id="lgSw3" translation="[970,590]" width="12" height="12" color="0xFFFFFFFF" visible="false" />
+    <Label id="lgTx3" translation="[990,583]" width="260" height="24" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="15" /></Label>
+    <Rectangle id="lgSw4" translation="[970,620]" width="12" height="12" color="0xFFFFFFFF" visible="false" />
+    <Label id="lgTx4" translation="[990,613]" width="260" height="24" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="15" /></Label>
+    <Rectangle id="lgSw5" translation="[970,650]" width="12" height="12" color="0xFFFFFFFF" visible="false" />
+    <Label id="lgTx5" translation="[990,643]" width="260" height="24" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="15" /></Label>
 <Label translation="[40,30]" width="300" height="34" color="0xFFFFFFFF" text="MONEY"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="26" /></Label>
 <Label translation="[40,84]" width="300" height="18" color="0xFFFFFF59" text="NET WORTH"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="12" /></Label>
 <Label id="moNWVal" translation="[40,104]" width="500" height="48" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="38" /></Label>
