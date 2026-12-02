@@ -21,7 +21,7 @@ def test_assembly_full_sequence_wakes_screen():
     log = fire_assembly({"channel": "dev", "brief": True}, roku,
                         posts.append, lambda s: None)
     assert roku.calls == [("keypress", "Home"), ("launch", "dev")]
-    assert posts == ["/api/system/activate", "/api/brief/speak"]
+    assert posts == ["/api/morning/underlay", "/api/system/activate", "/api/brief/speak", "/api/morning/underlay/raise"]
     assert all(x.startswith("OK") for x in log)
 
 
@@ -30,7 +30,7 @@ def test_assembly_skips_wake_when_screen_already_up():
     fire_assembly({"channel": "dev", "brief": False}, roku,
                   posts.append, lambda s: None, wake_screen=False)
     assert roku.calls == []                      # never exits the channel
-    assert posts == ["/api/system/activate"]     # voice only
+    assert posts == ["/api/morning/underlay", "/api/system/activate"]  # music + voice, no brief
 
 
 def test_auto_assemble_fires_once_a_day_for_roku(monkeypatch=None):
