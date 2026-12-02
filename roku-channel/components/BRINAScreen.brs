@@ -721,7 +721,7 @@ sub setFace(n as integer)
     m.gChart.visible = (n = 5)
     m.clockg.visible = (n = 0)
     m.miniG.visible = (n = 1 or n = 2)
-    m.hint.visible = (n <> 1 and n <> 4 and n <> 5)
+    if m.hint <> invalid then m.hint.visible = (n <> 1 and n <> 4 and n <> 5)
     m.dimveil.opacity = 0
     if n = 2 then m.dimveil.opacity = 0.6
     if n = 4 or n = 5 then m.dimveil.opacity = 0.55
