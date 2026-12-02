@@ -431,6 +431,13 @@ def compose() -> str:
         heads = tech_headlines()
         if heads:
             parts.append("On the tech side: " + " ".join(heads))
+            try:
+                from app.personalize import personal_nudge
+                nudge = personal_nudge(heads)
+                if nudge:
+                    parts.append(nudge)
+            except Exception:
+                pass
         parts.append(daily_word())
         if now.weekday() >= 5:
             parts.append(daily_fact())
