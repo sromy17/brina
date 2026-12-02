@@ -27,7 +27,7 @@ sub init()
     m.dot = N("dot")
     m.pillg = N("pillg")
     m.hint = N("hint")
-    m.video = N("wallpaper")
+    m.video = N("wallpaper") : m.video.visible = false
     m.dimveil = N("dimveil")
     ' home
     m.gHome = N("gHome")
@@ -229,6 +229,11 @@ sub onClock()
             m.bootFading = true
             m.bootTimer.control = "start"
         end if
+    end if
+    if m.face = 3 then
+        m.gHome.visible = false : m.gDense.visible = false : m.gMusic.visible = false
+        m.gMoney.visible = false : m.gChart.visible = false
+        m.clockg.visible = false : m.miniG.visible = false : m.pillg.visible = false
     end if
     m.clockL.text = m.clockTask.timestring
     m.dateL.text = m.clockTask.datestring
@@ -617,6 +622,7 @@ sub applyAccent()
 end sub
 
 sub playWallpaper()
+    if m.video.visible = false then return
     if m.wallpapers.count() = 0 then return
     url = m.server + m.wallpapers[m.wpIndex]
     content = CreateObject("roSGNode", "ContentNode")
@@ -850,16 +856,10 @@ function onKeyEvent(key as string, press as boolean) as boolean
         relay("prev")
         return true
     else if key = "fastforward" then
-        if m.wallpapers.count() > 0 then
-            m.wpIndex = (m.wpIndex + 1) mod m.wallpapers.count()
-            playWallpaper()
-        end if
+        relay("volup")
         return true
     else if key = "rewind" then
-        if m.wallpapers.count() > 0 then
-            m.wpIndex = (m.wpIndex + m.wallpapers.count() - 1) mod m.wallpapers.count()
-            playWallpaper()
-        end if
+        relay("voldown")
         return true
     end if
     return false

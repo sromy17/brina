@@ -323,6 +323,83 @@ def _wake_music_if_morning() -> None:
     except Exception as e:
         print(f"[brina] wake music skipped: {e}")
 
+_UNDERLAY = {"date": None}
+
+
+def _morning_underlay_start() -> bool:
+    """Light music under the morning intro (his ask, Dec 2,
+    2026): the Relax playlist starts SOFT (10) before she
+    speaks; the announcement pipeline ducks it under her
+    voice and hands it back; the assembly raises it when
+    the brief ends. Idle speakers only -- never stomps
+    sleep rain or music he started himself."""
+    import os as _os
+
+    raw = _os.environ.get("BRINA_RELAX_PLAYLIST", "")
+    if not raw:
+        return False
+    try:
+        adapter = ADAPTERS.get("sonos")
+        speakers = adapter._speakers() if adapter is not None else {}
+        sp = next(iter(speakers.values()), None)
+        if sp is None:
+            return False
+        state = sp.get_current_transport_info()[
+            "current_transport_state"]
+        if state == "PLAYING":
+            return False
+        ok, msg = _play_music(_spotify_uri(raw),
+                              favorites=("BRINA Relax",))
+        print(f"[brina] underlay: {msg}")
+        if ok:
+            import datetime as _dt
+
+            _UNDERLAY["date"] = _dt.date.today().isoformat()
+            try:
+                sp.play_mode = "SHUFFLE_NOREPEAT"
+                sp.volume = 10
+            except Exception:
+                pass
+            return True
+    except Exception as e:
+        print(f"[brina] underlay skipped: {e}")
+    return False
+
+
+def _morning_underlay_raise() -> None:
+    """The brief is done: bring the underlay up to morning
+    level (18). Only if the underlay actually started
+    today -- his own music keeps its own volume."""
+    import datetime as _dt
+
+    if _UNDERLAY.get("date") != _dt.date.today().isoformat():
+        return
+    try:
+        adapter = ADAPTERS.get("sonos")
+        speakers = adapter._speakers() if adapter is not None else {}
+        sp = next(iter(speakers.values()), None)
+        if sp is not None:
+            sp.volume = 18
+    except Exception:
+        pass
+
+
+@app.post("/api/morning/underlay")
+async def morning_underlay():
+    import asyncio as _a
+
+    started = await _a.to_thread(_morning_underlay_start)
+    return {"ok": started}
+
+
+@app.post("/api/morning/underlay/raise")
+async def morning_underlay_raise():
+    import asyncio as _a
+
+    await _a.to_thread(_morning_underlay_raise)
+    return {"ok": True}
+
+
 @app.post("/api/system/activate")
 async def system_activate():
     """The app's Power button: chime + greeting on the speaker."""
@@ -710,6 +787,22 @@ def _sonos_set(want_play: bool) -> bool:
     return want_play
 
 
+def _sonos_volume(delta: int) -> int:
+    """Sonos volume step for the Roku remote's FF/Rew keys
+    (Dec 2, 2026 -- wallpaper cycling retired, sound control
+    wanted). Clamped 0..60; returns the new volume or -1."""
+    adapter = ADAPTERS.get("sonos")
+    if adapter is None:
+        return -1
+    speakers = adapter._speakers()
+    if not speakers:
+        return -1
+    sp = next(iter(speakers.values()))
+    v = max(0, min(60, sp.volume + delta))
+    sp.volume = v
+    return v
+
+
 def _sonos_skip(direction: str) -> bool:
     """Next/previous track for the Roku remote's Left/Right
     keys (Screen 2.7)."""
@@ -742,6 +835,9 @@ async def screen_remote(payload: dict):
     if key in ("pause", "play"):
         playing = await _a.to_thread(_sonos_set, key == "play")
         return {"ok": True, "playing": playing}
+    if key in ("volup", "voldown"):
+        vol = await _a.to_thread(_sonos_volume, 4 if key == "volup" else -4)
+        return {"ok": True, "volume": vol}
     if key in ("next", "prev"):
         done = await _a.to_thread(_sonos_skip, key)
         return {"ok": done, "key": key}

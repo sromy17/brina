@@ -32,9 +32,15 @@ def fire_assembly(cfg: dict, roku, post, sleep, wake_screen: bool = True) -> lis
         sleep(2.5)
         step("ECP launch BRINA channel",
              lambda: roku.launch(cfg.get("channel") or "dev"))
+    if cfg.get("music", True):
+        step("Morning music underlay (Relax, soft)",
+             lambda: post("/api/morning/underlay"))
     step("Sonos greeting (system activate)",
          lambda: post("/api/system/activate"))
     if cfg.get("brief", True):
         sleep(8)
         step("Spoken morning brief", lambda: post("/api/brief/speak"))
+        if cfg.get("music", True):
+            step("Music up (brief done)",
+                 lambda: post("/api/morning/underlay/raise"))
     return log
