@@ -62,7 +62,7 @@ async def _warm_up():
                     continue
                 import os as _os2
                 _voice = _os2.environ.get("KOKORO_VOICE", "bf_isabella")
-                _speed = _os2.environ.get("KOKORO_SPEED", "0.85")
+                _speed = _os2.environ.get("KOKORO_SPEED", "0.78")
                 cache = _P("/tmp") / (
                     "brina_line_"
                     + hashlib.sha1(

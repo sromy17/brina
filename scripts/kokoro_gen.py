@@ -29,7 +29,7 @@ def main() -> int:
     kokoro = Kokoro(str(MODEL), str(VOICES))
     lang = "en-gb" if voice.startswith("b") else "en-us"
     import os as _os
-    speed = float(_os.environ.get("KOKORO_SPEED", "0.85"))
+    speed = float(_os.environ.get("KOKORO_SPEED", "0.78"))
     # Paragraph breaks (the brief joins its sections with a
     # blank line) become a real beat of silence between
     # sections -- his note Dec 2, 2026: slower, with pauses.
@@ -44,7 +44,7 @@ def main() -> int:
         for p in parts:
             s, rate = kokoro.create(p, voice=voice, speed=speed, lang=lang)
             chunks.append(s)
-            chunks.append(np.zeros(int(rate * 0.65), dtype="float32"))
+            chunks.append(np.zeros(int(rate * 0.9), dtype="float32"))
         samples = np.concatenate(chunks[:-1])
     sf.write(str(out_path), samples, rate)
     print(f"kokoro: voice={voice} rate={rate} -> {out_path}")
