@@ -178,6 +178,10 @@ sub init()
     m.bootTimer.duration = 0.05
     m.bootTimer.repeat = true
     m.bootTimer.observeField("fire", "onBootFade")
+    m.bootDelay = CreateObject("roSGNode", "Timer")
+    m.bootDelay.duration = 0.9
+    m.bootDelay.repeat = false
+    m.bootDelay.observeField("fire", "onBootDelay")
     m.bootReady = false
     m.bootFading = false
     m.workoutSel = 0
@@ -208,6 +212,14 @@ sub init()
     setFace(3)
     m.top.setFocus(true)
 end sub
+
+sub onBootDelay()
+    if m.bootReady = true and m.bootFading <> true then
+        m.bootFading = true
+        m.bootTimer.control = "start"
+    end if
+end sub
+
 
 sub onBootFade()
     if m.bootg = invalid then
@@ -869,7 +881,10 @@ sub onMorning()
     if d = invalid then return
     m.moData = d
     fillMorning(d)
-    if m.bootReady <> true then m.bootReady = true
+    if m.bootReady <> true then
+        m.bootReady = true
+        if m.bootDelay <> invalid then m.bootDelay.control = "start"
+    end if
     if d.is_morning = true and not m.moPromoted and m.face = 0 then
         m.moPromoted = true
         setFace(3)

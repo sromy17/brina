@@ -16,7 +16,7 @@ sub fetchLoop()
         xfer.setMessagePort(port)
         xfer.setUrl(server + "/api/morning?src=roku")
         if xfer.asyncGetToString() then
-            msg = wait(8000, port)
+            msg = wait(20000, port)
             if type(msg) = "roUrlEvent" and msg.getResponseCode() = 200 then
                 parsed = ParseJson(msg.getString())
                 if parsed <> invalid then m.top.data = parsed
