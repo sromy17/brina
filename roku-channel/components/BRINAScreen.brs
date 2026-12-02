@@ -115,6 +115,17 @@ sub init()
         m.lgSw.push(N("lgSw" + StrI(i).trim()))
         m.lgTx.push(N("lgTx" + StrI(i).trim()))
     end for
+    m.hUpdT = N("hUpdT") : m.hUpdTotal = N("hUpdTotal") : m.hUpdNote = N("hUpdNote") : m.hUpdCycle = N("hUpdCycle")
+    m.hDnC = N("hDnC")
+    m.hdSeg = []
+    for i = 0 to 35
+        m.hdSeg.push(N("hd" + StrI(i).trim()))
+    end for
+    m.hLgSw = [] : m.hLgTx = []
+    for i = 0 to 5
+        m.hLgSw.push(N("hLgSw" + StrI(i).trim()))
+        m.hLgTx.push(N("hLgTx" + StrI(i).trim()))
+    end for
     m.moChSym = N("moChSym") : m.moChPrice = N("moChPrice") : m.moChPct = N("moChPct") : m.moChHL = N("moChHL")
     m.chartIdx = 0
     m.secSq = [] : m.secSym = [] : m.secPct = []
@@ -931,6 +942,7 @@ end sub
 
 sub fillMorning(d as object)
     if d = invalid then return
+    fillUpdatesHome(d)
     if d.greeting <> invalid and d.greeting <> "" then
         m.moGreet.text = d.greeting + ", " + d.name
     end if
@@ -1425,6 +1437,72 @@ sub fillUpdates(d as object)
             else
                 if m.lgSw[i] <> invalid then m.lgSw[i].visible = false
                 if m.lgTx[i] <> invalid then m.lgTx[i].text = ""
+            end if
+        end for
+    end if
+end sub
+
+
+sub fillDonutH(cats as object, total as float)
+    ramp = ["0xFFFFFFFF", "0xD1D1D6FF", "0xAEAEB2FF", "0x8E8E93FF", "0x636366FF", "0x48484AFF"]
+    counts = []
+    used = 0
+    for i = 0 to cats.count() - 1
+        n = Int((cats[i].amount / total) * 36 + 0.5)
+        if cats[i].amount > 0 and n < 1 then n = 1
+        counts.push(n)
+        used = used + n
+    end for
+    big = 0
+    for i = 0 to cats.count() - 1
+        if cats[i].amount > cats[big].amount then big = i
+    end for
+    counts[big] = counts[big] + (36 - used)
+    if counts[big] < 0 then counts[big] = 0
+    seg = 0
+    for i = 0 to cats.count() - 1
+        for j = 0 to counts[i] - 1
+            if seg > 35 then exit for
+            node = m.hdSeg[seg]
+            if node <> invalid then
+                a = (seg + 0.5) * 0.174533
+                node.translation = [108 + 50 * Sin(a) - 11, 94 - 50 * Cos(a) - 6]
+                node.rotation = seg * 10 + 5
+                node.color = ramp[i]
+                node.visible = true
+            end if
+            seg = seg + 1
+        end for
+    end for
+    for k = seg to 35
+        if m.hdSeg[k] <> invalid then m.hdSeg[k].visible = false
+    end for
+end sub
+
+
+sub fillUpdatesHome(d as object)
+    sp = d.spending
+    if sp = invalid then return
+    if m.hUpdT <> invalid then m.hUpdT.text = "REMY'S UPDATES"
+    if m.hUpdTotal <> invalid and sp.yesterday_total <> invalid then m.hUpdTotal.text = "Yesterday: $" + fmtMoney(sp.yesterday_total) + " spent"
+    if m.hUpdNote <> invalid and sp.note <> invalid then m.hUpdNote.text = sp.note
+    if m.hUpdCycle <> invalid and sp.cycle_spent <> invalid then m.hUpdCycle.text = sp.cycle_label + "  ·  $" + fmtMoney(sp.cycle_spent) + " of $" + fmtMoney(sp.cycle_budget)
+    cats = sp.categories
+    if cats <> invalid and cats.count() > 0 and sp.cycle_spent <> invalid and sp.cycle_spent > 0 then
+        fillDonutH(cats, sp.cycle_spent)
+        if m.hDnC <> invalid then m.hDnC.text = "$" + StrI(Int(sp.cycle_spent + 0.5)).trim()
+        ramp = ["0xFFFFFFFF", "0xD1D1D6FF", "0xAEAEB2FF", "0x8E8E93FF", "0x636366FF", "0x48484AFF"]
+        for i = 0 to 5
+            if i < cats.count() then
+                pct = Int((cats[i].amount / sp.cycle_spent) * 100 + 0.5)
+                if m.hLgSw[i] <> invalid then
+                    m.hLgSw[i].color = ramp[i]
+                    m.hLgSw[i].visible = true
+                end if
+                if m.hLgTx[i] <> invalid then m.hLgTx[i].text = cats[i].name + "  $" + StrI(Int(cats[i].amount + 0.5)).trim() + " · " + StrI(pct).trim() + "%"
+            else
+                if m.hLgSw[i] <> invalid then m.hLgSw[i].visible = false
+                if m.hLgTx[i] <> invalid then m.hLgTx[i].text = ""
             end if
         end for
     end if

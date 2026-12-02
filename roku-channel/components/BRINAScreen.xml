@@ -114,6 +114,61 @@
 <Label id="muState" translation="[596,388]" width="300" height="24" color="0xFFFFFF73" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="16" /></Label>
     </Group>
     <Group id="gMorning" visible="true">
+    <Label id="hUpdT" translation="[40,492]" width="340" height="20" color="0xFF8E8E96" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+    <Label id="hUpdTotal" translation="[40,516]" width="340" height="34" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Light.ttf" size="26" /></Label>
+    <Label id="hUpdNote" translation="[40,554]" width="330" height="44" color="0xFFC7C7CC" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
+    <Label id="hUpdCycle" translation="[40,606]" width="340" height="22" color="0xFF8E8E96" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="14" /></Label>
+    <Group id="hDonutG" translation="[382,494]">
+      <Rectangle id="hd0" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd1" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd2" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd3" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd4" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd5" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd6" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd7" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd8" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd9" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd10" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd11" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd12" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd13" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd14" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd15" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd16" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd17" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd18" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd19" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd20" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd21" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd22" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd23" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd24" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd25" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd26" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd27" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd28" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd29" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd30" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd31" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd32" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd33" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd34" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Rectangle id="hd35" translation="[0,0]" width="22" height="11" color="0xFFFFFFFF" visible="false" />
+      <Label id="hDnC" translation="[43,81]" width="130" height="26" color="0xFFFFFFFF" text="" horizAlign="center"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="19" /></Label>
+    </Group>
+    <Rectangle id="hLgSw0" translation="[620,510]" width="11" height="11" color="0xFFFFFFFF" visible="false" />
+    <Label id="hLgTx0" translation="[638,504]" width="186" height="22" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+    <Rectangle id="hLgSw1" translation="[620,537]" width="11" height="11" color="0xFFFFFFFF" visible="false" />
+    <Label id="hLgTx1" translation="[638,531]" width="186" height="22" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+    <Rectangle id="hLgSw2" translation="[620,564]" width="11" height="11" color="0xFFFFFFFF" visible="false" />
+    <Label id="hLgTx2" translation="[638,558]" width="186" height="22" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+    <Rectangle id="hLgSw3" translation="[620,591]" width="11" height="11" color="0xFFFFFFFF" visible="false" />
+    <Label id="hLgTx3" translation="[638,585]" width="186" height="22" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+    <Rectangle id="hLgSw4" translation="[620,618]" width="11" height="11" color="0xFFFFFFFF" visible="false" />
+    <Label id="hLgTx4" translation="[638,612]" width="186" height="22" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+    <Rectangle id="hLgSw5" translation="[620,645]" width="11" height="11" color="0xFFFFFFFF" visible="false" />
+    <Label id="hLgTx5" translation="[638,639]" width="186" height="22" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
 <Poster translation="[0,0]" width="1280" height="172" uri="pkg:/images/header_grad.png" />
 <Label id="moGreet" translation="[40,24]" width="820" height="54" color="0xFFFFFFFF" text=""><Font role="font" uri="pkg:/fonts/Inter-Light.ttf" size="40" /></Label>
 <Label id="moClock" translation="[900,24]" width="340" height="54" color="0xFFFFFFFF" text="" horizAlign="right"><Font role="font" uri="pkg:/fonts/Inter-Light.ttf" size="40" /></Label>
@@ -219,14 +274,14 @@
 <Poster translation="[820,482]" width="420" height="204" uri="pkg:/images/panel_workout.png" />
 <Label translation="[56,496]" width="300" height="20" color="0xFFFFFFFF" text="TECH NEWS"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
 <Rectangle translation="[386,522]" width="150" height="150" color="0x1C1C1EFF" />
-<Poster id="moTechImg" translation="[386,522]" width="150" height="150" loadDisplayMode="scaleToFit" />
-<Label id="moTechList" translation="[56,522]" width="314" height="150" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
+<Poster id="moTechImg" translation="[386,522]" width="150" height="150" loadDisplayMode="scaleToFit" visible="false" />
+<Label id="moTechList" translation="[56,522]" width="314" height="150" color="0xFFFFFFFF" text="" wrap="true" visible="false"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="13" /></Label>
 <Label translation="[572,496]" width="200" height="20" color="0xFFFFFFFF" text="MUSIC"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
 <Rectangle translation="[572,522]" width="76" height="76" color="0x1C1C1EFF" />
-<Poster id="moArt" translation="[572,522]" width="76" height="76" />
-<Label id="moMuTitle" translation="[656,524]" width="140" height="42" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
-<Label id="moMuArtist" translation="[656,568]" width="140" height="18" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
-<Label id="moMuState" translation="[572,616]" width="216" height="16" color="0xFFFFFF59" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
+<Poster id="moArt" translation="[380,446]" width="36" height="36" />
+<Label id="moMuTitle" translation="[424,444]" width="290" height="42" color="0xFFFFFFFF" text="" wrap="true"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
+<Label id="moMuArtist" translation="[424,466]" width="290" height="18" color="0xFFFFFFA6" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
+<Label id="moMuState" translation="[726,452]" width="94" height="16" color="0xFFFFFF59" text=""><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
 <Label translation="[836,496]" width="200" height="20" color="0xFFFFFFFF" text="MORNING WORKOUT"><Font role="font" uri="pkg:/fonts/Inter-SemiBold.ttf" size="13" /></Label>
 <Label id="moProg" translation="[1090,494]" width="134" height="20" color="0xFFFFFFA6" text="" horizAlign="right"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="11" /></Label>
 <Label translation="[986,499]" width="60" height="14" color="0xFFFFFF59" text="WEEK"><Font role="font" uri="pkg:/fonts/Inter-Regular.ttf" size="10" /></Label>
