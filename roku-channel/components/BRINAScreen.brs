@@ -91,6 +91,9 @@ sub init()
         m.wkU.push(N("wkU" + StrI(i).trim()))
     end for
     m.moFore = N("moFore")
+    m.moWordH = N("moWordH")
+    m.moWord = N("moWord")
+    m.moWordDef = N("moWordDef")
     m.moProg = N("moProg") : m.moGit = N("moGit")
     m.moGitTot = N("moGitTot")
     m.moMixPct = N("moMixPct")
@@ -922,6 +925,19 @@ sub fillMorning(d as object)
         if InStr(1, sky, "CLEAR") > 0 or InStr(1, sky, "SUNNY") > 0 then icon = "pkg:/images/wx_sun.png"
         if InStr(1, sky, "PARTLY") > 0 then icon = "pkg:/images/wx_partly.png"
         m.moWxIcon.uri = icon
+    end if
+    wd = d.word
+    if wd <> invalid and wd.term <> invalid and wd.term <> "" then
+        m.moWordH.text = "WORD OF THE DAY"
+        m.moWord.text = wd.term
+        wdef = ""
+        if wd.def <> invalid then wdef = wd.def
+        if Len(wdef) > 150 then wdef = Left(wdef, 147) + "..."
+        m.moWordDef.text = wdef
+    else
+        m.moWordH.text = ""
+        m.moWord.text = ""
+        m.moWordDef.text = ""
     end if
     if d.time <> invalid then m.moClock.text = d.time
     npx = d.now_playing

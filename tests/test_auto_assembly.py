@@ -34,6 +34,9 @@ def test_assembly_skips_wake_when_screen_already_up():
 
 
 def test_auto_assemble_fires_once_a_day_for_roku(monkeypatch=None):
+    import tempfile
+    from pathlib import Path
+    main._ASSEMBLY_STATE = Path(tempfile.mkdtemp()) / "assembly_state.json"
     fired = []
     main._AUTO_ASSEMBLY["date"] = None
     orig = morning.wake_config
@@ -50,10 +53,32 @@ def test_auto_assemble_fires_once_a_day_for_roku(monkeypatch=None):
     finally:
         morning.wake_config = orig
         main._AUTO_ASSEMBLY["date"] = None
+        main._ASSEMBLY_STATE = None
+
+
+def test_daypart_gate_and_disk_persistence():
+    import tempfile
+    from pathlib import Path
+    state = Path(tempfile.mkdtemp()) / "assembly_state.json"
+    main._ASSEMBLY_STATE = state
+    orig = morning.wake_config
+    morning.wake_config = lambda: {"auto_assembly": True}
+    try:
+        main._AUTO_ASSEMBLY["date"] = None
+        assert not main._maybe_auto_assemble("roku", {"daypart": "night"}, fire=lambda: None)
+        assert main._maybe_auto_assemble("roku", {"daypart": "day"}, fire=lambda: None)
+        # a server restart (memory cleared) must NOT re-fire:
+        main._AUTO_ASSEMBLY["date"] = None
+        assert not main._maybe_auto_assemble("roku", {"daypart": "morning"}, fire=lambda: None)
+    finally:
+        morning.wake_config = orig
+        main._AUTO_ASSEMBLY["date"] = None
+        main._ASSEMBLY_STATE = None
 
 
 if __name__ == "__main__":
     test_assembly_full_sequence_wakes_screen()
     test_assembly_skips_wake_when_screen_already_up()
     test_auto_assemble_fires_once_a_day_for_roku()
+    test_daypart_gate_and_disk_persistence()
     print("test_auto_assembly: PASS")

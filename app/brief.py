@@ -201,3 +201,74 @@ def day_ahead_lines() -> list[str]:
     except Exception:
         pass
     return out
+
+
+def payday_line(today=None) -> str | None:
+    """Payday radar, spoken (Dec 2, 2026, his ask): on the
+    day -- 'today is payday, check your checking account';
+    ahead of it -- the countdown."""
+    try:
+        import datetime as _dt
+
+        from .paydays import items as _pay_items
+
+        today = today or _dt.date.today()
+        its = _pay_items(today)
+        pays = [i for i in its if i.get("kind") == "payday"
+                and "Bonus" not in (i.get("text") or "")]
+        bonus = [i for i in its if "Bonus" in (i.get("text") or "")]
+        for i in pays:
+            if _dt.date.fromisoformat(i["date"]) == today:
+                line = ("Today is payday -- $2,295 landing. "
+                        "Make sure to check your checking account.")
+                if bonus and abs((_dt.date.fromisoformat(
+                        bonus[0]["date"]) - today).days) <= 4:
+                    line += (" And your December bonus lands "
+                             "right after the fifteenth.")
+                return line
+        for i in pays:
+            d = _dt.date.fromisoformat(i["date"])
+            if d > today:
+                days = (d - today).days
+                when = ("tomorrow" if days == 1 else
+                        f"in {days} days, on {d.strftime('%A')}")
+                return f"Payday is {when} -- $2,295 coming."
+    except Exception:
+        pass
+    return None
+
+
+def market_day_line() -> str | None:
+    """'The market opened...' for the afternoon brief: the
+    S&P's day move plus his VTI, from the same Yahoo data
+    the board draws."""
+    try:
+        import datetime as _dt
+
+        from zoneinfo import ZoneInfo
+
+        from .markets import benchmark_spark, get_markets
+
+        _spark, sp_chg = benchmark_spark()
+        if sp_chg is None:
+            return None
+
+        def _dir(c):
+            if c > 0.05:
+                return f"up {abs(c):.1f} percent"
+            if c < -0.05:
+                return f"down {abs(c):.1f} percent"
+            return "basically flat"
+
+        vti = next((q for q in get_markets()
+                    if q.get("symbol") == "VTI"), None)
+        hour = _dt.datetime.now(ZoneInfo("America/New_York")).hour
+        lead = ("The market opened and is moving"
+                if hour < 16 else "Markets are closed for the day")
+        line = f"{lead}: the S and P is {_dir(float(sp_chg))}"
+        if vti:
+            line += (f", and your V T I is "
+                     f"{_dir(float(vti.get('change_pct') or 0))}")
+        return line + "."
+    except Exception:
+        return None

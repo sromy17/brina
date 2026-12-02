@@ -57,6 +57,9 @@ async def _warm_up():
             lines.append(
                 "All systems online. Good morning, Shravan. "
                 "How can I help?")
+            lines.append(
+                "All systems online. Good afternoon, Shravan. "
+                "How can I help?")
             for text in lines:
                 if not text:
                     continue
@@ -317,7 +320,7 @@ def _wake_music_if_morning() -> None:
         if ok:
             try:
                 sp.play_mode = "SHUFFLE_NOREPEAT"
-                sp.volume = 15
+                sp.volume = 20
             except Exception:
                 pass
     except Exception as e:
@@ -357,7 +360,7 @@ def _morning_underlay_start() -> bool:
             _UNDERLAY["date"] = _dt.date.today().isoformat()
             try:
                 sp.play_mode = "SHUFFLE_NOREPEAT"
-                sp.volume = 10
+                sp.volume = 15
             except Exception:
                 pass
             return True
@@ -379,7 +382,7 @@ def _morning_underlay_raise() -> None:
         speakers = adapter._speakers() if adapter is not None else {}
         sp = next(iter(speakers.values()), None)
         if sp is not None:
-            sp.volume = 18
+            sp.volume = 23
     except Exception:
         pass
 
@@ -1011,6 +1014,51 @@ if STATIC_DIR.exists():
 # once a day, no phone, no button. The scheduled watcher stays
 # as the fully hands-free option on top.
 _AUTO_ASSEMBLY = {"date": None}
+_ASSEMBLY_STATE = None  # Path, resolved lazily (tests repoint it)
+
+
+def _assembly_state_path():
+    global _ASSEMBLY_STATE
+    if _ASSEMBLY_STATE is None:
+        from pathlib import Path as _Path
+
+        _ASSEMBLY_STATE = (_Path(__file__).resolve().parent.parent
+                           / "assembly_state.json")
+    return _ASSEMBLY_STATE
+
+
+def _assembly_fired_today() -> bool:
+    """Once-a-day, and it survives restarts: the gate used
+    to live only in memory, so every server kickstart
+    re-armed it and the whole show replayed on his next
+    entry -- the 'loop' he kept reporting (Dec 2, 2026)."""
+    import datetime as _dt
+    import json as _json
+
+    today = _dt.date.today().isoformat()
+    if _AUTO_ASSEMBLY["date"] == today:
+        return True
+    try:
+        data = _json.loads(_assembly_state_path().read_text())
+        if data.get("date") == today:
+            _AUTO_ASSEMBLY["date"] = today
+            return True
+    except Exception:
+        pass
+    return False
+
+
+def _mark_assembly_fired() -> None:
+    import datetime as _dt
+    import json as _json
+
+    today = _dt.date.today().isoformat()
+    _AUTO_ASSEMBLY["date"] = today
+    try:
+        _assembly_state_path().write_text(
+            _json.dumps({"date": today}))
+    except Exception:
+        pass
 
 
 def _fire_assembly_thread(wake_screen: bool) -> None:
@@ -1036,18 +1084,20 @@ def _fire_assembly_thread(wake_screen: bool) -> None:
 
 
 def _maybe_auto_assemble(src: str, payload: dict, fire=None) -> bool:
-    if src != "roku" or not payload.get("is_morning"):
+    if src != "roku":
+        return False
+    daypart = payload.get("daypart")
+    due = daypart in ("morning", "day") or (
+        daypart is None and bool(payload.get("is_morning")))
+    if not due:
         return False
     from .morning import wake_config
 
     if not wake_config().get("auto_assembly", True):
         return False
-    import datetime as _dt
-
-    today = _dt.date.today().isoformat()
-    if _AUTO_ASSEMBLY["date"] == today:
+    if _assembly_fired_today():
         return False
-    _AUTO_ASSEMBLY["date"] = today
+    _mark_assembly_fired()
     (fire or (lambda: _fire_assembly_thread(wake_screen=False)))()
     return True
 

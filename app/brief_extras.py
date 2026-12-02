@@ -265,6 +265,17 @@ def daily_word() -> str:
             f"that's {definition}. In a sentence: {usage}")
 
 
+def word_today() -> dict:
+    """Today's word as data (term + definition) for the Roku
+    board; daily_word() is the spoken form of the same pick."""
+    seed = _day_seed()
+    if seed % 2 == 0:
+        term, definition, _u = WORD_BANK[(seed // 2) % len(WORD_BANK)]
+    else:
+        term, definition, _u = WORK_BANK[(seed // 2) % len(WORK_BANK)]
+    return {"term": term, "def": definition}
+
+
 def daily_fact() -> str:
     fact = FACT_BANK[_day_seed() % len(FACT_BANK)]
     return f"Fun fact: {fact}"

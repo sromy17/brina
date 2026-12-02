@@ -274,6 +274,15 @@ def _activity_days() -> list:
         return []
 
 
+def _word_today():
+    try:
+        from .brief_extras import word_today
+
+        return word_today()
+    except Exception:
+        return None
+
+
 def build_morning(room_status: dict | None = None,
                   now_playing: dict | None = None) -> dict:
     now = datetime.now(ET)
@@ -286,6 +295,9 @@ def build_morning(room_status: dict | None = None,
         "date": now.strftime("%A, %B ") + str(now.day),
         "time": now.strftime("%H:%M"),
         "is_morning": 5 <= now.hour < 14,
+        "daypart": ("morning" if 5 <= now.hour < 10 else
+                    "day" if 10 <= now.hour < 22 else "night"),
+        "word": _word_today(),
         "weather": _weather(),
         "meetings": meetings,
         "meetings_source": source,

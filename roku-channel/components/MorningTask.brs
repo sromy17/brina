@@ -6,7 +6,7 @@ end sub
 ' Dec 1, 2026). SELF-CONTAINED, same law as DataTask: the
 ' server address is baked in at package time (the token is
 ' replaced when zipping; never the shipped value here).
-' ~30s between refreshes; any failure keeps the previous
+' ~10s between refreshes; any failure keeps the previous
 ' data on screen -- an ambient face never shows an error.
 sub fetchLoop()
     server = "BRINA_SERVER_URL"
@@ -22,7 +22,7 @@ sub fetchLoop()
                 if parsed <> invalid then m.top.data = parsed
             end if
         end if
-        for i = 0 to 29
+        for i = 0 to 9
             if m.top.poke then
                 m.top.poke = false
                 exit for

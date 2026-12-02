@@ -410,16 +410,21 @@ ROOM_LOCK = _threading.RLock()
 
 # ---------- In-app speaking (mode phrases) ----------
 
-def power_greeting() -> str:
-    """The power-on line (his pick B, Nov 2026), time-aware since
-    Dec 2, 2026: before 10 AM it says good morning instead of
-    welcome home -- his call after the first live morning test."""
+def power_greeting(hour: int | None = None) -> str:
+    """The power-on line (his pick B, Nov 2026), time-aware:
+    before 10 AM good morning, daytime good afternoon,
+    evening welcome home (his daypart spec, Dec 2, 2026)."""
     import datetime as _dt
 
-    if _dt.datetime.now().hour < 10:
-        return ("All systems online. Good morning, Shravan. "
+    h = _dt.datetime.now().hour if hour is None else hour
+    if h < 10:
+        part = "Good morning"
+    elif h < 17:
+        part = "Good afternoon"
+    else:
+        return ("All systems online. Welcome home, Shravan. "
                 "How can I help?")
-    return ("All systems online. Welcome home, Shravan. "
+    return (f"All systems online. {part}, Shravan. "
             "How can I help?")
 
 

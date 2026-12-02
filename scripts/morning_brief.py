@@ -85,6 +85,40 @@ def weather_line() -> str | None:
     return line
 
 
+def weather_rest_line() -> str | None:
+    """Afternoon variant (Dec 2, 2026, his spec): not the
+    whole day -- the REST of it. Temps from now to tonight
+    plus the rain chance still ahead."""
+    url = (
+        "https://api.open-meteo.com/v1/forecast"
+        f"?latitude={LAT}&longitude={LON}"
+        "&current=temperature_2m,weather_code"
+        "&hourly=temperature_2m,precipitation_probability"
+        "&temperature_unit=fahrenheit"
+        "&timezone=America%2FNew_York&forecast_days=2"
+    )
+    d = fetch_json(url)
+    now = datetime.now(ET)
+    h = now.hour
+    temps = d["hourly"]["temperature_2m"]
+    rain = d["hourly"].get("precipitation_probability") or []
+    rest = [t for t in temps[h:24] if t is not None]
+    cur = round(d["current"]["temperature_2m"])
+    line = f"For the rest of today in Durham: {cur} degrees now"
+    if rest:
+        line += f", topping out around {round(max(rest))}"
+    if len(temps) > 20 and temps[20] is not None:
+        line += f", and down to about {round(temps[20])} by tonight"
+    line += "."
+    ahead = [r for r in rain[h:24] if r is not None]
+    if ahead:
+        rmax = max(ahead)
+        line += (" No rain expected for the rest of the day."
+                 if rmax < 20 else
+                 f" Rain chance builds to {rmax} percent later.")
+    return line
+
+
 def parse_ics(text: str) -> list[dict]:
     text = text.replace("\r\n ", "").replace("\r\n", "\n")
     events, cur = [], None
@@ -406,12 +440,12 @@ def conversational_fixtures(fixtures: list[dict], seed: int) -> list[str]:
 def compose() -> str:
     now = datetime.now(ET)
     hour = now.hour
-    greet = "Good morning" if hour < 12 else "Good afternoon" if hour < 18 else "Good evening"
+    greet = "Good morning" if hour < 10 else "Good afternoon" if hour < 18 else "Good evening"
     seed = now.day + now.month
     parts = [f"{greet}, Shravan. Here's your {now.strftime('%A, %B ')}"
              f"{now.day}{ordinal(now.day)}."]
     try:
-        line = weather_line()
+        line = weather_line() if hour < 10 else weather_rest_line()
         if line:
             parts.append(line)
     except Exception as e:
@@ -438,19 +472,33 @@ def compose() -> str:
                     parts.append(nudge)
             except Exception:
                 pass
-        parts.append(daily_word())
-        if now.weekday() >= 5:
-            parts.append(daily_fact())
-        money = etf_line()
-        if money:
-            parts.append(money)
+        if hour < 10:
+            parts.append(daily_word())
+            if now.weekday() >= 5:
+                parts.append(daily_fact())
+            money = etf_line()
+            if money:
+                parts.append(money)
     except Exception as e:
         print(f"[brief] extras failed, skipped: {e}", file=sys.stderr)
-    try:
-        from app.brief import day_ahead_lines
-        parts.extend(day_ahead_lines())
-    except Exception as e:
-        print(f"[brief] day-ahead failed, skipped: {e}", file=sys.stderr)
+    if hour < 10:
+        try:
+            from app.brief import day_ahead_lines, payday_line
+            pl = payday_line()
+            if pl:
+                parts.append(pl)
+            parts.extend(day_ahead_lines())
+        except Exception as e:
+            print(f"[brief] day-ahead failed, skipped: {e}", file=sys.stderr)
+    else:
+        try:
+            from app.brief import market_day_line, payday_line
+            for _fn in (market_day_line, payday_line):
+                _line = _fn()
+                if _line:
+                    parts.append(_line)
+        except Exception as e:
+            print(f"[brief] afternoon lines failed, skipped: {e}", file=sys.stderr)
     parts.append(_SIGNOFFS[seed % len(_SIGNOFFS)])
     return "\n\n".join(p for p in parts if p)
 
