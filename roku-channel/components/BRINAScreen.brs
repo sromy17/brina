@@ -797,11 +797,7 @@ function onKeyEvent(key as string, press as boolean) as boolean
         return true
     end if
     if key = "playonly" then
-        if m.face = 3 and m.moHasTrack <> true then
-            relayPost("/api/brief/speak", "{}")
-        else
-            relay("play")
-        end if
+        relay("play")
         return true
     end if
     if m.face = 3 then
@@ -843,11 +839,7 @@ function onKeyEvent(key as string, press as boolean) as boolean
         m.task.poke = true
         return true
     else if key = "play" or key = "pause" then
-        if m.face = 3 and m.moHasTrack <> true then
-            relayPost("/api/brief/speak", "{}")
-        else
-            relay("playpause")
-        end if
+        relay("playpause")
         return true
     else if key = "right" then
         relay("next")

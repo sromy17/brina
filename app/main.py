@@ -62,7 +62,7 @@ async def _warm_up():
                     continue
                 import os as _os2
                 _voice = _os2.environ.get("KOKORO_VOICE", "bf_isabella")
-                _speed = _os2.environ.get("KOKORO_SPEED", "0.78")
+                _speed = _os2.environ.get("KOKORO_SPEED", "0.90")
                 cache = _P("/tmp") / (
                     "brina_line_"
                     + hashlib.sha1(
@@ -749,6 +749,39 @@ async def get_screen_proxy(k: str = ""):
     return Response(content=data, media_type=ctype)
 
 
+def _speak_brief_now() -> None:
+    """The spoken rundown, fired from code -- same body as
+    the /api/brief/speak endpoint (which now calls this)."""
+    import threading as _threading
+
+    def _go():
+        ip = None
+        try:
+            for a in ADAPTERS.values():
+                if hasattr(a, "_speakers"):
+                    for sp in a._speakers().values():
+                        ip = sp.ip_address
+                        break
+        except Exception:
+            pass
+        from .announce import speak_on_sonos
+        from .brief import brief_text
+
+        speak_on_sonos(brief_text(), speaker_ip=ip)
+        _wake_music_if_morning()
+
+    _threading.Thread(target=_go, daemon=True).start()
+
+
+def _sonos_resumable(sp) -> bool:
+    """Is there a track on the speaker to resume?"""
+    try:
+        t = sp.get_current_track_info()
+        return bool(t and (t.get("title") or t.get("uri")))
+    except Exception:
+        return False
+
+
 def _sonos_toggle() -> bool:
     """Play/pause toggle for the Roku remote's Play key
     (Screen 2.0 relay). Returns the new playing state."""
@@ -764,7 +797,14 @@ def _sonos_toggle() -> bool:
     if state == "PLAYING":
         sp.pause()
         return False
-    sp.play()
+    if _sonos_resumable(sp):
+        sp.play()
+        return True
+    # Truly idle: Play means the morning rundown (his law).
+    # Only the server knows the real speaker state -- the
+    # channel's payload guess kept starting the brief OVER
+    # playing music (his bug report, Dec 2, 2026).
+    _speak_brief_now()
     return True
 
 
@@ -780,11 +820,18 @@ def _sonos_set(want_play: bool) -> bool:
     if not speakers:
         return False
     sp = next(iter(speakers.values()))
-    if want_play:
+    if not want_play:
+        sp.pause()
+        return False
+    state = sp.get_current_transport_info().get(
+        "current_transport_state", "")
+    if state == "PLAYING":
+        return True
+    if _sonos_resumable(sp):
         sp.play()
     else:
-        sp.pause()
-    return want_play
+        _speak_brief_now()
+    return True
 
 
 def _sonos_volume(delta: int) -> int:
@@ -855,24 +902,7 @@ async def get_brief():
 @app.post("/api/brief/speak")
 async def speak_brief():
     """Morning-review button: Isabella reads the brief aloud."""
-    import threading as _threading
-
-    def _go():
-        ip = None
-        try:
-            for a in ADAPTERS.values():
-                if hasattr(a, "_speakers"):
-                    for sp in a._speakers().values():
-                        ip = sp.ip_address
-                        break
-        except Exception:
-            pass
-        from .announce import speak_on_sonos
-        from .brief import brief_text
-        speak_on_sonos(brief_text(), speaker_ip=ip)
-        _wake_music_if_morning()
-
-    _threading.Thread(target=_go, daemon=True).start()
+    _speak_brief_now()
     return {"ok": True}
 
 

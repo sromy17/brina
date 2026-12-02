@@ -29,7 +29,7 @@ def main() -> int:
     kokoro = Kokoro(str(MODEL), str(VOICES))
     lang = "en-gb" if voice.startswith("b") else "en-us"
     import os as _os
-    speed = float(_os.environ.get("KOKORO_SPEED", "0.78"))
+    speed = float(_os.environ.get("KOKORO_SPEED", "0.90"))
     # Paragraph breaks (the brief joins its sections with a
     # blank line) become a real beat of silence between
     # sections -- his note Dec 2, 2026: slower, with pauses.
