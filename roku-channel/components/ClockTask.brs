@@ -13,14 +13,12 @@ sub runClock()
         now = CreateObject("roDateTime")
         now.toLocalTime()
         h = now.getHours()
-        ap = "AM"
-        if h >= 12 then ap = "PM"
-        h12 = h mod 12
-        if h12 = 0 then h12 = 12
+        hs = StrI(h).trim()
+        if h < 10 then hs = "0" + hs
         mins = now.getMinutes()
         ms = StrI(mins).trim()
         if mins < 10 then ms = "0" + ms
-        m.top.timestring = StrI(h12).trim() + ":" + ms + " " + ap
+        m.top.timestring = hs + ":" + ms
         m.top.datestring = days[now.getDayOfWeek()] + " · " + months[now.getMonth() - 1] + " " + StrI(now.getDayOfMonth()).trim() + " · DURHAM, NC"
         sleep(1000)
     end while

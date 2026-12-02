@@ -445,7 +445,7 @@ def compose() -> str:
     except Exception as e:
         print(f"[brief] day-ahead failed, skipped: {e}", file=sys.stderr)
     parts.append(_SIGNOFFS[seed % len(_SIGNOFFS)])
-    return " ".join(p for p in parts if p)
+    return "\n\n".join(p for p in parts if p)
 
 
 def ordinal(n: int) -> str:

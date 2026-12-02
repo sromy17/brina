@@ -62,7 +62,7 @@ async def _warm_up():
                     continue
                 import os as _os2
                 _voice = _os2.environ.get("KOKORO_VOICE", "bf_isabella")
-                _speed = _os2.environ.get("KOKORO_SPEED", "0.94")
+                _speed = _os2.environ.get("KOKORO_SPEED", "0.85")
                 cache = _P("/tmp") / (
                     "brina_line_"
                     + hashlib.sha1(
@@ -691,6 +691,25 @@ def _sonos_toggle() -> bool:
     return True
 
 
+def _sonos_set(want_play: bool) -> bool:
+    """Discrete play/pause for the Roku remote's dedicated
+    buttons (Dec 2, 2026): pause must ALWAYS pause -- during
+    the spoken brief a toggle could read the ducked state and
+    resume music instead of stopping the sound."""
+    adapter = ADAPTERS.get("sonos")
+    if adapter is None:
+        return False
+    speakers = adapter._speakers()
+    if not speakers:
+        return False
+    sp = next(iter(speakers.values()))
+    if want_play:
+        sp.play()
+    else:
+        sp.pause()
+    return want_play
+
+
 def _sonos_skip(direction: str) -> bool:
     """Next/previous track for the Roku remote's Left/Right
     keys (Screen 2.7)."""
@@ -719,6 +738,9 @@ async def screen_remote(payload: dict):
     key = str(payload.get("key", ""))
     if key == "playpause":
         playing = await _a.to_thread(_sonos_toggle)
+        return {"ok": True, "playing": playing}
+    if key in ("pause", "play"):
+        playing = await _a.to_thread(_sonos_set, key == "play")
         return {"ok": True, "playing": playing}
     if key in ("next", "prev"):
         done = await _a.to_thread(_sonos_skip, key)

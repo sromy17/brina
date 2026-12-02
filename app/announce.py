@@ -461,7 +461,7 @@ def _speak_on_sonos_locked(text: str, volume: int = 30,
         # the post-click delay he felt (Nov 3, 2026).
         import os as _os
         _voice = _os.environ.get("KOKORO_VOICE", "bf_isabella")
-        _speed = _os.environ.get("KOKORO_SPEED", "0.94")
+        _speed = _os.environ.get("KOKORO_SPEED", "0.85")
         cache = Path("/tmp") / (
             "brina_line_" + hashlib.sha1(
                 f"{_voice}:{_speed}:{text}".encode()).hexdigest()[:12] + ".wav")

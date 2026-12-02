@@ -59,10 +59,10 @@ sub init()
     m.tickerTimer.observeField("fire", "onTickScroll")
     ' morning
     m.gMorning = N("gMorning")
-    m.moGreet = N("moGreet") : m.moDay = N("moDay")
+    m.moGreet = N("moGreet") : m.moDay = N("moDay") : m.moWxIcon = N("moWxIcon")
     m.moMeet = N("moMeet") : m.moMeetSrc = N("moMeetSrc")
     m.moInbox = N("moInbox")
-    m.moWork = N("moWork") : m.moSports = N("moSports")
+    m.moSports = N("moSports")
     m.moTechList = N("moTechList") : m.moTechImg = N("moTechImg")
     m.moArt = N("moArt") : m.moMuTitle = N("moMuTitle")
     m.moMuArtist = N("moMuArtist") : m.moMuState = N("moMuState")
@@ -77,13 +77,20 @@ sub init()
         m.moSub.push(N("moSub" + StrI(i).trim()))
     end for
     m.moClock = N("moClock")
-    m.moTicker = N("moTicker") : m.tickN = 0
+    m.moTicker = N("moTicker") : m.tickN = 0 : m.moTickHalf = 0 : m.moTickBody = ""
     m.moStreak = N("moStreak")
     m.wkBar = []
     for i = 0 to 4
         m.wkBar.push(N("wkBar" + StrI(i).trim()))
     end for
-    m.moFore = N("moFore") : m.moWork2 = N("moWork2")
+    m.wkK = [] : m.wkU = []
+    for i = 0 to 4
+        m.wkK.push(N("wkK" + StrI(i).trim()))
+    end for
+    for i = 0 to 6
+        m.wkU.push(N("wkU" + StrI(i).trim()))
+    end for
+    m.moFore = N("moFore")
     m.moProg = N("moProg") : m.moGit = N("moGit")
     m.moGitTot = N("moGitTot")
     m.moMixPct = N("moMixPct")
@@ -91,15 +98,12 @@ sub init()
     m.moSparkG.push(N("moNWG"))
     m.moSparkG.push(N("moTempG"))
     m.moSparkG.push(N("moChartG"))
+    m.moSparkG.push(N("moStripG"))
     m.gMoney = N("gMoney") : m.gChart = N("gChart")
     m.moNWVal = N("moNWVal") : m.moNWChg = N("moNWChg")
     m.moHouseVal = N("moHouseVal") : m.moHousePct = N("moHousePct") : m.moHouseBar = N("moHouseBar")
     m.moChSym = N("moChSym") : m.moChPrice = N("moChPrice") : m.moChPct = N("moChPct") : m.moChHL = N("moChHL")
     m.chartIdx = 0
-    m.rainBar = []
-    for i = 0 to 23
-        m.rainBar.push(N("rain" + StrI(i).trim()))
-    end for
     m.secSq = [] : m.secSym = [] : m.secPct = []
     for i = 0 to 10
         m.secSq.push(N("secSq" + StrI(i).trim()))
@@ -592,10 +596,16 @@ sub fillTicker(d as object)
 end sub
 
 sub onTickScroll()
-    if m.tickerHalf <= 0 then return
-    x = m.tickerText.translation[0] - 2
-    if x <= -m.tickerHalf then x = x + m.tickerHalf
-    m.tickerText.translation = [x, 15]
+    if m.tickerHalf > 0 then
+        x = m.tickerText.translation[0] - 2
+        if x <= -m.tickerHalf then x = x + m.tickerHalf
+        m.tickerText.translation = [x, 15]
+    end if
+    if m.face = 3 and m.moTickHalf > 0 and m.moTicker <> invalid then
+        x = m.moTicker.translation[0] - 2
+        if x <= -m.moTickHalf then x = x + m.moTickHalf
+        m.moTicker.translation = [x, 151]
+    end if
 end sub
 
 sub applyAccent()
@@ -684,17 +694,17 @@ end sub
 
 sub onFadeTick()
     if m.fadeDir = 1 then
-        m.veil.opacity = m.veil.opacity + 0.06
-        if m.veil.opacity >= 1.0 then
-            m.veil.opacity = 1.0
+        m.video.opacity = m.video.opacity + 0.06
+        if m.video.opacity >= 1.0 then
+            m.video.opacity = 1.0
             m.wpIndex = m.fadeNext
             playWallpaper()
             m.fadeDir = 2
         end if
     else if m.fadeDir = 2 then
-        m.veil.opacity = m.veil.opacity - 0.06
-        if m.veil.opacity <= 0 then
-            m.veil.opacity = 0
+        m.video.opacity = m.video.opacity - 0.06
+        if m.video.opacity <= 0 then
+            m.video.opacity = 0
             m.fadeDir = 0
             m.fadeTimer.control = "stop"
         end if
@@ -777,6 +787,18 @@ end sub
 function onKeyEvent(key as string, press as boolean) as boolean
     if not press then return false
     print("[brina] key=" + key)
+    if key = "pauseonly" then
+        relay("pause")
+        return true
+    end if
+    if key = "playonly" then
+        if m.face = 3 and m.moHasTrack <> true then
+            relayPost("/api/brief/speak", "{}")
+        else
+            relay("play")
+        end if
+        return true
+    end if
     if m.face = 3 then
         if key = "down" then
             moveWorkoutSel(1)
@@ -900,6 +922,16 @@ sub fillMorning(d as object)
         if w.rain_pct <> invalid and w.rain_pct > 0 then bits.push(StrI(w.rain_pct).trim() + "% RAIN")
     end if
     m.moDay.text = joinWith(bits, "  ·  ")
+    if m.moWxIcon <> invalid and w <> invalid and w.sky <> invalid then
+        sky = uCase(w.sky)
+        icon = "pkg:/images/wx_cloud.png"
+        if InStr(1, sky, "THUNDER") > 0 then icon = "pkg:/images/wx_storm.png"
+        if InStr(1, sky, "SNOW") > 0 then icon = "pkg:/images/wx_snow.png"
+        if InStr(1, sky, "RAIN") > 0 or InStr(1, sky, "DRIZZLE") > 0 or InStr(1, sky, "SHOWER") > 0 then icon = "pkg:/images/wx_rain.png"
+        if InStr(1, sky, "CLEAR") > 0 or InStr(1, sky, "SUNNY") > 0 then icon = "pkg:/images/wx_sun.png"
+        if InStr(1, sky, "PARTLY") > 0 then icon = "pkg:/images/wx_partly.png"
+        m.moWxIcon.uri = icon
+    end if
     if d.time <> invalid then m.moClock.text = d.time
     npx = d.now_playing
     if npx <> invalid and npx.title <> invalid and npx.title <> "" then
@@ -971,8 +1003,16 @@ sub fillMorning(d as object)
             if wk[i].group = "upper" then upper.push(line) else knee.push(line)
         end for
     end if
-    m.moWork.text = joinLines(knee)
-    m.moWork2.text = joinLines(upper)
+    for i = 0 to 4
+        t = ""
+        if i < knee.count() then t = knee[i]
+        if m.wkK[i] <> invalid then m.wkK[i].text = t
+    end for
+    for i = 0 to 6
+        t = ""
+        if i < upper.count() then t = upper[i]
+        if m.wkU[i] <> invalid then m.wkU[i].text = t
+    end for
     m.moProg.text = ""
     mk = d.markets
     if mk <> invalid then
@@ -1011,17 +1051,20 @@ sub fillMorning(d as object)
     end if
     if m.moInbox <> invalid then m.moInbox.text = joinLines(il)
     tks = [d.ticker, d.ticker_news, d.ticker_mortgage]
-    tk = ""
+    parts = []
     for q = 0 to 2
-        cand = tks[m.tickN]
-        if cand <> invalid and cand <> "" then
-            tk = cand
-            exit for
-        end if
-        m.tickN = (m.tickN + 1) mod 3
+        cand = tks[q]
+        if cand <> invalid and cand <> "" then parts.push(cand)
     end for
-    if m.moTicker <> invalid and tk <> "" then m.moTicker.text = tk
-    m.tickN = (m.tickN + 1) mod 3
+    tbody = joinWith(parts, "   •   ")
+    if tbody <> "" and tbody <> m.moTickBody then
+        m.moTickBody = tbody
+        if m.moTicker <> invalid then
+            m.moTicker.text = tbody + "   •   " + tbody
+            m.moTicker.translation = [0, 151]
+        end if
+        m.moTickHalf = (tbody.len() + 5) * 7
+    end if
     ww = d.workout_week
     if ww <> invalid and ww.done <> invalid then
         for i = 0 to 4
@@ -1041,22 +1084,9 @@ sub fillMorning(d as object)
     if wx <> invalid and wx.hourly <> invalid then
         tp = wx.hourly.temps
         if tp <> invalid and tp.count() > 6 then
-            m.sparkW = 380.0 : m.sparkH = 32.0
-            drawSpark(7, tp, true, invalid, "0xFFFFFFFF")
-        end if
-        rn = wx.hourly.rain
-        if rn <> invalid then
-            for i = 0 to 23
-                if m.rainBar[i] <> invalid then
-                    rv = 0.0
-                    if i < rn.count() then rv = rn[i]
-                    bh = rv * 0.12
-                    if bh > 12 then bh = 12
-                    m.rainBar[i].height = bh
-                    m.rainBar[i].translation = [840 + i * 16, 136 - bh]
-                    m.rainBar[i].visible = (bh >= 1)
-                end if
-            end for
+            m.sparkW = 1248.0 : m.sparkH = 14.0
+            drawSpark(9, tp, true, invalid, "0xFFFFFFFF")
+            m.sparkW = 132.0 : m.sparkH = 20.0
         end if
     end if
     scs = invalid
