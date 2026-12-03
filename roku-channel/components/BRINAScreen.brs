@@ -225,12 +225,7 @@ sub init()
         m.candB.push(N("cb" + StrI(i).trim()))
     end for
     m.bootaudio = N("bootaudio")
-    if m.bootaudio <> invalid then
-        bcn = CreateObject("roSGNode", "ContentNode")
-        bcn.url = "pkg:/sounds/boot.wav"
-        m.bootaudio.content = bcn
-        m.bootaudio.control = "play"
-    end if
+    ' 0045 silent variant: no boot gong.
     setFace(3)
     m.top.setFocus(true)
 end sub
@@ -835,6 +830,12 @@ function onKeyEvent(key as string, press as boolean) as boolean
     end if
     if key = "playonly" then
         relay("play")
+        return true
+    end if
+    if key = "replay" then
+        ' SILENT BUILD (0045): replay is refresh-only here.
+        ' The normal build fires the full assembly show.
+        if m.moTask <> invalid then m.moTask.poke = true
         return true
     end if
     if m.face = 3 then
