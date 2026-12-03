@@ -226,8 +226,25 @@ sub init()
     end for
     m.bootaudio = N("bootaudio")
     ' 0045 silent variant: no boot gong.
+    startKeepAwake()
     setFace(3)
     m.top.setFocus(true)
+end sub
+
+
+sub startKeepAwake()
+    ' The Roku screensaver only respects one thing: a
+    ' playing video. A silent black loop on the bottom
+    ' layer (the wallpaper node, first child = underneath
+    ' everything) keeps the board awake indefinitely and
+    ' changes nothing visually -- black on black.
+    m.keepAwake = true
+    content = CreateObject("roSGNode", "ContentNode")
+    content.url = "pkg:/videos/black.mp4"
+    content.streamFormat = "mp4"
+    m.video.content = content
+    m.video.visible = true
+    m.video.control = "play"
 end sub
 
 sub onBootDelay()
@@ -654,6 +671,7 @@ sub applyAccent()
 end sub
 
 sub playWallpaper()
+    if m.keepAwake = true then return
     if m.video.visible = false then return
     if m.wallpapers.count() = 0 then return
     url = m.server + m.wallpapers[m.wpIndex]
@@ -697,6 +715,10 @@ end sub
 
 sub onVideoState()
     print("[brina] video state=" + m.video.state)
+    if m.keepAwake = true and m.video.state = "finished" then
+        m.video.control = "play"
+        return
+    end if
     if m.video.state = "playing" then m.wpErrors = 0
     if m.video.state = "error" then
         em = m.video.errorMsg
